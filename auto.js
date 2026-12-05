@@ -1035,7 +1035,14 @@ window.addEventListener('load',function() {
                     else if (mr.te[rowls][rowId].options[i2].selected) {
                         mr.te.i12 = (row.dataset.ls == "l") ?  i2 - 1 : i2;
                         mr.te.ns20 = i2 - 1;
+                    } //console.log(mr.te[rowls][rowId].options[i2].parentElement?.tagName)
+                    if (sets.optg == 1 && row.dataset.ls == "s" && mr.te[rowls][rowId].options[i2].parentElement?.tagName === "OPTGROUP" && (i2 == 1 || (mr.te[rowls][rowId].options[i2 - 1].parentElement?.tagName === "OPTGROUP" && mr.te[rowls][rowId].options[i2 - 1].parentElement.label != mr.te[rowls][rowId].options[i2].parentElement.label))) {
+                        mr.te.i10 += `
+                        <div class="mr_optgr">
+                            <div>${mr.te[rowls][rowId].options[i2].parentElement.label}</div>
+                        </div>`;
                     }
+                    
                     mr.te.i10 += `
                         <div class="mr_row" tabindex="0" data-ls="${row.dataset.ls}" data-code="${mr.te[rowls][rowId].options[i2].value}" ${mr.te[rowls][rowId].options[i2].selected ? `style="background-color:light-dark(rgba(41, 237, 136,0.9),rgba(33,178,103,0.9))"` : ""}>
                             <div class="sest_stcode">${mr.te[rowls][rowId].options[i2].innerHTML}</div>
