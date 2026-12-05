@@ -3752,6 +3752,7 @@
                     }
                 } else if (/[23456]/.test(temp.i5) == false){ //JR北海道のみ
                     if (temp.c.kiro[0][0] == 0) temp.res = f.fare.hokkaido(temp.c.kiro[0][1],2);
+                    else if (temp.c.kiro[0][1] > 0 && customround(temp.c.kiro[0][0] + temp.c.kiro[0][1]) <= 10) temp.res = f.fare.hokkaido(temp.c.kiro[0][0] + temp.c.kiro[0][1],2);
                     else temp.res = f.fare.hokkaido(temp.c.kiro[0][0] + temp.c.kiro[0][2],1);
                 } else if (/[12346]/.test(temp.i5) == false){ //JR四国のみ
                     if (temp.c.kiro[0][0] == 0) temp.res = f.fare.shikoku(temp.c.kiro[0][1],temp.c.kiro[0][2],2);
