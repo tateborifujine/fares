@@ -18,7 +18,7 @@
   　{"@context": "https://schema.org","@type": "WebApplication","name": "ふぁれす(fares/JR運賃計算WEB)","url": "https://tatebori.static.jp/f/","image": "https://tatebori.static.jp/f/img/ogp_image.jpg","description": "JR線普通乗車券の運賃計算に特化したwebアプリです。最長普通乗車券といった複雑な経路や、一部の連絡乗車券にも対応しています。経路の保存/読込機能もあります。"}
   　</script>
     <title>ふぁれす(fares/JR運賃計算WEB)</title>
-    <script src="./data.js?v=20261205"></script>
+    <script src="./data.js?v=20261205-2"></script>
     <script src="./tfare.js?v=20261119"></script>
     <script src="./henkan.js?v=20260831"></script>
     <script src="./bunkatsu.js?v=20260804"></script>
@@ -3034,14 +3034,18 @@
             toho2:for (let i = 0;i < data4.length;i++) {
                 if (data4[i][0] == temp.c.city[1][2]) temp.i16 = false;
                 if (data4.length > i + 9 && ((data4[i][0] == 610130 && data4[i + 4][0] == 620504 && data4[i + 9][0] == 620831) || (data4[i][0] == 620831 && data4[i + 5][0] == 620504 && data4[i + 9][0] == 610130))) {
-                    if (data4.some((e) => /610531|610511|610506/.test(e[0])));
+                    if (data4.some((e) => /^610531$|^610511$|^610506$/.test(e[0])));
                     else {
                         temp.c.kiro[4][0] -= 0.3;
                         temp.c.kiro[0][0] -= 0.3;
                         info.add(2,"(環)福島経由","天満");
+                        console.log(JSON.parse(JSON.stringify(temp.c.city)))
                         if (temp.c.city[1][0][0] !== 7 && temp.c.city[1][0][0] != undefined) {
                             temp.c.city[1][1][4][0] -= 0.3;
                             temp.c.city[1][1][0][0] -= 0.3;
+                        } else if (temp.c.city[0][0][0] == 7) {
+                            temp.c.city[0][1][4][0] -= 0.3;
+                            temp.c.city[0][1][0][0] -= 0.3;
                         }
                     }
                 }
