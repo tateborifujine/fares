@@ -944,3 +944,17 @@ th {
     right:10px;
     left:auto;
 }
+.mr_optgr {
+    display:grid;
+    align-items:start;
+    /*cursor: pointer;*/
+    padding: 2px 0;
+    padding-left:2px;
+    transition: background 0.2s;
+    width:100%;
+    background-color:#FABD03;
+    font-size:110%;
+}
+optgroup {
+    background-color:#fce08d;
+}

@@ -18,18 +18,18 @@
   　{"@context": "https://schema.org","@type": "WebApplication","name": "ふぁれす(fares/JR運賃計算WEB)","url": "https://tatebori.static.jp/f/","image": "https://tatebori.static.jp/f/img/ogp_image.jpg","description": "JR線普通乗車券の運賃計算に特化したwebアプリです。最長普通乗車券といった複雑な経路や、一部の連絡乗車券にも対応しています。経路の保存/読込機能もあります。"}
   　</script>
     <title>ふぁれす(fares/JR運賃計算WEB)</title>
-    <script src="./data.js?v=20261119"></script>
+    <script src="./data.js?v=20261205"></script>
     <script src="./tfare.js?v=20261119"></script>
     <script src="./henkan.js?v=20260831"></script>
     <script src="./bunkatsu.js?v=20260804"></script>
     <script src="./auto.js?v=20261119"></script>
     <script src="./edit.js"></script>
-    <script src="./iframe.js?v=20261106"></script>
+    <script src="./iframe.js?v=20261128"></script>
     <script src="./hosei.js"></script>
     <script src="./gakunyu.js"></script>
     <script src="./rff.js"></script>
     <script src="./d2.js?v=20260817"></script>
-    <link rel="stylesheet" href="./style.css?v=20261119">
+    <link rel="stylesheet" href="./style.css?v=20261205">
     <link rel="icon" href="./favicon.ico">
     <link rel="stylesheet" href="./hamburger.css?v=20261119">
     <link rel="canonical" href="https://tatebori.static.jp/f/">
@@ -284,6 +284,7 @@
                     <div><label><input id="checkbox_smode_valid" type="checkbox" onchange="smode.f.do('valid',this.checked ? 'open' : 'close')">有効期間/途中下車可否を常に表示</label></div>
                     <div><label><input id="checkbox_smode_kana" type="checkbox" onchange="smode.f.do('kana',!this.checked ? 'open' : 'close')">疑似カナ入力を非表示</label></div>
                     <div><label><input id="checkbox_smode_kana2" type="checkbox" onchange="setsf.wr('smode_kana2',this.checked)">疑似カナコード入力拡大（文字部分をタップしてください。）</label></div>
+                    <div><label><input id="sets_optg" type="checkbox" onchange="setsf.wr('optg',this.checked)" checked>一部の社線で、路線名等を別個オレンジ背景で表示</label></div>
                     <div>
                         <label>ライト/ダークモード設定：
                         <select id="sets_dark" onchange="setsf.wr('dark',this.value)">
@@ -334,8 +335,10 @@
                 </div>
                 <div><h101>現在のVersion</h101></div>
                 <div style="font-size:105%;margin-left:10px;">
-                    現在：ふぁれす v1.1.1(2026/11/20最終更新）<br>
-                    ・若江線連絡となる経路うち、特定の場合における有効期間と、小児/障割/小児障割の回答誤りを修正しました。（v1.0.1:2026/11/20）<br>
+                    現在：ふぁれす v1.2.1(2026/12/05最終更新）<br>
+                    ・近鉄、東武など一部の社線において、ある程度の路線等で分類した名称を表示可能なようにしたほか、近鉄線のほぼすべての接続駅と社線旅客運賃設定駅に対応しました。また、赤羽・日暮里間で、自動的に尾久経由で計算される場合の一部で営業キロが0.4kmずれる不具合を修正しました。（v1.2.1:2026/12/05）<br>
+                    ・経由事務管理コード一覧機能を実装したほか、東武鉄道・北千住接続の社線側連絡運輸範囲に東向島・牛田間各駅が含まれるよう修正したほか、その他細かい不具合を修正しました。（v1.2.0:2026/11/27）<br>
+                    ・若江線連絡となる経路うち、特定の場合における有効期間と、小児/障割/小児障割の回答誤りを修正しました。（v1.1.1:2026/11/20）<br>
                     ・ダークモードに対応したほか、関西線一部駅の事務管理コード設定ミスを修正しました。（v1.1.0:2026/11/19）<br>
                     ・一部駅の事務管理コード設定ミスのほか、特殊経由線関連の不具合を修正しました。（v1.0.20:20226/11/18）<br>
                     ・東秋留、猊鼻渓、門静の各駅の収容ミスのほか、一部駅の事務管理コード設定ミスを修正しました。（v1.0.19:2026/11/15）<br>
@@ -370,9 +373,11 @@
                     <div><a href="javascript:explain.f.dom.open()">操作説明</a></div>
                     <div><a href='javascript:iframe.f.set("./data.html","./data.html?temp=none","内部データ閲覧",true)'>内部データ閲覧</a></div>
                     <div><a href='javascript:iframe.f.set("./kasan.html","./kasan.html?temp=none","JR東/2026運賃改定後加算運賃閲覧",true);'>加算運賃閲覧</a></div>
+                    <div><a target="_blank" href="./api.html">ふぁれすのAPI使用方法</a></div>
                     <div><a href='javascript:rr.f.dom.open();'>簡易連絡運輸範囲情報閲覧</a></div>
                     <div><a href="./2025/" target="_blank">2026年運賃改定以前のver.</div>
                     <div><a href=".../" target="_blank">本サイトトップページ</a></div>
+                    <div><a target="_blank" href="https://github.com/tateborifujine/fares">ふぁれすのGitHub</a></div>
                 </div>
             </div>
             <div style="position:absolute;text-align: center;vertical-align: middle;font-size:60px;width:100%;height:70px;bottom:0px;border-top:1px solid light-dark(black,white);cursor: grab;" onclick="setting.f.close()">
@@ -571,6 +576,15 @@
             <a id="iframelink" href="" target="_blank">新規タブで閲覧</a>
         </div>
         <div class="keiroinfo2" id="iframemain" style="height:calc(96dvh - 60px)"></div>
+    </div>
+    <div class="keirobox" id ="jcodebox" style="display:none"><!--iframe閲覧用-->
+        <div class="info_dis" onclick="jcode.f.box.close();" style="top:-0.5px;right:-1px;">
+            <div class="batsumark naname1"></div>
+            <div class="batsumark naname2"></div>
+        </div>
+        <div class="s120">経由駅事務管理コード閲覧</div>
+        <div>※社線区間は省略されます。<a href="./search.html" target="_blank">新規ﾀﾌﾞで疑似事務管検索</a></div>
+        <div class="keiroinfo2" id="jcodebox2" style="height:calc(96dvh - 60px)"></div>
     </div>
     <div class="keirobox" id="rffbox"><!--簡易料金計算画面-->
         <div class="info_dis" onclick="rff.dom.close()" style="top:-0.5px;right:-1px;">
@@ -810,7 +824,8 @@
             } else if (v == "hst") hst.f.dom.open();
             else if (v == "edit2") edit.f.box2.open();
             else if (v == "jimukan") {
-                if (confirm("新しいタブで開きます。よろしいですか？")) window.open("./search.html");
+                //if (confirm("新しいタブで開きます。よろしいですか？")) window.open("./search.html");
+                jcode.f.box.open();
             } else if (v == "rr") rr.f.dom.open();
         }; document.getElementById("checkbox_ham_menu").onchange = () => {
             if (document.getElementById("checkbox_ham_menu").checked) header.f.display.show();
@@ -1274,6 +1289,21 @@
                             document.getElementsByClassName("sta2")[1].appendChild(temp.option2);
                         }
                     } else {
+                        if (sets.optg == 1 && Array.isArray(sta.skana[temp.select].og)) {
+                           document.getElementsByClassName("sta2")[0].appendChild(htmlToNode([...new Array(sta.skana[temp.select].og.length)].map((_,ir) => `<optgroup class="sel_optg" label="${sta.skana[temp.select].og[ir][0]}"></optgroup>`)));
+                           document.getElementsByClassName("sta2")[1].innerHTML = document.getElementsByClassName("sta2")[0].innerHTML;
+                           temp.ogi = 0;
+                           for (let value2 of sta.skana[temp.select].sta) {
+                            temp.option = document.createElement("option");
+                            temp.option.text = value2[1];
+                            if (value2[6] === false || /2200|2218/.test(temp.select)) temp.option.value = value2[0];
+                            else temp.option.value = value2[6];
+                            temp.option2 = temp.option.cloneNode(true);
+                            document.querySelectorAll(".sta2")[0].getElementsByTagName("optgroup")[temp.ogi].appendChild(temp.option);
+                            document.querySelectorAll(".sta2")[1].getElementsByTagName("optgroup")[temp.ogi].appendChild(temp.option2);
+                            if (sta.skana[temp.select].og[temp.ogi][1] == value2[0]) temp.ogi++;
+                           } 
+                        } else {
                         for (let value2 of sta.skana[temp.select].sta) {
                             temp.option = document.createElement("option");
                             temp.option.text = value2[1];
@@ -1282,7 +1312,7 @@
                             temp.option2 = temp.option.cloneNode(true);
                             document.getElementsByClassName("sta2")[0].appendChild(temp.option);
                             document.getElementsByClassName("sta2")[1].appendChild(temp.option2);
-                        }
+                        }}
                     } mode = 1;
                 }
             } else {
@@ -1441,6 +1471,24 @@
                     } document.getElementsByClassName("selectline")[0].appendChild(htmlToNode(`<div class="sta" style="top:${(data2.length * 40 + 60)}px;"><select class="sta2" name="sta" onchange="enter(${(data2.length + 1)},1)"><option value="" hidden>駅を選択</option></select></div>`));
                     if (value == 0) document.getElementsByClassName("sta2")[0].innerHTML = '<option value="" hidden>駅を選択</option>';
                     if (!isNaN(parseFloat(temp.select))){
+                        if (sets.optg == 1 && Array.isArray(sta.skana[temp.select].og)) {
+                           document.getElementsByClassName("sta2")[(value - 0 + 1)].appendChild(htmlToNode([...new Array(sta.skana[temp.select].og.length)].map((_,ir) => `<optgroup class="sel_optg" label="${sta.skana[temp.select].og[ir][0]}"></optgroup>`)));
+                           if (value == 0) document.getElementsByClassName("sta2")[0].appendChild(htmlToNode([...new Array(sta.skana[temp.select].og.length)].map((_,ir) => `<optgroup class="sel_optg" label="${sta.skana[temp.select].og[ir][0]}"></optgroup>`)));
+                           temp.ogi = 0;
+                           for (let value2 of sta.skana[temp.select].sta) {
+                            temp.option = document.createElement("option");
+                            temp.option.text = value2[1];
+                            if (value2[6] === false || /2200|2218/.test(temp.select)) temp.option.value = value2[0];
+                            else temp.option.value = value2[6];
+                            temp.option2 = temp.option.cloneNode(true);
+                            document.querySelectorAll(".sta2")[(value - 0 + 1)].getElementsByTagName("optgroup")[temp.ogi].appendChild(temp.option);
+                            if (value == 0) {
+                                temp.option2 = temp.option.cloneNode(true);
+                                document.querySelectorAll(".sta2")[0].getElementsByTagName("optgroup")[temp.ogi].appendChild(temp.option2);
+                            }
+                            if (sta.skana[temp.select].og[temp.ogi][1] == value2[0]) temp.ogi++;
+                           } 
+                        } else {
                         for (let value2 of sta.skana[temp.select].sta) {
                             temp.option = document.createElement("option");
                             temp.option.text = value2[1];
@@ -1450,7 +1498,7 @@
                                 temp.option2 = temp.option.cloneNode(true);
                                 document.getElementsByClassName("sta2")[0].appendChild(temp.option2);
                             } document.getElementsByClassName("sta2")[(value - 0 + 1)].appendChild(temp.option);
-                        }
+                        }}
                     } else {
                         for (let value2 of sta.kana[temp.select].sta) {
                             temp.option = document.createElement("option");
@@ -1588,7 +1636,7 @@
                 if (k114.ok && k114.ok2 && (/2|3|4|5|6|8|11/.test((temp.c.city[1][0][0] ?? 3).toString()))) {
                     if (temp.sf[0].length > 2 && temp.sf[0][2] > 20 && temp.sf[1].length > 1 && temp.sf[1][2] > 20) info.add(0,"規程114条適用の可能あり/マルス非対応のため適用不可");
                 } else if (k114_tf) return false;
-                else if (!k114_ok) { //k114_okだったもとは
+                else if (!k114.ok) { //k114_okだったもとは
                     info.add(0,"規程114条適用の可能性あり");
                     //return false;
                 } else {
@@ -2056,7 +2104,7 @@
                         if (i > 0 && i < data2.length - 1) {
                             info.add(0,"東武鉄道に通過連絡運輸の設定はないため発売不可");
                             temp.dup = true;
-                        } else if (((i == 1 && /^6311109$|^6312133$/.test(data2[1].sta[0][0])) || (i == 0 && /^6311109$|6312133$/.test(data2[0].sta.at(-1)[0]) && data2.length > 1)) && data2[i].sta.some(e => e[0] == 6312131 || e[0] == 6312134 || e[0] == 6311107 || e[0] == 6312401) && data2.length > 1) {
+                        } else if (((i == 1 && /^6311109$|^6312133$/.test(data2[1].sta[0][0])) || (i == 0 && /^6311109$|6312133$/.test(data2[0].sta.at(-1)[0]) && data2.length > 1)) && data2[i].sta.some(e => e[0] == 6312131 || e[0] == 6312134 || e[0] == 6311103 || e[0] == 6312401) && data2.length > 1) {
                             if ((i == 0 && data2[1].line == "2581") || (i == data2.length - 1 && data2.at(-2).line == "2581"));
                             else {
                                 info.add(0,"東武鉄道方の連絡運輸範囲外");
@@ -2088,7 +2136,59 @@
                         if (temp.i9 < 12) temp.i3 = data.s["5566"].find(e => e[0] <= temp.i9 && temp.i9 <= e[1])[2];
                         else temp.i3 = Math.ceil(customround(((Math.ceil(customround(Math.ceil(customround(20.05 * temp.i9) / 10) * 10)) * 1.1) / 10))) * 10;
                         temp.c.skiro.push([temp.i91,temp.i3,data2[i].line]);
-                    } else if (data2[i].line == 9581) {
+                    } else if (data2[i].line == "6540") { //近鉄天王寺接続、柏原接続
+                        temp.c.kin = {
+                            k:[/^76133(18|19)$/.test(data2[i].sta[0][0]),/^76133(18|19)$/.test(data2[i].sta.at(-1)[0])],
+                            te:[/^76131(0[1-9]|1[0-5])$/.test(data2[i].sta[0][0]),/^76131(0[1-9]|1[0-5])$/.test(data2[i].sta.at(-1)[0])],
+                            y:[/^76135(4[0-9]|5[0-4])$/.test(data2[i].sta[0][0]),/^76135(4[0-9]|5[0-4])$/.test(data2[i].sta.at(-1)[0])],
+                            n:[/^76132(19|2[0-6])$/.test(data2[i].sta[0][0]),/^76132(19|2[0-6])$/.test(data2[i].sta.at(-1)[0])],
+                            yk:0,yk2:0,yk3:0
+                        };
+                        if (temp.c.kin.k[0] && temp.c.kin.k[1]) temp.i91 = Math.abs(data2[i].sta[0][4] - data2[i].sta.at(-1)[4]);
+                        else if ((temp.c.kin.y[0] || data2[i].sta[0][0] == 7611439) && (temp.c.kin.y[1] || data2[i].sta.at(-1)[0] == 7611439)) {
+                            temp.i91 = customround(Math.abs(data2[i].sta[0][4] - data2[i].sta.at(-1)[4]));
+                            temp.c.kin.yk2 = temp.i91;
+                        }
+                        else if ((temp.c.kin.k[0] && temp.c.kin.te[1]) || (temp.c.kin.k[1] && temp.c.kin.te[0])) temp.i91 = Math.abs(data2[i].sta[0][4] - 16.3) + Math.abs(16.3 - data2[i].sta.at(-1)[4]);
+                        //else if (temp.c.kin.k[1] && temp.c.kin.te[0]) temp.i91 = Math.abs(data2[i].sta.at(-1)[4] - 16.3) + data2[i].sta[0][4];
+                        else if ((temp.c.kin.y[0] && temp.c.kin.n[1]) || (temp.c.kin.y[1] && temp.c.kin.n[0])) {
+                            temp.i91 = Math.abs(18.3 - data2[i].sta[0][4]) + Math.abs(18.3 - data2[i].sta.at(-1)[4]);
+                            temp.c.kin.yk2 = (temp.c.kin.y[1]) ? Math.abs(39.7 - data2[i].sta.at(-1)[4]) : Math.abs(39.7 - data2[i].sta[0][4]);
+                        } else if (temp.c.kin.y[0] || temp.c.kin.y[1]) {
+                            temp.i91 = Math.abs(data2[i].sta[0][4] - data2[i].sta.at(-1)[4]);
+                            temp.c.kin.yk2 = (temp.c.kin.y[1]) ? Math.abs(39.7 - data2[i].sta.at(-1)[4]) : Math.abs(39.7 - data2[i].sta[0][4]);
+                        }
+                        else temp.i91 = Math.abs(data2[i].sta[0][4] - data2[i].sta.at(-1)[4]);
+                        temp.i9 = Math.ceil(customround(temp.i91));
+                        if (temp.c.kin.yk2 > 0) {
+                            temp.c.kin.yk3 = Math.ceil(customround(temp.c.kin.yk2));
+                            temp.c.kin.yk = data.s["6545"].find(e => e[0] <= temp.c.kin.yk3 && temp.c.kin.yk3 <= e[1])[2];
+                        }
+                        temp.c.skiro.push([temp.i91,data.s["6540"].find(e => e[0] <= temp.i9 && temp.i9 <= e[1])[2] + temp.c.kin.yk,data2[i].line]);
+                        if (data2.length > 1 && (i == 0 || i == data2.length - 1)) {
+                            temp.c.kin.st = (i == 0) ? [data2[0].sta.at(-1)[0],data2[0].sta[0][0]] : [data2.at(-1).sta[0][0],data2.at(-1).sta.at(-1)[0]];
+                            if (temp.c.kin.st[0] == 7613101) {
+                                if (/^7613115$|^761331(8|9)$|^7611439$|^76135(4[0-9]|5[0-4])$/.test(temp.c.kin.st[1])) {
+                                    info.add(0,"近鉄線天王寺接続/旅客運賃非設定駅");
+                                    temp.dup = true;
+                                }
+                            } else if (temp.c.kin.st[0] == 7613318) {
+                                if (/^761310[2-9]$|^7613225$|^7611439$|^76135(4[0-9]|5[0-4])$/.test(temp.c.kin.st[1])) {
+                                    info.add(0,"近鉄線柏原接続/旅客運賃非設定駅");
+                                    temp.dup = true;
+                                }
+                            } else if (temp.c.kin.st[0] == 7613545) {
+                                if (!/^7611439$|^76135(4[0-9]|5[0-4])$/.test(temp.c.kin.st[1])) {
+                                    info.add(0,"近鉄線吉野口接続/旅客運賃非設定駅");
+                                }
+                            }
+                            if (/^761310[2-9]$|^7613225$/.test(temp.c.kin.st[1]) && !/^[278]$/.test(ptype)) info.add(0,`社線${(i == 0) ? "発" : "着"}駅別表に＊あり/注意`);
+                        } else if (i > 0 && i < data2.length - 1) {
+                            info.add(0,"近鉄線の通過連絡運輸は、松阪・鶴橋間のみの設定です。");
+                            temp.dup = true;
+                        }
+                    }
+                    else if (data2[i].line == "9581") {
                         if (data2[i].sta[0][4] < 0 && data2[i].sta.at(-1)[4] >= 0) temp.i91 = customround(Math.abs(data2[i].sta[0][4]) + Math.abs(data2[i].sta.at(-1)[4] - 9.8));
                         else if (data2[i].sta[0][4] >= 0 && data2[i].sta.at(-1)[4] < 0) temp.i91 = customround(Math.abs(data2[i].sta.at(-1)[4]) + Math.abs(data2[i].sta[0][4] - 9.8));
                         else temp.i91 = customround(Math.abs(data2[i].sta[0][4] - data2[i].sta.at(-1)[4]));
@@ -2250,6 +2350,17 @@
                             } else if ((data2[i].sta[0][0] == 7611601 || data2[i].sta.at(-1)[0] == 7611601) && i > 0 && i < data2.length - 1) {
                                 info.add(0,"近鉄線の通過連絡運輸は、松阪・鶴橋間のみの設定です。");
                                 temp.dup = true;
+                            } else if (/^761180[1-5]/.test(data2[i].sta[0][0].toString()) || /^761180[1-5]/.test(data2[i].sta.at(-1)[0].toString())) {
+                                temp.i91 = Math.abs(customround(data2[i].sta.at(-1)[4] - data2[i].sta[0][4]));
+                                temp.i9 = Math.ceil(temp.i91);
+                                temp.c.skiro.push([temp.i91,data.s["6540"].find(e => e[0] <= temp.i9 && temp.i9 <= e[1])[2],data2[i].line]);
+                                if (data2.length > 1 && (i == 0 || i == data2.length - 1)) info.add(0,`社線${(i == 0) ? "発" : "着"}駅別表に＊あり/注意`);
+                                continue;
+                            }
+                            if (data2.length > 1 && (i == 0 || i == data2.length - 1)) {
+                                temp.c.kin = {};
+                                temp.c.kin.st = (i == 0) ? [data2[0].sta.at(-1)[0],data2[0].sta[0][0]] : [data2.at(-1).sta[0][0],data2.at(-1).sta.at(-1)[0]];
+                                if (/^7611158$|^7614261$|^7614271$|^76116(08|16)$|^761180[2-5]$/.test(temp.c.kin.st[1]) && !/^[278]$/.test(ptype)) info.add(0,`社線${(i == 0) ? "発" : "着"}駅別表に＊あり/注意`);
                             }
                         } else if (data2[i].line == "9520") {
                             if (i > 0 && i < data2.length - 1) {
@@ -2660,7 +2771,11 @@
                             }
                         } if (temp.i6) {
                             temp.i6 = data2[i].sta.findIndex((e) => e[0] == 441031);
-                            for (let i5 = temp.i6 + 1;i5 < data2[i].sta.length;i5++) data2[i].sta[i5][4] += 0.2;
+                            if (data2[i].sta.at(-1)[4] - data2[i].sta[0][4] > 0) {
+                               for (let i5 = temp.i6 + 1;i5 < data2[i].sta.length;i5++) data2[i].sta[i5][4] += 0.2;
+                            } else {
+                               for (let i5 = temp.i6 + 1;i5 < data2[i].sta.length;i5++) data2[i].sta[i5][4] -= 0.2;
+                            }
                             info.add(0,"尾久経由の営業㌔で計算");
                         }
                     }
@@ -3691,8 +3806,8 @@
             temp.sres = [0,0]; //[キロ、金額]
             if (ptype == 2) temp.i16 = false;
             temp.i12 = 0;
-            temp.i23 = [0,0,0,0,0,0,0,0,0,0,0];//["6201の割引","6204の割引","6542の割引（近鉄鶴橋接続）","4551の割引（鹿島神宮接続）","9508","4666","4617","4637","6208","4559","4608"]
-            temp.i24 = ["6201","6204","6542","4551","9508","4666","4617","4637","6208","4559","4608"];
+            temp.i23 = [0,0,0,0,0,0,0,0,0,0,0,0];//["6201の割引","6204の割引","6542の割引（近鉄鶴橋接続）","4551の割引（鹿島神宮接続）","9508","4666","4617","4637","6208","4559","4608","6540"]
+            temp.i24 = ["6201","6204","6542","4551","9508","4666","4617","4637","6208","4559","4608","6540"];
             if (data2.length == 2 && ((data2[0].line == "ナナオ" && data2[1].line == "6201" && /7821501|7821505/.test(data2[1].sta[data2[1].sta.length - 1][0])) || (data2[0].line == "6201" && data2[1].line == "ナナオ" && /7821501|7821505/.test(data2[0].sta[0][0])))) {
                 if (data2[1].line == "6201") temp.i22 = Math.ceil(customround(Math.abs(data2[1].sta[0][4] - data2[1].sta[data2[1].sta.length - 1][4])));
                 else temp.i22 = Math.ceil(customround(Math.abs(data2[0].sta[data2[0].sta.length - 1][4] - data2[0].sta[0][4])));
@@ -3710,13 +3825,17 @@
                     temp.i23[1] = 10;
                     info.add(0,`あいの風と氷見/城端/高山線との乗継割引により大人${temp.i23[1]}円引`);
                 }
-            } else if (data2.length == 2 && ((data2[0].line == "オオサ1" && data2[1].line == "6542" && data2[1].sta.length > 1) || (data2[0].line == "6542" && data2[1].line == "オオサ1" && data2[0].sta.length > 1))) { //近鉄線・鶴橋接続の乗継割引
-                if (data2[1].line == "6542") temp.i22 = Math.ceil(customround(Math.abs(data2[1].sta[0][4] - data2[1].sta[data2[1].sta.length - 1][4])));
+            } else if (data2.length == 2 && ((data2[0].line == "オオサ1" && data2[1].line == "6542" && data2[1].sta.length > 1) || (data2[0].line == "6542" && data2[1].line == "オオサ1" && data2[0].sta.length > 1) || (data2[0].line == "カンサ" && data2[1].line == "6540" && data2[1].sta[0][0] == 7613318 && data2[1].sta.length > 1) || (data2[0].line == "6540" && data2[1].line == "カンサ" && data2[0].sta.at(-1)[0] == 7613318 && data2[0].sta.length > 1))) { //近鉄線・鶴橋、柏原接続の乗継割引
+                let kini = 0;
+                if (data2[1].line == "6542" || data2[1].line == "6540") {
+temp.i22 = Math.ceil(customround(Math.abs(data2[1].sta[0][4] - data2[1].sta[data2[1].sta.length - 1][4])));
+        kini = 1;
+}
                 else temp.i22 = Math.ceil(customround(Math.abs(data2[0].sta[data2[0].sta.length - 1][4] - data2[0].sta[0][4])));
                 if (customround(temp.c.kiro[0][0]) <= 3 && temp.i22 <= 3)  {
-                    temp.i23[2] = 10;
+                    temp.i23[(data2[kini].line == "6540") ? 11 : 2] = 10;
                     temp.res -= 10;
-                    info.add(0,"近鉄線鶴橋接続・乗継割引／大人20円引");
+                    info.add(0,`近鉄線${(data2[kini].line == "6540") ? "柏原" : "鶴橋"}接続・乗継割引／大人20円引`);
                 }
             } else if (data2.length == 2 && ((data2[0].sta[0][0] == 6271213 && data2.at(-1).sta.at(-1)[0] == 430404) || (data2[0].sta[0][0] == 430404 && data2.at(-1).sta.at(-1)[0] == 6271213))) {
                 temp.i23[3] = 50;
@@ -4592,7 +4711,12 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
                         data23 = JSON.parse(JSON.stringify(sta.skana[v[i]].sta.slice(temp.d2.i[0],temp.d2.i[1] + 1)));
                     } data24 = {sta:data23,line:v[i],skanatf:false};
                     if ("fare" in sta.skana[v[i]] && sta.skana[v[i]].fare != void 0) data24.fare = sta.skana[v[i]].fare;
-                    if (m == 0) st2 = [...new Array(sta.skana[v[i]].sta.length)].map((_,ir) => `<option value="${(typeof sta.skana[v[i]].sta[ir][6] == "number" && sta.skana[v[i]].sta[ir][6].toString().length >= 6) ? sta.skana[v[i]].sta[ir][6] : sta.skana[v[i]].sta[ir][0]}" ${(sta.skana[v[i]].sta[ir][0] == data24.sta.at(-1)[0]) ? "selected" : ""}>${sta.skana[v[i]].sta[ir][1]}</option>`).join("");
+                    if (m == 0) {
+                        console.log(v[i],...v,JSON.parse(JSON.stringify(data24)));
+                        if (sets.optg == 1 && Array.isArray(sta.skana[v[i]].og)) {temp.ogi = 0;st2 = "";for (let ir = 0;ir < sta.skana[v[i]].sta.length;ir++) { st2 += `${(ir == 0) ? `<optgroup class="sel_optg" label="${sta.skana[v[i]].og[temp.ogi][0]}">` : "" }<option value="${(typeof sta.skana[v[i]].sta[ir][6] == "number" && sta.skana[v[i]].sta[ir][6].toString().length >= 6) ? sta.skana[v[i]].sta[ir][6] : sta.skana[v[i]].sta[ir][0]}" ${(sta.skana[v[i]].sta[ir][0] == data24.sta.at(-1)[0]) ? "selected" : ""}>${sta.skana[v[i]].sta[ir][1]}</option>`; 
+                        if (ir == sta.skana[v[i]].sta.length - 1) st2 += "</optgroup>";
+                        else if (sta.skana[v[i]].og[temp.ogi][1] == sta.skana[v[i]].sta[ir][0]) {st2 += `</optgroup><optgroup class="sel_optg" label="${sta.skana[v[i]].og[temp.ogi + 1][0]}">`;temp.ogi++;}}
+                        } else st2 = [...new Array(sta.skana[v[i]].sta.length)].map((_,ir) => `<option value="${(typeof sta.skana[v[i]].sta[ir][6] == "number" && sta.skana[v[i]].sta[ir][6].toString().length >= 6) ? sta.skana[v[i]].sta[ir][6] : sta.skana[v[i]].sta[ir][0]}" ${(sta.skana[v[i]].sta[ir][0] == data24.sta.at(-1)[0]) ? "selected" : ""}>${sta.skana[v[i]].sta[ir][1]}</option>`).join("");}
                 } else {
                     temp.d2.i = [sta.kana[v[i]].sta.findIndex(e => e[0] == v[i - 1]),sta.kana[v[i]].sta.findIndex(e => e[0] == v[i + 1])];
                     if (temp.d2.i[0] > temp.d2.i[1]) {
@@ -4634,6 +4758,7 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
                 }
                 data22.push(data24);
                 //console.log(441031,data24)
+                console.log(data22)
                 if (data22.at(-1).sta[0][0] == 441031) { //尾久関連調整
                     //console.log(441031)
                     if (data22[data22.length - 1].sta[1][0] == 441010) data22[data22.length - 1].sta[0][4] = 8.2;
@@ -5225,6 +5350,9 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
                     } else if (event.key == "ArrowUp") {
                         event.preventDefault();
                         hst.f.dom.openclose();
+                    } else if (event.code == "KeyI") {
+                        event.preventDefault();
+                        jcode.f.box.openclose();
                     }
                 }
             } else {
@@ -5615,19 +5743,23 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
                 return String.fromCharCode(s.charCodeAt(0) + 0xFEE0);
             });return str;
         } window.onload = () => {
+            document.getElementsByClassName("line2")[0].appendChild(htmlToNode(`<optgroup label="旅客鉄道会社/JR線在来線" class="jr"></optgroup><optgroup label="新幹線" class="shinka"></optgroup><optgroup label="社/私鉄線（BRT等含む）" class="sha"></optgroup>`));
             for(let value of sta.allkana) {
                 temp.option = document.createElement("option");
                 let v2 = (value.typec() == 2) ? "skana" : "kana";
                 temp.option.text = sta[v2][value].name2;
                 temp.option.value = value;
-                document.getElementsByClassName("line2")[0].appendChild(temp.option);
+                //
+                document.querySelectorAll(".line2")[0].getElementsByClassName((value.typec() == 2) ? "sha" : ((sta.shinka.includes(value)) ? "shinka" : "jr"))[0].appendChild(temp.option);
                 /*sta[v2][value].co =  {};
                 for (let i = 0;i < sta[v2][value].sta.length;i++) {
                     if (v2 == "skana" && sta[v2][value].sta[i][6].toString().length >= 6 && Number
 .isInteger(sta[v2][value].sta[i][6])) sta[v2][value].co[sta[v2][value].sta[i][6].toString()] = i;
                     sta[v2][value].co[sta[v2][value].sta[i][0].toString()] = i;
                 }*/
-            };url.f.ana();
+            };
+            
+            url.f.ana();
             for (let i = 1;i < databox.l;i++) {
                 /*document.getElementsByClassName("databoxtable")[0].innerHTML += document.getElementsByClassName("databox")[0].outerHTML;
                 document.getElementsByClassName("databox")[i].getElementsByTagName("td")[0].innerText = `${tofull(i + 1)}.`;*/
@@ -5668,7 +5800,7 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
             }
             localStorage.setItem("shkey", shkey.tf);
             sets = localStorage.getItem("sets") ?? "und";
-            if (sets === "und") sets = {r:true,mr_seni:true,dst:false,tkp:false,smode_kana:"open",smode_valid:"close",smode_kana2:false,k160:false,k70_2:false,k16032:true,rk6:false,dark:"light"};
+            if (sets === "und") sets = {r:true,mr_seni:true,dst:false,tkp:false,smode_kana:"open",smode_valid:"close",smode_kana2:false,k160:false,k70_2:false,k16032:true,rk6:false,dark:"light",optg:1};
             else {
                 try {
                     sets = JSON.parse(sets);
@@ -5687,6 +5819,7 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
             if (!"k16032" in sets || sets.k16032 == void 0) sets.k16032 = true;
             if (!"rk6" in sets || sets.rk6 == void 0) sets.rk6 = false;
             if (!"dark" in sets || sets.dark == void 0) sets.dark = "light";
+            if (!"optg" in sets || sets.optg == void 0) sets.optg = 1;
             localStorage.setItem("sets",JSON.stringify(sets));
             if (!sets.r) document.getElementById("sets_r").checked = false;
             if (!sets.mr_seni) document.getElementById("mr_seni").checked = false;
@@ -5696,6 +5829,7 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
             if (sets.k70_2 == true) document.getElementById("sets_k70_2").checked = true;
             if (sets.k16032 == true) document.getElementById("sets_k16032").checked = true;
             if (sets.rk6 == true) document.getElementById("sets_rk6").checked = true;
+            if (sets.optg == 0) document.getElementById("sets_optg").checked = false;
             if (sets.dark == "dark" || sets.dark == "light") {
                 document.getElementById("sets_dark").value = sets.dark;
                 document.documentElement.dataset.theme = sets.dark;
@@ -5710,7 +5844,9 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
         } if (sets.smode_kana2 == true) document.getElementById("checkbox_smode_kana2").checked = true;
         }; setsf = {};
         setsf.wr = (v,v2) => {
-            sets[v] = v2;
+            if (v == "optg") {
+                sets.optg = (v2 == true) ? 1 : 0;
+            } else sets[v] = v2;
             localStorage.setItem("sets",JSON.stringify(sets));
             if (v == "dark") {
                 if (v2 == "dark") document.documentElement.dataset.theme = "dark";
