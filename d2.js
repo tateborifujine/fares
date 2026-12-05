@@ -196,7 +196,7 @@ function dst(startId, goalId,es,qs) {　//es関連は、大阪電車特定区間
   dist[goalId] = customround(dist[goalId]);
     console.log(qs2)
   if (flat.length === 0) flat.push(lines[0]);
-  if (typeof es2 === "object" && dist[goalId] < es2.distance && f.fare.kansen.honshu(dist[goalId],4,1) > f.fare.kansen.honshu(es2.distance,4,3));
+  if (typeof es2 === "object" && dist[goalId] < es2.distance && f.fare.kansen.honshu(dist[goalId],4,1) > f.fare.kansen.honshu(es2.distance,4,3)) return es2;
   else if (typeof qs2 === "object" && qs2.lines.length > 0 && dist[goalId] < qs2.distance && f.fare.q(dist[goalId],dist[goalId],3) > f.fare.q(qs2.distance,qs2.distance,2)) return qs2;
   else return {
     distance: dist[goalId],
