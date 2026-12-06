@@ -1353,7 +1353,7 @@
                         temp.select1 = document.getElementsByClassName("sta2")[value];
                         temp.selectedIndex[1] = temp.select1.selectedIndex - 1;
                         temp.select1 = temp.select1.options[temp.select1.selectedIndex].value;
-                    }
+                    };console.log(temp.select0,temp.select1)
                     if ((sta.skana6?.[temp.select0] ?? temp.select0) != (sta.skana6?.[temp.select1] ?? temp.select1)) {
                         if (data2.length >= value && value != 0 && sort != 1) {
                             data2 = data2.slice(0,value - 1);
@@ -2203,7 +2203,15 @@
                         if (sta.skana[data2[i].line].toku.some(e => ((e[0] == data2[i].sta[0][0] && e[1] == data2[i].sta.at(-1)[0]) || (e[1] == data2[i].sta[0][0] && e[0] == data2[i].sta.at(-1)[0])))) {
                             info.add(0,"平成筑豊鉄道/特定運賃適用");
                             temp.c.skiro.push([temp.i91,data.s["9581"][data.s["9581"].findIndex(e => e[0] <= temp.i9 && temp.i9 <= e[1]) - 1][2],data2[i].line]);}
-                        else temp.c.skiro.push([temp.i91,data.s["9581"].find(e => e[0] <= temp.i9 && temp.i9 <= e[1])[2],data2[i].line]);
+                        else if (i == data2.length - 1 && data2[0].line == "9581" && temp.c.skiro.length > 0 && ((/^854120[235]$/.test(data2[0].sta[0][0]) && data2[0].sta.at(-1)[0] == 8541204 && data2.at(-1).sta[0][0] == 8541109 && /^85413(0[1-9]|1[0-5])$/.test(data2.at(-1).sta.at(-1)[0])) || (/^854120[235]$/.test(data2.at(-1).sta.at(-1)[0]) && data2.at(-1).sta[0][0] == 8541204 && data2[0].sta.at(-1)[0] == 8541109 && /^85413(0[1-9]|1[0-5])$/.test(data2[0].sta[0][0])))) {
+                            temp.i91 += temp.c.skiro[0][0];
+                            temp.i9 = Math.ceil(temp.i91);
+                            temp.c.skiro.shift();
+                            temp.c.skiro.push([temp.i91,data.s["9581"].find(e => e[0] <= temp.i9 && temp.i9 <= e[1])[2],data2[i].line]);
+                            info.add(0,"平筑線同士を通算。社とJRで別々の乗車券となります。");
+                        } else {
+                            temp.c.skiro.push([temp.i91,data.s["9581"].find(e => e[0] <= temp.i9 && temp.i9 <= e[1])[2],data2[i].line]);
+                        }
                         if (data2.length == 1);
                         else if (data2.length > 2 && i > 0 && data2.length - 1 > i) {
                             temp.dup = true;
@@ -3045,9 +3053,12 @@
                         info.add(2,"(環)福島経由","天満");
                         console.log(JSON.parse(JSON.stringify(temp.c.city)))
                         if (temp.c.city[1][0][0] !== 7 && temp.c.city[1][0][0] != undefined) {
+                            if (temp.c.city[0][0][0] == 7);
+                            else {
                             temp.c.city[1][1][4][0] -= 0.3;
                             temp.c.city[1][1][0][0] -= 0.3;
-                        } else if (temp.c.city[0][0][0] == 7) {
+                            }
+                        } else if (temp.c.city[0][0][0] == 7 && temp.c.city[1][0][0] !== 7) {
                             temp.c.city[0][1][4][0] -= 0.3;
                             temp.c.city[0][1][0][0] -= 0.3;
                         }
