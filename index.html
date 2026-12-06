@@ -18,7 +18,7 @@
   　{"@context": "https://schema.org","@type": "WebApplication","name": "ふぁれす(fares/JR運賃計算WEB)","url": "https://tatebori.static.jp/f/","image": "https://tatebori.static.jp/f/img/ogp_image.jpg","description": "JR線普通乗車券の運賃計算に特化したwebアプリです。最長普通乗車券といった複雑な経路や、一部の連絡乗車券にも対応しています。経路の保存/読込機能もあります。"}
   　</script>
     <title>ふぁれす(fares/JR運賃計算WEB)</title>
-    <script src="./data.js?v=20261205-2"></script>
+    <script src="./data.js?v=20261206"></script>
     <script src="./tfare.js?v=20261119"></script>
     <script src="./henkan.js?v=20260831"></script>
     <script src="./bunkatsu.js?v=20260804"></script>
@@ -1824,6 +1824,7 @@
             for (let i = 0;i < data2.length;i++) {
                 if (!data2[i].skanatf) {
                     try {
+                        //if (data2[i].sta.length < 2) continue;
                         let i7 = "r";
                         let i72 = "rc";
                         if (sets.r == false || data2[i].line == "2200") i7 = "r99"; //気仙沼・大船渡線BRTの場合と、sets.rがfalseで連絡運輸判定をしない場合、連絡運輸はすべてOK扱いにしておく
@@ -2199,7 +2200,10 @@
                         else if (data2[i].sta[0][4] >= 0 && data2[i].sta.at(-1)[4] < 0) temp.i91 = customround(Math.abs(data2[i].sta.at(-1)[4]) + Math.abs(data2[i].sta[0][4] - 9.8));
                         else temp.i91 = customround(Math.abs(data2[i].sta[0][4] - data2[i].sta.at(-1)[4]));
                         temp.i9 = Math.ceil(temp.i91);
-                        temp.c.skiro.push([temp.i91,data.s["9581"].find(e => e[0] <= temp.i9 && temp.i9 <= e[1])[2],data2[i].line]);
+                        if (sta.skana[data2[i].line].toku.some(e => ((e[0] == data2[i].sta[0][0] && e[1] == data2[i].sta.at(-1)[0]) || (e[1] == data2[i].sta[0][0] && e[0] == data2[i].sta.at(-1)[0])))) {
+                            info.add(0,"平成筑豊鉄道/特定運賃適用");
+                            temp.c.skiro.push([temp.i91,data.s["9581"][data.s["9581"].findIndex(e => e[0] <= temp.i9 && temp.i9 <= e[1]) - 1][2],data2[i].line]);}
+                        else temp.c.skiro.push([temp.i91,data.s["9581"].find(e => e[0] <= temp.i9 && temp.i9 <= e[1])[2],data2[i].line]);
                         if (data2.length == 1);
                         else if (data2.length > 2 && i > 0 && data2.length - 1 > i) {
                             temp.dup = true;
@@ -3908,11 +3912,11 @@ temp.i22 = Math.ceil(customround(Math.abs(data2[1].sta[0][4] - data2[1].sta[data
                     temp.i23[7] = 10;
                     info.add(0,"新宿または登戸接続・乗継割引／大人10円引");
                 }
-            } else if (data2.length == 2 && ((data2[1].line == "6208" && data2[1].sta.length > 1) || (data2[0].line == "6208" && data2[0].sta.length > 1))) {
+            } else if (data2.length == 2 && ((data2[1].line == "6208" && data2[1].sta.length > 1 && data2[1].sta[0][0] == 7811731) || (data2[0].line == "6208" && data2[0].sta.length > 1 && data2[0].sta.at(-1)[0] == 7811731))) {
                 if (data2[1].line == "6208") temp.i22 = Math.ceil(customround(Math.abs(data2[1].sta[0][4] - data2[1].sta[data2[1].sta.length - 1][4])));
                 else temp.i22 = Math.ceil(customround(Math.abs(data2[0].sta[data2[0].sta.length - 1][4] - data2[0].sta[0][4])));
                 let bf = temp.res;
-                if (temp.i22 <= 18)  {
+                if (temp.i22 <= 18 && customround(temp.c.kiro[0][0] + temp.c.kiro[0][1]) <= 10)  {
                     if (temp.i22 <= 8 || (temp.i22 > 9 && temp.i22 <= 11)) temp.i23[8] = 70;
                     else if (temp.i22 <= 9 || (11 < temp.i22 && temp.i22 <= 12)) temp.i23[8] = 50;
                     else if (12 < temp.i22) temp.i23[8] = 30; 
