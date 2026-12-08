@@ -18,7 +18,7 @@
   　{"@context": "https://schema.org","@type": "WebApplication","name": "ふぁれす(fares/JR運賃計算WEB)","url": "https://tatebori.static.jp/f/","image": "https://tatebori.static.jp/f/img/ogp_image.jpg","description": "JR線普通乗車券の運賃計算に特化したwebアプリです。最長普通乗車券といった複雑な経路や、一部の連絡乗車券にも対応しています。経路の保存/読込機能もあります。"}
   　</script>
     <title>ふぁれす(fares/JR運賃計算WEB)</title>
-    <script src="./data.js?v=20261206"></script>
+    <script src="./data.js?v=20261207"></script>
     <script src="./tfare.js?v=20261119"></script>
     <script src="./henkan.js?v=20260831"></script>
     <script src="./bunkatsu.js?v=20260804"></script>
@@ -1817,7 +1817,7 @@
                 k89:false,
                 //sfcity22:-1,
                 sh70:{ut:-1,ts:-1,keiyo:-1,sn:-1},
-                sh69:{hinka:-1,kure:-1,osa:-1},
+                sh69:{hinka:-1,kure:-1,osa:-1,osai:-1},
             };
             //temp.i = {kiro:{eigyo:0,calc:0},district:0};
             [data3,data4,temp.toukachange] = [[],[],false];
@@ -2530,6 +2530,7 @@
                                 data2[i].sta = data2[i].sta.reverse();
                                 for (let i5 = 1;i5 < data2[i].sta.length;i5++) data2[i].sta[i5 - 1][6] = data2[i].sta[i5][6];
                             } info.add(2,"埼京線","東北線");
+                            data2[i].hkana = "トウホ";
                         }
                     }
                 } else if (data2[i].line == "ヒンカ") {
@@ -2555,6 +2556,7 @@
                                 data2[i].sta = data2[i].sta.reverse();
                                 for (let i5 = 1;i5 < data2[i].sta.length;i5++) data2[i].sta[i5 - 1][6] = data2[i].sta[i5][6];
                             } info.add(2,"品鶴線","東海道線");
+                            data2[i].hkana = "トウカ";
                         } else if (data2.length < 1);
                         else if (i > 0 && data2[i - 1].line == "トウカ" && (i + 1  == data2.length || data2[i + 1].line != "シンカ")) temp.c.sh69.hinka = 0;
                         else if (data2.length - 1 > i && data2[i + 1].line == "トウカ" && (i == 0 || data2[i - 1].line != "シンカ")) temp.c.sh69.hinka = 1;
@@ -2591,6 +2593,7 @@
                                 for (let i5 = 1;i5 < data2[i].sta.length;i5++) data2[i].sta[i5 - 1][6] = data2[i].sta[i5][6];
                                 info.add(2,"京葉線","内房線・総武線");
                             } else info.add(2,"京葉線","総武線・内房線");
+                            data2[i].hkana = "ソウフ,ウチホ";
                         } else if (i > 0 && data2[i - 1].line == "ソウフ") temp.c.sh70.keiyo = 0;
                         else if (data2.length - 1 > i && data2[i + 1].line == "ソウフ") temp.c.sh70.keiyo = 1;
                         /*else if (data2.length > 2 && (data2[0].line == "ソウフ" || data2[0].line == "ソウフ2")  && data2[0].sta[0][7]?.[0] == 2) temp.c.sh70.keiyo = 2;
@@ -2761,6 +2764,7 @@
                                 data2[i].sta = data2[i].sta.reverse();
                                 for (let i5 = 1;i5 < data2[i].sta.length;i5++) data2[i].sta[i5 - 1][6] = data2[i].sta[i5][6];
                             } info.add(2,"呉線","山陽線");
+                            data2[i].hkana = "サンヨ";
                         } else if (data2.length > i + 1 && data2[i + 1].line == "サンヨ" && data2[i].sta.at(-1)[0] == 800611) temp.c.sh69.kure = 0;
                         else if (i > 0 && data2[i - 1].line == "サンヨ" && data2[i].sta[0][0] == 800611) temp.c.sh69.kure = 1;
                     }
@@ -2784,6 +2788,7 @@
                                 data2[i].sta = data2[i].sta.reverse();
                                 for (let i5 = 1;i5 < data2[i].sta.length;i5++) data2[i].sta[i5 - 1][6] = data2[i].sta[i5][6];
                             } info.add(2,"東森経由","大沼公園経由");
+                            data2[i].hkana = "ハコタ";
                         }
                     }
                 } else if (data2[i].line == "トウホ") {
@@ -2857,6 +2862,7 @@
                     else if (temp.c.city[0][0][0] == 7) temp.c.sh69.osa = 1;
                     else if (temp.c.city[1][0][0] == 7) temp.c.sh69.osa = 2;
                     else if (temp.c.city[1][0][0] != void 0) temp.c.sh69.osa = 3;
+                    temp.c.sh69.osai = i;
                 }
                 if (data2[i].sta[1][6] == undefined || data2[i].sta[1][6] == '') data2[i].sta[1][6] = data2[i].sta[0][6];
                 temp.i4 = [data2[i].sta[0][6].numtoarr(),data2[i].sta[1][6].numtoarr()];
@@ -3011,20 +3017,21 @@
             } else temp.c.flag[7] = false;
             data5 = {};
             temp.c.t = [//分岐駅通過特例用データ格納位置
-                //[始点からの最小駅数,終着からの最小駅数,重複判明駅,分岐先路線の最初の駅,[履歴を削除する駅],どれぐらい判定をスキップするか,削除距離,削除する距離の会社,区間名称]
-                [3,4,441004,441101,["441004","441003"],1,4.4,2,"上野-日暮里"],
-                [2,3,301129,301152,["301131"],0,6,2,"長岡-宮内"],
-                [3,4,220811,231512,["220810","220811"],1,9.6,2,"山形-羽前千歳"],
-                [2,3,220811,221601,["220810"],0,3.8,2,"山形-北山形"],
-                [2,3,231006,421439,["231007"],0,9.8,2,"郡山-安積永盛"],
-                [3,4,411013,411091,["411012","411013"],1,23.4,2,"宇都宮-宝積寺"],
-                [3,4,530142,530522,["530142","530116"],1,6.6,3,"名古屋-金山"],
-                [5,6,650609,650402,["650608","650609","650610","650611"],3,31.8,4,"岡山-倉敷"],
-                [4,5,650631,651112,["650608","650631","650627"],2,14.6,4,"岡山-東岡山"],
-                [2,3,912031,912041,["912032"],0,3.2,2,"長崎-浦上"],
-                [5,6,930149,931501,["930121","930149","930122","930147"],3,21.8,6,"熊本-宇土"],
+                //[始点からの最小駅数,終着からの最小駅数,重複判明駅,分岐先路線の最初の駅,[履歴を削除する駅],どれぐらい判定をスキップするか,削除距離,削除する距離の会社,区間名称,[駅1,駅2]]
+                [3,4,441004,441101,["441004","441003"],1,4.4,2,"上野-日暮里",[441003,441018]],
+                [2,3,301129,301152,["301131"],0,6,2,"長岡-宮内",[301131,301215]],
+                [3,4,220811,231512,["220810","220811"],1,9.6,2,"山形-羽前千歳",[220810,220816]],
+                [2,3,220811,221601,["220810"],0,3.8,2,"山形-北山形",[220810,220816]],
+                [2,3,231006,421439,["231007"],0,9.8,2,"郡山-安積永盛",[231007,411027]],
+                [3,4,411013,411091,["411012","411013"],1,23.4,2,"宇都宮-宝積寺",[411012,411021]],
+                [3,4,530142,530522,["530142","530116"],1,6.6,3,"名古屋-金山",[530116,530140]],
+                [5,6,650609,650402,["650608","650609","650610","650611"],3,31.8,4,"岡山-倉敷",[650608,650614]],
+                [4,5,650631,651112,["650608","650631","650627"],2,14.6,4,"岡山-東岡山",[650608,610623]],
+                [2,3,912031,912041,["912032"],0,3.2,2,"長崎-浦上",[912032,912024]],
+                [5,6,930149,931501,["930121","930149","930122","930147"],3,21.8,6,"熊本-宇土",[930121,939143]],
             ];temp.c.t2 = new Array(5).fill(false);
             temp.c.t3 = {};
+            temp.c.tt = new Array(temp.c.t.length).fill(false);
             temp.i16 = true;
             if (temp.c.city[1][0][0] == undefined) temp.i16 = false;
             temp.i17 = false;
@@ -3073,7 +3080,7 @@
             toho2:for (let i = 0;i < data4.length;i++) {
                 if (data4[i][0] == temp.c.city[1][2]) temp.i16 = false;
                 if (data4.length > i + 9 && ((data4[i][0] == 610130 && data4[i + 4][0] == 620504 && data4[i + 9][0] == 620831) || (data4[i][0] == 620831 && data4[i + 5][0] == 620504 && data4[i + 9][0] == 610130))) {
-                    if (data4.some((e) => /^610531$|^610511$|^610506$/.test(e[0])));
+                    if (data4.some((e) => /^610513$|^610511$|^610506$/.test(e[0])));
                     else {
                         temp.c.kiro[4][0] -= 0.3;
                         temp.c.kiro[0][0] -= 0.3;
@@ -3087,7 +3094,7 @@
                         } else if (temp.c.city[0][0][0] == 7 && temp.c.city[1][0][0] !== 7 && temp.c.sh69.osa < 2) {
                             temp.c.city[0][1][4][0] -= 0.3;
                             temp.c.city[0][1][0][0] -= 0.3;
-                        }
+                        } data2[temp.c.sh69.osai].hkana = "オオサ1";
                     }
                 }
                 if (data5[data4[i][0].toString()] == undefined) data5[data4[i][0].toString()] = 1;
@@ -3108,6 +3115,7 @@
                                   delete temp.c.t3[temp.c.t[i2][4][i3].toString()];
                                 }
                                 temp.i12 = false;
+                                temp.c.tt[i2] = true;
                                 break;
                             }
                         } if ((i <= data4.length - 2 && i >= 3 && ((data4[i][0] == 610115 && data4[i + 1][0] == 611201) || (data4[i][0] == 610115 && data4[i - 3][0] == 611201)))) {
@@ -3509,6 +3517,7 @@
                         temp.c.kiro[0][0] -= 22;
                         temp.c.kiro[4][0] -= 22;
                         info.add(0,"呉経由を西条経由に補正/マルス非対応");
+                        if (data2[0].line == "クレ") data2[0].hkana = "サンヨ";
                     }
                 }
             } else if (data2.at(-1).sta.at(-1)[0] == 801523 && temp.sf[1].length > 2 && temp.sf[1][2] == 9 && data2.length > 1) {
@@ -3522,6 +3531,7 @@
                         temp.c.kiro[0][0] -= 22;
                         temp.c.kiro[4][0] -= 22;
                         info.add(0,"呉経由を西条経由に補正/マルス非対応");
+                        if (data2.at(-1).line == "クレ") data2[data2.length - 1].hkana = "サンヨ";
                     }
                 }
             }
@@ -3694,12 +3704,16 @@
                        info.add(2,"品鶴線","東海道線");
                        temp.c.kiro[0][0] -= 2.9;
                        temp.c.kiro[2][0] -= 2.9;
+                       if (data2[1].line == "ヒンカ") data2[1].hkana = "トウカ";
+                       else if (data2.at(-2).line == "ヒンカ") data2[data2.length - 2].hkana = "トウカ";
                    }
                 } else if ((temp.sf[0][2] == 4 && temp.c.city[0][2] == 440111) || (temp.sf[1][2] == 4 && temp.c.city[1][2] == 440111)) {
                     if (!data3.some(e => /^440109$|^440107$/.test(e[0]))) {
                        info.add(2,"品鶴線","東海道線");
                        temp.c.kiro[0][0] -= 2.9;
                        temp.c.kiro[2][0] -= 2.9;
+                       if (data2[1].line == "ヒンカ") data2[1].hkana = "トウカ";
+                       else if (data2.at(-2).line == "ヒンカ") data2[data2.length - 2].hkana = "トウカ";
                    }
                 }
             } if (temp.c.sh69.kure != -1 && yano.m) {
@@ -3708,6 +3722,8 @@
                        info.add(2,"呉線","山陽線");
                        temp.c.kiro[0][0] -= 22;
                        temp.c.kiro[4][0] -= 22;
+                       if (data2[1].line == "クレ") data2[1].hkana = "サンヨ";
+                       else if (data2.at(-2).line == "クレ") data2[data2.length - 2].hkana = "サンヨ";
                     }
                 }
             }

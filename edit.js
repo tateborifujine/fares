@@ -135,3 +135,304 @@ edit.f.box2.open = () => {
     if (document.getElementById("edit2box").style.display == "inline") document.getElementById("edit2box").style.display = "none";
     else document.getElementById("edit2box").style.display = "inline";
 }
+
+let j = {f:{},t:{},l:[]};
+j.f.cre = () => {
+    if (data2.length == 0) {
+        console.log("経路を入力してください。");
+        return false;
+    }  
+    j.l = [];
+    j.t.d3 = JSON.parse(JSON.stringify(data3));
+    j.t.d32 = [...new Array(j.t.d3.length)].map((_,ir) => j.t.d3[ir][0]);
+    j.t.k70i = -1;
+    if (temp.c.k70.length == 0);
+    else if (temp.c.k70[0][3] != void 0) j.t.k70i = 0;
+    else if (temp.c.k70.length > 1 && temp.c.k70[1][3] != void 0) j.t.k70i = 1;
+    jfor: for (let i = 0;i < data2.length;i++) {
+        if (data2[i].line == "オオサ2") {
+            if (data2[i]?.hkana != void 0){
+                if (i > 0 && data2[i - 1].line == "カンサ") {
+                    if (/^620506$|^620831$/.test(data2[i].sta[0][0]) && /^620506$|^620831$/.test(j.l.at(-1)[0])) {
+                        j.l.pop();
+                        if (/^610130$|^61050[1-7]$/.test(data2[i].sta.at(-1)[0])) j.l.push([620831]);
+                    }
+                } if (i + 1 < data2.length && data2[i + 1].line == "カンサ") {
+                    if (/^620506$|^620831$/.test(data2[i].sta.at(-1)[0])) {
+                        if (/^610130$|^61050[1-7]$/.test(data2[i].sta[0][0])) j.l.push([620831]);
+                        continue;
+                    }
+                } 
+            } else {
+                if (data2[i].sta[0][0] == 610130) {
+                    if (/^620832$|^620506$|^620831$/.test(data2[i].sta.at(-1)[0])) {
+                        j.t.osai = data3.findIndex(e => e[0] == 620831);
+                        if (j.t.osai > 2 && data3[j.t.osai - 2][0] == 620832) {
+                            if (data3[j.t.osai][0] == 610506 || j.t.osai == data3.length - 1) { //610506は寺田町
+                               j.l.push([610501]); //(環)福島 
+                            } else j.l.push([620832]); //今宮
+                            j.t.osai2 = data2.findIndex(e => e.sta.some(e => e[0] == 620831));
+                            if (data2[j.t.osai2].line == "オオサ2") i = j.t.osai2;
+                            else i = j.t.osai2 - 1;
+                            continue;
+                        }
+                    }
+                } else if (data2[i].sta.at(-1)[0] == 610130) {
+                    if (/^620832$|^620506$|^620831$/.test(data2[i].sta[0][0])) {
+                        j.t.osai = data3.findIndex(e => e[0] == 620831);
+                        if (j.t.osai + 2 < data3.length && data3[j.t.osai + 2][0] == 620832) {
+                            j.t.osai2 = data2.findIndex(e => e.sta.some(e => e[0] == 620831));
+                            if (j.l.at(-1)[0] == 620506) j.l.pop();
+                            if (j.l.at(-1)[0] == 620831 && data2[j.t.osai2].line == "カンサ") j.l.pop();
+                            if (j.l.at(-1)[0] != 620832) j.l.push([620832]);
+                            if (data3[j.t.osai][0] == 610506 || j.t.osai == data3.length - 1) { //610506は寺田町
+                               j.l.push([610501]); //(環)福島 
+                            } else j.l.push([620832]); //今宮
+                            j.l.push([610130]);
+                            continue;
+                        }
+                    }
+                }
+                if (i > 0 && data2[i - 1].line == "カンサ") {
+                    if (/^620506$|^620831$/.test(data2[i].sta[0][0]) && /^620506$|^620831$/.test(j.l.at(-1)[0])) {
+                        j.l.pop();
+                        if (/^610130$|^61050[1-7]$/.test(data2[i].sta.at(-1)[0])) j.l.push([620832]);
+                    }
+                } else if (/^610130$|^61050[1-7]$/.test(data2[i].sta.at(-1)[0]) && /^620506$|^620831$/.test(data2[i].sta[0][0])) j.l.push([620832]);
+                if (i + 1 < data2.length && data2[i + 1].line == "カンサ") {
+                    if (/^620506$|^620831$/.test(data2[i].sta.at(-1)[0])) {
+                        if (/^610130$|^61050[1-7]$/.test(data2[i].sta[0][0])) j.l.push([620832]);
+                        continue;
+                    }
+                } else if (/^610130$|^61050[1-7]$/.test(data2[i].sta[0][0]) && /^620506$|^620831$/.test(data2[i].sta.at(-1)[0])) j.l.push([620832]);
+            }
+        } else if (data2[i].line == "ヨサン9") {
+            if (i > 0 && /^701455$|^701481$/.test(data2[i - 1].sta.at(-2)[0]) && /^701486$|^701464$/.test(j.l.at(-1)[0])) j.l.pop();
+            if (i + 1 < data2.length && /^701455$|^701481$/.test(data2[i + 1].sta[1][0])) continue;    
+        }
+        else if (data2[i]?.hkana != void 0) {
+            if (i > 0 && data2[i].hkana == data2[i - 1].line) j.l.pop();
+            if (i + 1 < data2.length && data2[i].hkana == data2[i + 1].line) continue;
+        } else if (sta.tj[data2[i].line] != void 0) {
+            if (data2[i].sta.length == sta.kana[data2[i].line].sta.length) {
+                j.l.push([sta.tj[data2[i].line]]);
+            }
+        } else if (sta.shinka.includes(data2[i].line)) {
+            j.t.m = (data2[i].sta.at(-1)[4] - data2[i].sta[0][4] > 0) ? true : false;
+            for (let i3 = 1;i3 < temp.c.t.length;i3++) {
+                if (temp.c.tt[i3]) {
+                    if (temp.c.t[i3][9][0] == data2[i].sta[0][0] && temp.c.t[i3][9][1] == data2[i].sta[1][0]) {
+                        if (j.l.length > 0 && j.l.at(-1)[0] == temp.c.t[i3][9][0]) j.l[j.l.length - 1] = [temp.c.t[i3][9][1]]
+                        else j.l.push([temp.c.t[i3][9][1]]);
+                        break;
+                    }
+                }
+            }
+            for (let i2 = 1;i2 < data2[i].sta.length;i2++) {
+                //if (i2 < data2.length - 1 && data2[i].sta[i2][0] == 610156) j.l.push([610145]);
+                
+                if (data2[i].sta[i2 - 1][0] == 301215 && data2[i].sta[i2][0] == 301131) j.l.push([301219],[301129]);
+                else if (data2[i].sta[i2 - 1][0] == 301131 && data2[i].sta[i2][0] == 301215) j.l.push([301129],[301219]);
+                else if ((data2[i].sta[i2 - 1][0] == 800656 && data2[i].sta[i2][0] == 910106) || (data2[i].sta[i2 - 1][0] == 910106 && data2[i].sta[i2][0] == 800656)) j.l.push([910103]);
+                if (i2 < 2) continue;
+                j.t.isj = sta.shjk.find(e => ((e[0] == data2[i].sta[i2 - 2][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 2][0] && e[0] == data2[i].sta[i2][0])));
+                if (Array.isArray(j.t.isj)) j.l.push([j.t.isj[2]]);
+                j.t.i1 = ""; 
+                if (i2 - 2 == 0) j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 2][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 2][0] && e[0] == data2[i].sta[i2][0])));
+                else if (i2 - 3 == 0) j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 3][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 3][0] && e[0] == data2[i].sta[i2][0])));
+                else if (i2 == data2.length - 1) j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 2][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 2][0] && e[0] == data2[i].sta[i2][0]) || (i2 > 2 && e[0] == data2[i].sta[i2 - 3][0] && e[1] == data2[i].sta[i2][0]) || (i2 > 2 && e[1] == data2[i].sta[i2 - 3][0] && e[0] == data2[i].sta[i2][0])));
+                if (Array.isArray(j.t.i1)) {
+                    j.t.i2 = [sta.kana[j.t.i1[2]].sta.findIndex(e => e[0] == j.t.i1[0]),sta.kana[j.t.i1[2]].sta.findIndex(e => e[0] == j.t.i1[1])];
+                    j.t.i3 = JSON.parse(JSON.stringify(sta.kana[j.t.i1[2]].sta)).slice(j.t.i2[0] + 1,j.t.i2[1]);
+                    j.t.i4 = [...new Array(j.t.i3.length)].map((_,ir) => j.t.i3[ir][0]);
+                    if (getIsDuplicate(j.t.d32,j.t.i4).length > 0) {
+                        if (data2[i].sta[0][0] == j.t.i1[0] || data2[i].sta[0][0] == j.t.i1[1]);
+                        else j.l.push([(j.t.m) ? j.t.i1[0] : j.t.i1[1]]);
+                        j.l.push(data2[i].sta[i2 - 1]);
+                        if (i2 == data2[i].sta.length - 1);
+                        else j.l.push(data2[i].sta[i2]);
+                    }
+                }
+            } for (let i3 = 1;i3 < temp.c.t.length;i3++) {
+                if (temp.c.tt[i3]) {
+                    if (temp.c.t[i3][9][0] == data2[i].sta.at(-1)[0] && temp.c.t[i3][9][1] == data2[i].sta.at(-2)[0]) {
+                        j.l.push([temp.c.t[i3][9][1]]);
+                        continue jfor;
+                    }
+                }
+            }
+        } else if (data2[i].line == "オサヒ") {
+            if (i > 1 && data2[i - 2].line == "オサヒ" && data2[i - 1].line == "カタマ");
+            else if (i > 0 && data2[i - 1].line == "カタマ" && /^6109(17|18)$/.test(data2[i].sta[1][0])) j.l.pop();
+            for (let i2 = 1;i2 < data2[i].sta.length - 1;i2++) {
+                if (sta.ke2[data2[i].line].includes(data2[i].sta[i2][0])) j.l.push([data2[i].sta[i2][0]]);
+            } if (i + 2 < data2.length && data2[i + 2].line == "オサヒ" && data2[i + 1].line == "カタマ");
+            else if (i + 1 < data2.length && data2[i + 1].line == "カタマ" && /^6109(17|18)$/.test(data2[i].sta.at(-2)[0])) continue;
+        } else if (Array.isArray(sta.ke2[data2[i].line])) {
+            for (let i2 = 1;i2 < data2[i].sta.length - 1;i2++) {
+                if (sta.ke2[data2[i].line].includes(data2[i].sta[i2][0])) j.l.push([data2[i].sta[i2][0]]);
+            }
+        } else if (data2[i].line == "オウウ") {
+            if ((data2[i].sta[0][0] == 231017 && /^220895$|^211066$/.test(data2[i].sta.at(-1)[0])) || (data2[i].sta.at(-1)[0] == 231017 && /^220895$|^211066$/.test(data2[i].sta[0][0]))) j.l.push([220810]);
+        } else if (data2[i].line == "シヨハ") {
+            if (temp.c.tt[0] && i > 1 && /^トホシ$|^シヨシ$|^ホクシ$/.test(data2[i - 2].line) && data2[i - 1].line == "トウホ" && data2[i - 1].sta.at(-1)[0] == 441003) {
+                j.l[j.l.length - 2] == [441010];
+            } if (data2[i].sta.length == sta.kana[data2[i].line].sta.length) j.l.push([421116]);
+            if (temp.c.tt[0] && i > 1 && /^トホシ$|^シヨシ$|^ホクシ$/.test(data2[i - 2].line) && data2[i - 1].line == "トウホ" && data2[i - 1].sta.at(-1)[0] == 441003) {
+                j.l.push([441010]);
+                j.t.k70i++;
+                i++;
+                continue;
+            }
+        } else if (data2[i].line == "ナリタ") {
+            j.t.sai = data2[i].sta.findIndex(e => e[0] == 430302);
+            if (j.t.sai < 1 || j.t.sai == data2[i].sta.length - 1);
+            else {
+                if (data2[i].sta.at(-1)[0] == 431222 && data2[i].sta[0][0] == 431236) j.l.push([430326]);
+                j.l.push([430302]);
+                if (data2[i].sta[0][0] == 431222 && data2[i].sta.at(-1)[0] == 431236) j.l.push([430326]);
+            }
+        }
+        else if (data2[i].line == "カント") {
+            if (data2[i].sta.length == sta.kana[data2[i].line].sta.length) {
+                if ((i > 0 && /^800624$|^800636$/.test(data2[i - 1].sta.at(-1)[0])) || (i + 1 < data2.length && /^800624$|^800636$/.test(data2[i + 1].sta[1][0]))) j.l.push([801801]);
+                else {
+                    if (i > 0) j.l.pop();
+                    if (i + 1 < data2.length) continue;
+                }
+            }
+        }
+        else if (data2[i].line == "ニツホ") {
+            if (i > 0 && j.l.length > 0 && j.l[0][0] == 910106) {
+                if (data2[i].sta.at(-1)[0] == 910107) {
+                    j.l.pop();
+                    continue;
+                } else j.l[j.l.length - 1] = [910107];
+                if (data2[i].sta.at(-1)[0] == 940125) j.l.push([920527]);
+            } else if (data2[i].sta[0][0] == 910106) {
+                if (data2[i].sta.at(-1)[0] != 910107) j.l.push([910107]);
+                if (data2[i].sta.at(-1)[0] == 940125) j.l.push([920527]);
+            } else if (data2[i].sta[0][0] == 910107 && data2[i].sta.at(-1)[0] == 940125) j.l.push([920527]);
+            else if (data2[i].sta[0][0] == 940125) {
+                if (data2[i].sta.at(-1)[0] == 910107) j.l.push([920527]);
+                else if (data2[i].sta.at(-1)[0] == 910106) {
+                    j.l.push([920527],[910107]);
+                    if (i + 1 < data2.length && data2[i + 1].line == "カコシ") continue;
+                }
+            } else if (data2[i].sta.at(-1)[0] == 910106) {
+                if (data2[i].sta[0][0] == 910107) {
+                    j.l.pop();
+                } else {
+                    j.l.push([920527],[910107]);
+                    if (i + 1 < data2.length && data2[i + 1].line == "カコシ") continue;
+                }
+            }
+        } else if (data2[i].line == "2504") {
+            if ((data2[i].sta[0][0] == 5461246 && data2[i].sta.at(-1)[0] == 5461208) || (data2[i].sta.at(-1)[0] == 5461246 && data2[i].sta[0][0] == 5461208)) j.l.push([5461209]);
+        }
+
+        if (j.t.k70i >= 0 && j.t.k70i < temp.c.k70.length && data2[i].sta.some(e => e[0] == temp.c.k70[j.t.k70i][0][0])) {
+            j.t.k70i2 = data2.findIndex(e2 => e2.sta.some(e => e[0] == temp.c.k70[j.t.k70i][1][0]));
+            if (data2[j.t.k70i2].sta.at(-1)[0] == temp.c.k70[j.t.k70i][1][0]) j.t.k70i2++;
+            j.t.i6 = data.k70[temp.c.k70[j.t.k70i][3]];
+            j.t.re = (j.t.i6[0] == temp.c.k70[j.t.k70i][1][0]) ? true : false;
+            if ((j.t.re == false && data2[i].line == j.t.i6[3][0]) || (j.t.re && data2[i].line == j.t.i6[3].at(-1)));
+            else if (j.l.length > 0 && j.l.at(-1)[0] == temp.c.k70[j.t.k70i][0][0]);
+            else if (/^トホシ$|^シヨシ$|^ホクシ$/.test(data2[i].line) && temp.c.k70[j.t.k70i][1][0] == 442207) {
+                j.l.push([441010],[442203],[442207]);
+                i = j.t.k70i2 - 1;
+                j.t.k70i++;
+                continue;
+            } else j.l.push(temp.c.k70[j.t.k70i][0]);
+            if (/^トホシ$|^シヨシ$|^ホクシ$/.test(data2[j.t.k70i2].line) && temp.c.k70[j.t.k70i][0][0] == 442207) {
+                if (j.l.length == 0 || j.l.at(-1)[0] != 442207) j.l.push([442207]);
+                j.l.push([442203],[441010]);
+                i = j.t.k70i2 - 1;
+                j.t.k70i++;
+                continue;
+            }
+            j.t.i7 = j.t.i6[3].filter(e => typeof e == "number");
+            if (j.t.re) j.t.i7 = j.t.i7.reverse();
+            if (j.t.i7.length > 0) j.l.push(...[...new Array(j.t.i7.length)].map((_,ir) => [j.t.i7[ir]]));
+            
+            if ((j.t.re && data2[i].line == j.t.i6[3][0]) || (j.t.re == false && data2[i].line == j.t.i6[3].at(-1)));
+            else j.l.push([temp.c.k70[j.t.k70i][1][0]]);
+            j.t.k70i++;
+            continue;
+            //if (j.l.at(-1)[])
+        }
+        if (i == data2.length - 1);
+        else if (j.l.length > 0 && data2[i].sta.at(-1)[0] == j.l.at(-1)[0]);
+        else j.l.push(data2[i].sta.at(-1));    
+    } 
+    j.t.fc = [(temp.sf[0][2] > 11) ? [] : j.t.d32.slice(0,j.t.d32.findIndex(e => e == ((temp.sf == 3) ? temp.c.city[2][2] : temp.c.city[0][2])) + 1),(temp.sf[1][2] > 11) ? [] : j.t.d32.slice(j.t.d32.findIndex(e => e == ((temp.sf == 3) ? temp.c.city[3][2] : temp.c.city[1][2])),j.t.d32.length)];
+    j.t.fc2 = [...j.t.fc[0],...j.t.fc[1]];
+    j.l2 = [];
+    for (let i = 0;i < j.l.length;i++) {
+        if (j.t.fc2.includes(j.l[i][0])) continue;
+        else if (j.l2.length > 0 && j.l2.at(-1) == j.l[i][0]) continue;
+        else {
+            if (j.l[i].length == 1) j.l[i] = auto.f.stc(j.l[i][0]);
+            j.l2.push(j.l[i]);
+        }
+    } if (temp.sf[0][2] == 7){ 
+        if (temp.c.city[0][2] == 620827 && j.l2[0][0] == 530116) j.l2.unshift(auto.f.stc(530819));
+        else if (temp.c.city[0][2] == 610917 && j.l2[0][0] == 620815) j.l2.unshift(auto.f.stc(610922));
+    } else if (temp.sf[0][2] == 12) {
+        if (/^6101(30|55)$/.test(j.l2[0][0])) j.l2.shift(); 
+    }
+    if (temp.sf[1][2] == 7){ 
+        if (temp.c.city[1][2] == 620827 && j.l2.at(-1)[0] == 530116) j.l2.push(auto.f.stc(530819));
+        else if (temp.c.city[1][2] == 610917 && j.l2.at(-1)[0] == 620815) j.l2.push(auto.f.stc(610922));
+    } else if (temp.sf[1][2] == 12) {
+        if (/^6101(30|55)$/.test(j.l2.at(-1)[0])) j.l2.pop(); 
+    }
+    return j.l2;
+};
+
+sta.shjk = [
+    [610155,610609,610145],
+    [930121,930144,930143],
+    [940102,940125,940114],
+
+    [441003,411407,441018],
+    [411430,411231,411416],
+    //[301215,301131,]
+    [411430,410201,411416],
+    [300201,540201,541482],
+
+    [912046,912024,912813],
+    [912813,912032,912024]
+]
+sta.ke2 = {
+    "センセ":[231035],
+    "シヨエ":[301219],
+    "シンエ":[301129],
+    "ソウフ":[431203],
+    //"ナリタ":[430302],
+    "サンヨ":[800658],
+    "キセイ":[622091],
+    "オサヒ":[610917,610918],
+    "ワカヤ":[621805],
+    "カコシ":[910118],
+    "オオム":[912810],
+
+    "ヨサン":[701486,701504,701501,701464]
+}
+sta.tj = {
+    "ハコタ2":140115,
+    "コノウ":221932,
+    "エチコ":301816,
+    "トウホ4":441085,
+    "ヒンカ":440176,
+    "ウチホ":431521,
+    "チユト2":510517,
+    "ネキシ":421410,
+    "コテン":521410,
+    "アコウ":611103,
+    "クレ":801515,
+    "ウへ":802015,
+    "チクホ":913214,
+    "ナカサ2":912028,
+}
+
