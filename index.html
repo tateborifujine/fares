@@ -18,12 +18,12 @@
   　{"@context": "https://schema.org","@type": "WebApplication","name": "ふぁれす(fares/JR運賃計算WEB)","url": "https://tatebori.static.jp/f/","image": "https://tatebori.static.jp/f/img/ogp_image.jpg","description": "JR線普通乗車券の運賃計算に特化したwebアプリです。最長普通乗車券といった複雑な経路や、一部の連絡乗車券にも対応しています。経路の保存/読込機能もあります。"}
   　</script>
     <title>ふぁれす(fares/JR運賃計算WEB)</title>
-    <script src="./data.js?v=20261207"></script>
+    <script src="./data.js?v=20261209"></script>
     <script src="./tfare.js?v=20261119"></script>
     <script src="./henkan.js?v=20260831"></script>
     <script src="./bunkatsu.js?v=20260804"></script>
     <script src="./auto.js?v=20261205"></script>
-    <script src="./edit.js"></script>
+    <script src="./edit.js?v=20261209"></script>
     <script src="./iframe.js?v=20261128"></script>
     <script src="./hosei.js"></script>
     <script src="./gakunyu.js"></script>
@@ -958,6 +958,7 @@
                     document.getElementById("validdays2").innerHTML = f.dom.valid();
                     document.getElementById("faresep").innerHTML = `発駅:${temp.sf[0][1]}/${(temp.sf[0][0].toString().length == 7) ? "" : "△"}${temp.sf[0][0]}(${data2[0].sta[0][1]}/${(data2[0].sta[0][0].toString().length == 7) ? "" : "△"}${data2[0].sta[0][0]})<br>着駅:${temp.sf[1][1]}/${(temp.sf[1][0].toString().length == 7) ? "" : "△"}${temp.sf[1][0]}(${data2.at(-1).sta.at(-1)[1]}/${(data2.at(-1).sta.at(-1)[0].toString().length == 7) ? "" : "△"}${data2.at(-1).sta.at(-1)[0]})<br>JR線運賃計:${temp.res - temp.sres[1]}円<br>${(temp.c.skiro2.length > 1) ? [...new Array(temp.c.skiro.length)].map((_,ir) => `連社${ir + 1}運賃:${temp.c.skiro2[ir]}円(${sta.skana[sta.skana2?.[temp.c.skiro[ir][2]]?.code ?? temp.c.skiro[ir][2]].name})`).join("<br>") + "<br>" : ""}連社運賃計:${temp.sres[1]}円`;
                     //[...new Array(temp.c.skiro.length)].map((_,ir) => `連社${ir}運賃:${temp.c.skiro2[ir]}円(${sta.skana[sta.skana2?.[temp.c.skiro[ir][2]]?.code ?? temp.c.skiro[ir][2]].name})`).join("<br>")
+                    document.getElementsByClassName("infobox2")[0].innerHTML += `<br><br>接続駅符号推定<br>${j.f.cre2()}`;
                 } catch (e) {console.error(e);}
             } else {
                 document.getElementsByClassName("infobox2")[0].innerHTML = v;
@@ -1817,7 +1818,7 @@
                 k89:false,
                 //sfcity22:-1,
                 sh70:{ut:-1,ts:-1,keiyo:-1,sn:-1},
-                sh69:{hinka:-1,kure:-1,osa:-1,osai:-1},
+                sh69:{hinka:-1,kure:-1,osa:-1,osai:-1,oku:-1},
             };
             //temp.i = {kiro:{eigyo:0,calc:0},district:0};
             [data3,data4,temp.toukachange] = [[],[],false];
@@ -2510,6 +2511,7 @@
                            temp.c.kiro[0][0] += 0.2;
                            temp.c.kiro[2][0] += 0.2;
                            info.add(0,"補正禁止指定により、強制的に尾久経由で計算、注意");
+                           temp.c.sh69.oku = 0;
                        }
                    }
                 } else if (data2[i].line == "トウホ4") {
@@ -2821,6 +2823,7 @@
                                for (let i5 = temp.i6 + 1;i5 < data2[i].sta.length;i5++) data2[i].sta[i5][4] -= 0.2;
                             }
                             info.add(0,"尾久経由の営業㌔で計算");
+                            temp.c.sh69.oku = 0;
                         }
                     }
                 } else if (data2[i].line == "シンカ") { //山陽新幹線で新大阪発着の場合
@@ -4310,7 +4313,7 @@ temp.i22 = Math.ceil(customround(Math.abs(data2[1].sta[0][4] - data2[1].sta[data
                                 temp.c.city[1][0][0] = 2;
                                 temp.c.city[1][0][1] = temp.c.city[3][0][1];
                                 temp.c.city[1][1] = JSON.parse(JSON.stringify(temp.c.city[3][1]));
-                                temp.c.city[1][2] = data2[i].sta[i2 - 1][0];
+                                temp.c.city[1][2] = data2[i].sta[i2][0];
                                 if (data2[i].sta[i2 - 1][0] == 440145) [temp.c.city[1][3],temp.c.city[3][3]] = [true,true];
                                 temp.c.cityh[2]++;//東京山手線内と東京都区内に同時に入る場合、東京都区内にも履歴を加算
                             }

@@ -146,6 +146,7 @@ j.f.cre = () => {
     j.t.d3 = JSON.parse(JSON.stringify(data3));
     j.t.d32 = [...new Array(j.t.d3.length)].map((_,ir) => j.t.d3[ir][0]);
     j.t.k70i = -1;
+    j.shsc = [];
     if (temp.c.k70.length == 0);
     else if (temp.c.k70[0][3] != void 0) j.t.k70i = 0;
     else if (temp.c.k70.length > 1 && temp.c.k70[1][3] != void 0) j.t.k70i = 1;
@@ -218,6 +219,14 @@ j.f.cre = () => {
                 j.l.push([sta.tj[data2[i].line]]);
             }
         } else if (sta.shinka.includes(data2[i].line)) {
+            if (data2[i].line == "シンカ") {
+                j.t.shk = [/^4401(01|06|45|26|31)$/.test(data2[i].sta[0][0]),/^4401(01|06|45|26|31)$/.test(data2[i].sta.at(-1)[0])];
+                if (i == 0 && j.t.shk[0] && !(data2[i].sta[0][0] == 440131 && !j.t.shk[1])) j.l.push(data2[i].sta[0]);
+                if (j.t.shk[0] && !j.t.shk[1] && data2[i].sta[0][0] != 440131) {
+                    j.l.push([440131]);
+                    j.shsc.push([data2[i].sta[0][0],440131]);
+                }
+            }
             j.t.m = (data2[i].sta.at(-1)[4] - data2[i].sta[0][4] > 0) ? true : false;
             for (let i3 = 1;i3 < temp.c.t.length;i3++) {
                 if (temp.c.tt[i3]) {
@@ -240,7 +249,7 @@ j.f.cre = () => {
                 j.t.i1 = ""; 
                 if (i2 - 2 == 0) j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 2][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 2][0] && e[0] == data2[i].sta[i2][0])));
                 else if (i2 - 3 == 0) j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 3][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 3][0] && e[0] == data2[i].sta[i2][0])));
-                else if (i2 == data2.length - 1) j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 2][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 2][0] && e[0] == data2[i].sta[i2][0]) || (i2 > 2 && e[0] == data2[i].sta[i2 - 3][0] && e[1] == data2[i].sta[i2][0]) || (i2 > 2 && e[1] == data2[i].sta[i2 - 3][0] && e[0] == data2[i].sta[i2][0])));
+                else if (i2 == data2[i].sta.length - 1) j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 2][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 2][0] && e[0] == data2[i].sta[i2][0]) || (i2 > 2 && e[0] == data2[i].sta[i2 - 3][0] && e[1] == data2[i].sta[i2][0]) || (i2 > 2 && e[1] == data2[i].sta[i2 - 3][0] && e[0] == data2[i].sta[i2][0])));
                 if (Array.isArray(j.t.i1)) {
                     j.t.i2 = [sta.kana[j.t.i1[2]].sta.findIndex(e => e[0] == j.t.i1[0]),sta.kana[j.t.i1[2]].sta.findIndex(e => e[0] == j.t.i1[1])];
                     j.t.i3 = JSON.parse(JSON.stringify(sta.kana[j.t.i1[2]].sta)).slice(j.t.i2[0] + 1,j.t.i2[1]);
@@ -260,6 +269,12 @@ j.f.cre = () => {
                         continue jfor;
                     }
                 }
+            } if (data2[i].line == "シンカ") {
+                if (!j.t.shk[0] && j.t.shk[1] && data2[i].sta.at(-1)[0] != 440131) {
+                    j.l.push([440131]);
+                    j.shsc.push([440131,data2[i].sta.at(-1)[0]]);
+                } else if (j.t.shk[0] && j.t.shk[1]) j.shsc.push([data2[i].sta[0][0],data2[i].sta.at(-1)[0]]);
+                if (i == data2.length - 1 && j.t.shk[1] && !(data2[i].sta.at(-1)[0] == 440131 && !j.t.shk[0])) j.l.push(data2[i].sta.at(-1));
             }
         } else if (data2[i].line == "オサヒ") {
             if (i > 1 && data2[i - 2].line == "オサヒ" && data2[i - 1].line == "カタマ");
@@ -291,6 +306,27 @@ j.f.cre = () => {
                 if (data2[i].sta.at(-1)[0] == 431222 && data2[i].sta[0][0] == 431236) j.l.push([430326]);
                 j.l.push([430302]);
                 if (data2[i].sta[0][0] == 431222 && data2[i].sta.at(-1)[0] == 431236) j.l.push([430326]);
+            }
+        } else if (data2[i].line == "トウホ2") {
+            if (i > 0 && ((data2[i].sta[0][0] == 441010 && data2[i - 1].line == "トウホ" && data2[i - 1].sta.at(-2)[0] == 441011 && j.l.length > 0 && j.l.at(-1)[0] == 441010) || (data2[i].sta[0][0] == 441006 && data2[i - 1].line == "ヤマテ2" && data2[i - 1].sta.at(-2)[0] == 441021 && j.l.length > 0 && j.l.at(-1)[0] == 441006))) j.l.pop();
+            if (i + 1 < data2.length && ((data2[i].sta.at(-1)[0] == 441010 && data2[i + 1].line == "トウホ" && data2[i + 1].sta[1][0] == 441011) || (data2[i].sta.at(-1)[0] == 441006 && data2[i + 1].line == "ヤマテ2" && data2[i + 1].sta[1][0] == 441021))) continue;  
+        } else if (data2[i].line == "ヤマテ2") {
+            if (i > 0 && ((data2[i].sta[0][0] == 441005 && data2[i].sta[1][0] == 441021 && data2[i - 1].line == "トウホ" && data2[i - 1].sta.at(-2)[0] == 441004 && j.l.length > 0 && j.l.at(-1)[0] == 441005) || (data2[i].sta[0][0] == 441006 && data2[i].sta[1][0] == 441021 && data2[i - 1].line == "トウホ2" && data2[i - 1].sta.at(-2)[0] == 441007 && j.l.length > 0 && j.l.at(-1)[0] == 441006))) j.l.pop();
+            if (i + 1 < data2.length && ((data2[i].sta.at(-1)[0] == 441005 && data2[i].sta.at(-2)[0] == 441021 && data2[i + 1].line == "トウホ" && data2[i + 1].sta[1][0] == 441004) || (data2[i].sta.at(-1)[0] == 441006 && data2[i + 1].line == "ヤマテ2" && data2[i + 1].sta[1][0] == 441007))) continue;  
+        } else if (data2[i].line == "トウホ") {
+            if (temp.c.sh69.oku != -1 && data2[i].sta.some(e => e[0] == 441031)) {
+                if (data2[i].sta.at(-1)[4] - data2[i].sta[0][4] > 0) {
+                    if (data2[i].sta[0][0] != 441005) j.l.push([441005]);
+                    j.l.push([441031]);
+                    if (data2[i].sta.at(-1)[0] != 441010) j.l.push([441010]);
+                } else {
+                    if (data2[i].sta[0][0] != 441010) j.l.push([441010]);
+                    j.l.push([441031]);
+                    if (data2[i].sta.at(-1)[0] != 441005) j.l.push([441005]);
+                }
+            } else {
+                if (i == 0 && data2[i].sta[0][0] == 441031 && /^441010$|^441005$/.test(data2[i].sta[1][0]) && data2[i].sta.length > 2) j.l.push(data2[i].sta[1]);
+                else if (i == data2.length - 1 && data2[i].sta.at(-1)[0] == 441031 && /^441010$|^441005$/.test(data2[i].sta.at(-2)[0]) && data2[i].sta.length > 2) j.l.push(data2[i].sta.at(-2));
             }
         }
         else if (data2[i].line == "カント") {
@@ -329,6 +365,8 @@ j.f.cre = () => {
             }
         } else if (data2[i].line == "2504") {
             if ((data2[i].sta[0][0] == 5461246 && data2[i].sta.at(-1)[0] == 5461208) || (data2[i].sta.at(-1)[0] == 5461246 && data2[i].sta[0][0] == 5461208)) j.l.push([5461209]);
+        } else if (data2[i].line == "2200") {
+            if ((data2[i].sta[0][0] == 5491101 && data2[i].sta.at(-1)[0] == 5491137) || (data2[i].sta.at(-1)[0] == 5491101 && data2[i].sta[0][0] == 5491137)) j.l.push([5491121]);
         }
 
         if (j.t.k70i >= 0 && j.t.k70i < temp.c.k70.length && data2[i].sta.some(e => e[0] == temp.c.k70[j.t.k70i][0][0])) {
@@ -343,7 +381,7 @@ j.f.cre = () => {
                 i = j.t.k70i2 - 1;
                 j.t.k70i++;
                 continue;
-            } else j.l.push(temp.c.k70[j.t.k70i][0]);
+            } else j.l.push([temp.c.k70[j.t.k70i][0][0]]);
             if (/^トホシ$|^シヨシ$|^ホクシ$/.test(data2[j.t.k70i2].line) && temp.c.k70[j.t.k70i][0][0] == 442207) {
                 if (j.l.length == 0 || j.l.at(-1)[0] != 442207) j.l.push([442207]);
                 j.l.push([442203],[441010]);
@@ -355,7 +393,7 @@ j.f.cre = () => {
             if (j.t.re) j.t.i7 = j.t.i7.reverse();
             if (j.t.i7.length > 0) j.l.push(...[...new Array(j.t.i7.length)].map((_,ir) => [j.t.i7[ir]]));
             
-            if ((j.t.re && data2[i].line == j.t.i6[3][0]) || (j.t.re == false && data2[i].line == j.t.i6[3].at(-1)));
+            if (j.t.re && ((data2[j.t.k70i2].line == j.t.i6[3][0] && data2[j.t.k70i2].sta.at(-1)[0] != temp.c.k70[j.t.k70i][1][0]) || (j.t.re == false && data2[j.t.k70i2].line == j.t.i6[3].at(-1) && data2[j.t.k70i2].sta.at(-1)[0] != temp.c.k70[j.t.k70i][1][0])));
             else j.l.push([temp.c.k70[j.t.k70i][1][0]]);
             j.t.k70i++;
             continue;
@@ -363,32 +401,72 @@ j.f.cre = () => {
         }
         if (i == data2.length - 1);
         else if (j.l.length > 0 && data2[i].sta.at(-1)[0] == j.l.at(-1)[0]);
+        else if (data2[i].line.typec() == 2 && data2[i + 1].line.typec() != 2) j.l.push(data2[i + 1].sta[0]);
         else j.l.push(data2[i].sta.at(-1));    
     } 
-    j.t.fc = [(temp.sf[0][2] > 11) ? [] : j.t.d32.slice(0,j.t.d32.findIndex(e => e == ((temp.sf == 3) ? temp.c.city[2][2] : temp.c.city[0][2])) + 1),(temp.sf[1][2] > 11) ? [] : j.t.d32.slice(j.t.d32.findIndex(e => e == ((temp.sf == 3) ? temp.c.city[3][2] : temp.c.city[1][2])),j.t.d32.length)];
+    j.t.fc = [(temp.sf[0][2] > 11) ? [] : j.t.d32.slice(0,j.t.d32.findIndex(e => e == ((temp.sf[0][2] == 3) ? temp.c.city[2][2] : temp.c.city[0][2])) + 1),(temp.sf[1][2] > 11) ? [] : j.t.d32.slice(j.t.d32.findIndex(e => e == ((temp.sf[1][2] == 3) ? temp.c.city[3][2] : temp.c.city[1][2])),j.t.d32.length)];
     j.t.fc2 = [...j.t.fc[0],...j.t.fc[1]];
     j.l2 = [];
     for (let i = 0;i < j.l.length;i++) {
         if (j.t.fc2.includes(j.l[i][0])) continue;
-        else if (j.l2.length > 0 && j.l2.at(-1) == j.l[i][0]) continue;
+        else if (j.l2.length > 0 && j.l2.at(-1)[0] == j.l[i][0]) continue;
         else {
             if (j.l[i].length == 1) j.l[i] = auto.f.stc(j.l[i][0]);
             j.l2.push(j.l[i]);
         }
-    } if (temp.sf[0][2] == 7){ 
+    } if (temp.sf[0][2] == 2) {
+        if (j.shsc.length > 0 && temp.c.city[0][2] == 440106 && /^44010[16]$/.test(j.shsc[0][0])) j.l2.unshift(auto.f.stc(440101));
+    } else if (temp.sf[0][2] == 4) {
+        if (j.shsc.length > 0 && temp.c.city[0][2] == 440145 && /^440145$/.test(j.shsc[0][0])) j.l2.unshift(auto.f.stc(440145));
+    } 
+    else if (temp.sf[0][2] == 7){ 
         if (temp.c.city[0][2] == 620827 && j.l2[0][0] == 530116) j.l2.unshift(auto.f.stc(530819));
         else if (temp.c.city[0][2] == 610917 && j.l2[0][0] == 620815) j.l2.unshift(auto.f.stc(610922));
     } else if (temp.sf[0][2] == 12) {
         if (/^6101(30|55)$/.test(j.l2[0][0])) j.l2.shift(); 
+    } else if (temp.sf[0][2] == 3) {
+        if (temp.c.city[2][2] == 442203) j.l2.unshift(auto.f.stc(442501)); //とりあえず、板橋を追加しとく
+        else if (j.shsc.length > 0 && temp.c.city[2][2] == 440106 && /^44010[16]$/.test(j.shsc[0][0])) j.l2.unshift(auto.f.stc(440101));
     }
-    if (temp.sf[1][2] == 7){ 
+    if (temp.sf[1][2] == 2) {
+        if (j.shsc.length > 0 && temp.c.city[1][2] == 440106 && /^44010[16]$/.test(j.shsc.at(-1)[1])) j.l2.push(auto.f.stc(440101));
+    } else if (temp.sf[1][2] == 4) {
+        if (j.shsc.length > 0 && temp.c.city[1][2] == 440145 && /^440145$/.test(j.shsc.at(-1)[1])) j.l2.push(auto.f.stc(440145));
+    } else if (temp.sf[1][2] == 7){ 
         if (temp.c.city[1][2] == 620827 && j.l2.at(-1)[0] == 530116) j.l2.push(auto.f.stc(530819));
         else if (temp.c.city[1][2] == 610917 && j.l2.at(-1)[0] == 620815) j.l2.push(auto.f.stc(610922));
     } else if (temp.sf[1][2] == 12) {
         if (/^6101(30|55)$/.test(j.l2.at(-1)[0])) j.l2.pop(); 
+    } else if (temp.sf[1][2] == 3) {
+        if (temp.c.city[3][2] == 442203) j.l2.push(auto.f.stc(442501)); //とりあえず、板橋を追加しとく
+        if (j.shsc.length > 0 && temp.c.city[3][2] == 440106 && /^44010[16]$/.test(j.shsc.at(-1)[1])) j.l2.push(auto.f.stc(440101));
     }
-    return j.l2;
+    j.l3 = [];
+    jfl1:for (let i = 0;i < j.l2.length;i++) {
+        jfl2:for (let i2 = 0;i2 < sta.sc.length;i2++) {
+            if (i + sta.sc[i2].length < j.l2.length + 1 && sta.sc[i2].join("-") == [...new Array(sta.sc[i2].length)].map((_,ir) => j.l2[i + ir][0]).join("-")) {
+                j.l3.push(j.l2.slice(i,i + sta.sc[i2].length));
+                i += sta.sc[i2].length - 1;
+                continue jfl1;
+            } else if (i + sta.sc[i2].length < j.l2.length  + 1 && sta.sc[i2].toReversed().join("-") == [...new Array(sta.sc[i2].length)].map((_,ir) => j.l2[i + ir][0]).join("-")) {
+                j.l3.push(j.l2.slice(i,i + sta.sc[i2].length));
+                i += sta.sc[i2].length - 1;
+                continue jfl1;
+            }
+        } 
+        if (i < j.l2.length - 1 && j.shsc.length > 0 && j.shsc[0][0] == j.l2[i][0] && j.shsc[0][1] == j.l2[i + 1][0]) {
+            j.shsc.shift();
+            j.l3.push([j.l2[i],j.l2[i + 1]]);
+            i++;
+        } else j.l3.push([j.l2[i]]);
+    }
+    return j.l3;
 };
+j.f.cre2 = () => {
+    j.f.cre();
+    j.t.tx = [...new Array(j.l3.length)].map((_,ir) => (ir + 1).toString() + "." + [...new Array(j.l3[ir].length)].map((_2,ir2) => (j.l3[ir][ir2][0] == 5491121) ? "BRT駅" : j.l3[ir][ir2][1]).join("＋"));
+    return "接続駅符号数：" + j.l3.length + "<br>" + j.t.tx.join("<br>");
+}
 
 sta.shjk = [
     [610155,610609,610145],
@@ -401,7 +479,7 @@ sta.shjk = [
     [411430,410201,411416],
     [300201,540201,541482],
 
-    [912046,912024,912813],
+    //[912046,912024,912813],
     [912813,912032,912024]
 ]
 sta.ke2 = {
@@ -417,10 +495,15 @@ sta.ke2 = {
     "カコシ":[910118],
     "オオム":[912810],
 
-    "ヨサン":[701486,701504,701501,701464]
+    "ヨサン":[701486,701504,701501,701464],
+
+    "セキホソ":[110411,110438,122535],
+    "ウチウソ":[140129,130326,130126],
+    "ヒサセソ":[651608,701410]
 }
 sta.tj = {
-    "ハコタ2":140115,
+    //"ムロラ":,
+    "ハコタ2":140155,
     "コノウ":221932,
     "エチコ":301816,
     "トウホ4":441085,
@@ -429,10 +512,81 @@ sta.tj = {
     "チユト2":510517,
     "ネキシ":421410,
     "コテン":521410,
+    "サクラ":621701,
     "アコウ":611103,
     "クレ":801515,
     "ウへ":802015,
     "チクホ":913214,
     "ナカサ2":912028,
-}
+};
+
+sta.sc = [
+    //新函館関連
+    [140106,140108], //大沼
+
+    [140106,140129,130326,130126,120108,121801,122535],//長万部、沼ノ端、白石、旭川、新旭川、網走
+    [140106,140129,130326,130126,120108,121801],//長万部、沼ノ端、白石、旭川、新旭川
+    [140106,140129,130326,130126,130123],//長万部、沼ノ端、白石、桑園
+    [140106,140129,130326,130126,120108],//長万部、沼ノ端、白石、旭川
+    [140106,140129,130326,131414,110411,110438],//長万部、沼ノ端、南千歳、新得、東釧路
+    [140106,140129,130326,131414,110411],//長万部、沼ノ端、南千歳、新得
+    [140106,140129,130326,131414,130126],//長万部、沼ノ端、南千歳、白石
+    [140106,140129,130326,130126],//長万部、沼ノ端、白石
+    [140106,140129,130326,131414],//長万部、沼ノ端、南千歳
+    [140106,140129,130325],//長万部、苫小牧
+    [140106,140129,130313],//長万部、東室蘭,
+    [140106,140129],//長万部
+    [140106,130126,131414,110411],//白石、南千歳、新得
+    [140106,130126,131414],//白石、南千歳
+    [140106,130126],//白石
+    [140106,130123],//桑園
+    [140106,130133],//岩見沢
+    [140106,130141],//滝川
+    [140106,120108,121801], //旭川、新旭川
+    [140106,120108],//旭川
+
+    [220855,300306],//秋田、新発田
+    [300334,300306],
+    [300312,300306],
+    [301129,301131,301185],//宮内、長岡、燕三条
+    [301129,301131],//宮内、長岡
+
+    [430302,430326],//成田、香取
+
+    [220844,220828,230145],//横手、新庄、小牛田
+    [220844,220828],//横手、新庄
+    [220812,220828],//羽前千歳、新庄
+    [220811,229812],//北山形、羽前千歳
+    //四国関連、最初の2個は茶屋町、宇多津
+    [651608,701410,701476],//北宇和島
+    [651608,701410,701486,701504,701501,701464,701476],//向井原、内子、新谷、伊予大洲、北宇和島
+    [651608,701410,701486,701504,701501,701464],//向井原、内子、新谷、伊予大洲
+    [651608,701410,701486,701504,701501],//向井原、内子、新谷
+    [651608,701410,701486,701504],//向井原、内子
+    [651608,701410,701486],//向井原
+    [651608,701410,701413,702308],//多度津、佃
+    [651608,701410,701413],//多度津
+    [651608,701410,701401,702001],//高松、徳島
+    [651608,701410,701401,702002],//高松、佐古
+    [651608,701410,701401,701716],//高松、池谷
+    [651608,701410,701401],//高松
+    [651608,701410],
+    //九州
+    [910502,912909],//城野、田川後藤寺
+    [940511,940201],//都城、吉松
+    [912008,912210],//久保田、山本
+    [912008,912212],//久保田、唐津
+    [912010,912310],//江北、早岐
+    [912010,912304,912813],//江北、武雄温泉、新大村
+    [912010,912304,912024,912026,912028,912031],//江北、武雄温泉、諫早、喜々津、本川内、浦上
+    [912010,912304,912024,912026,912028],//江北、武雄温泉、諫早、喜々津、本川内
+    [912010,912304,912024,912026],//江北、武雄温泉、諫早、喜々津
+    [912010,912304,912024],//江北、武雄温泉、諫早
+    [912010,912304],//江北、武雄温泉
+    
+         ]
+
+
+
+
 
