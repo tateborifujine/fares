@@ -943,7 +943,7 @@ toku2[2] = {
     k:[["トウカ",440112]], //鶴見から新子安方面以外に抜ける場合が東京都区内を２回通るか武蔵小杉で重複するため
     kiro:2.9,
     mes:["品鶴線","東海道線"]
-};let toku3 = [440501,441001,441002,441003,441004,441005,441031,441010,530146,530113,530114,530115,530524,530142,530116,610115,610116,610118,610153,610129,610155,910103,910106,9107,910141,910108,910110910152,910111,910113,910114,910115,910122,910146,910123,910156,910125,910126,910127,910128,910143,910129];
+};let toku3 = [440501,441001,441002,441003,441004,441005,441031,441010,530146,530113,530114,530115,530524,530142,530116,610115,610116,610118,610153,610129,610155,910103,910106,9107,910141,910108,910110,910152,910111,910113,910114,910115,910122,910146,910123,910156,910125,910126,910127,910128,910143,910129];
 info.add = (type,string,string2,string3) => {
     if (type == 1) string += "間分岐駅通過特例";
     else if (type == 2) string += `を${string2}経由で計算`;
@@ -3420,6 +3420,7 @@ if (temp.c.city[1][0][0] !== 7 && temp.c.city[1][0][0] != undefined) {
                         if (data2.at(-1).line == "クレ") data2[data2.length - 1].hkana = "サンヨ";
                     }
                 }
+                }
     for (let it1 = 0;it1 < toku2.length;it1++) {
         if (data2[0].sta[0][0] == toku2[it1].sta && temp.sf[0].length > 2 && temp.sf[0][2] == toku2[it1].sfc && data2.length > 1) {
             if ((data2[0].hosei !== true) && data2[0].sta.at(-1)[0] == toku2[it1].sta2 && (data2[1].sta.length > 1 && toku2[it1].k.some((e) => (e[0] == data2[1].line && e[1] == data2[1].sta[1][0])))) {
@@ -4298,7 +4299,7 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
             } else {
                 temp.co2[i] = "ウチコソ";
                 if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i + 1,0,"701464");
-            }f
+            }
         } else if (temp.co2[i] == "ウチコ") {
             /*if ((i > 0 && temp.co2[i - 1] == "ヨサン") || (i > 1 && temp.co2[i - 2] == "ヨサン")) {
                 temp.co2.splice(i,1);
@@ -4774,7 +4775,7 @@ analy.cre = (tkp_temp) => { //data2からカナコードを生成-
                     temp.cd.push(sta.kana[temp.cd2[i - 1]].sta.find((e) => e[0] == temp.cd2[i])[2] + 'B');
                 } catch(e) {
                     if(temp.cd2[i].toString().length == 7 && i + 1 < temp.cd2.length && sta.allskana2.includes(temp.cd2[i + 1])) {
-                        temp.cd.push(sta.kana[temp.cd2[i - 1]].sta.finihid((e) => e[0] == temp.i22)[2] + 'B');
+                        temp.cd.push(sta.kana[temp.cd2[i - 1]].sta.find((e) => e[0] == temp.i22)[2] + 'B');
                     }
                 } temp.i21 = true;
             } else if (i < temp.cd2.length - 1 && sta.shinka.indexOf(temp.cd2[i + 1]) != -1) {
@@ -5966,8 +5967,8 @@ auto.f.com = (v) => {
     atem.data2 = JSON.parse(JSON.stringify(data2));
     try {
         if (Array.isArray(ksta) == false) {
-            if (ksta == "") ksta == [];
-            else ksta == [ksta];
+            if (ksta == "") ksta = [];
+            else ksta = [ksta];
         } if (ksta.length == 0) auto.f.ex2(fst, fin);
         else {
             auto.cr10 = [];
