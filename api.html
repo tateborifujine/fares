@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ふぁれす(fares)のAPIの使い方</title>
+    <title>疑似事務管理コード変換</title>
     <link rel="icon" href="./favicon.ico">
     <script src="../template.js"></script>
     <link rel="stylesheet" href="../style.css">
@@ -62,6 +62,7 @@ kana・・経由を指定します。ー(半角も可。ハイフン。)で連�
 ・time  サーバー側時計から取得した現在時刻<br>
 ・akiroは総営業キロ、siroは社線営業キロ
 ※営業キロ関連は、丸め誤差を修正せずに回答される場合があります！<br>
+・mag　接続駅符号推定機能で推定した接続駅符号を回答します。推定に失敗した場合の返り値は、nullです。<br>
 <h3>②事務管理コード/駅名ペア取得API</h3>
 https://fares-api.onrender.com/code?sta={駅名1ー駅名2ー...}<br>
 ・事務管理コードと駅名のペアを取得可能です。<br>
