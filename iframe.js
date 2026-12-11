@@ -182,7 +182,7 @@ rr.biko = {
     "4559":{
         "r":"通過連絡運輸の設定はありません。",
         "441103":{
-            "r":"社線側連絡運輸範囲は、大師前と小菅・東武動物公園間各駅です。"
+            "r":"社線側連絡運輸範囲は、東向島・牛田間、小菅・東武動物公園間、大師前の各駅です。"
         },"411005":{
             "r":"社線側連絡運輸範囲は、栃木以北の各駅（宇都宮線、鬼怒川線を含む。）です。"
         },"441018":{
@@ -229,6 +229,7 @@ rr.biko = {
     },"5559":{
         "s":{
             "r":"岡崎接続で高蔵寺を、高蔵寺接続で岡崎を発着とする場合",
+            "r2":"途中駅発着の場合",
             "tr":"通過連絡運輸の場合"
         }
     },"5578":{
@@ -263,15 +264,22 @@ rr.biko = {
     "6208":{
         "tr":"通過連絡運輸の設定は、福井・越前花堂間のみです。"
     },"6532":{
-        "r":"近鉄線の通過連絡運輸の設定は、松阪・鶴橋間のみです。"
-    },"6532":{
         "532003":{
-            "r":"社線側連絡運輸範囲は、伊勢中川、久居、南が丘、津新町、江戸橋、高田本山、豊津上野、磯山、鼓ケ浦、白子の各駅です。"
-        }
+            "r":"社線旅客運賃設定駅は、伊勢中川、久居、南が丘、津新町、江戸橋、高田本山、豊津上野、磯山、鼓ケ浦、白子の各駅です。"
+        },
+        "r":"近鉄線の通過連絡運輸の設定は、松阪・鶴橋間のみです。"
     },"6543":{
         "532204":{
-            "r":"社線側連絡運輸範囲は、明星、明野、宮町の各駅のみです。"
+            "r":"社線旅客運賃設定駅は、明星、明野、宮町の各駅のみです。"
         }
+    },"6540":{
+        "620822":{
+            "r":"社線旅客運賃設定駅は、柏原南口、河内松原-古市間、貴志、富田林、滝谷不動、河内長野の各駅です。"
+        },"620831":{
+            "r":"社線旅客運賃設定駅は、北田辺-土師ノ里間、道明寺、古市、貴志、富田林、滝谷不動、汐ノ宮、河内長野の各駅です。"
+        },"621809":{
+            "r":"社線旅客運賃設定駅は、橿原神宮前-市尾間、福神-吉野間（越部を除く）の各駅です。"
+        },"r":"近鉄線の通過連絡運輸の設定は、松阪・鶴橋間のみです。"
     },
     "6600":{
         "622076":{
@@ -282,6 +290,15 @@ rr.biko = {
         "r":"通過連絡運輸の設定はありません。"
     },
     "6542":{
+        "610116":{
+            "r":"社線旅客運賃設定駅は、新田辺、桃山御陵前、生駒-菖蒲池間、近鉄奈良、天理の各駅です。"
+        },"610508":{
+            "r":"社線旅客運賃設定駅は、大阪難波-大和八木間（鶴橋を除く）、桜井、室生口大野、赤目口、名張、服部川、信貴山口、松阪、宇治山田、河内永和-近鉄奈良間、天理の各駅です。"
+        }, "532007":{
+            "r":"社線旅客運賃設定駅は、近鉄名古屋、桑名、近鉄四日市、津-久居間、伊勢中川、明星、宮町、伊勢市、宇治山田、鶴橋、大阪上本町の各駅です。"
+        },"620820":{
+            "r":"社線旅客運賃設定駅は、平群、竜田口、勢野北口、信貴山下の各駅です。"
+        },
         "r":"通過連絡運輸の設定は、松阪・鶴橋間のみです。"
     },
     "9520":{
@@ -319,4 +336,57 @@ window.addEventListener("load",function(){
         rr.t.se.push(`<option value=${sta.allskana[i]}>${sta.skana[sta.allskana[i]].name}</option>`);
     } document.getElementById("rrselect").innerHTML += rr.t.se.join("");
     //rr.f.main("6542");
-})
+});
+
+let jcode = {f:{box:{}},t:{st:""}};
+jcode.f.box.open = () => {
+    document.getElementById("jcodebox").style.display = "inline";
+    jcode.f.cre();
+};
+jcode.f.box.close = () => {
+    document.getElementById("jcodebox").style.display = "none";
+};
+jcode.f.box.openclose = () => {
+    if (document.getElementById("jcodebox").style.display == "inline") jcode.f.box.close();
+    else jcode.f.box.open();
+}
+jcode.f.cre = () => {
+    if (data2.length < 1) {
+        document.getElementById("jcodebox2").innerHTML = "経路が未入力です。";
+        return 0;
+    }
+    jcode.t.st = "<table>";
+    jcode.t.st2 = "<table>";
+    jcode.t.arr = [];
+    for (let i = 0;i < data2.length;i++) {
+        if (data2[i].line.typec() == 2) {
+            jcode.t.st += `<tr><td colspan="2">（社線/${sta.skana[data2[i].line].name}区間省略）</td></tr>`;
+            jcode.t.arr.push([(jcode.f.s6(data2[i].sta[0][6]) && i > 0) ? data2[i].sta[0][6] : "",(jcode.f.s6(data2[i].sta.at(-1)[6]) && i < data2.length - 1) ? data2[i].sta.at(-1)[6] : "",data2[i].sta[0][1],data2[i].sta.at(-1)[1],8]);
+        } else {
+            for (let i2 = 0;i2 < data2[i].sta.length;i2++) {
+                if (i2 == 0 && i > 0 && data2[i - 1].line.toString().typec() != 2) continue;
+                jcode.t.st += `<tr><td>${data2[i].sta[i2][0]}</td><td>${data2[i].sta[i2][1]}</td></tr>`;
+            }
+            if (sta.shinka.includes(data2[i].line)) {
+                jcode.t.arr.push([data2[i].sta[0][0],data2[i].sta.at(-1)[0],data2[i].sta[0][1],data2[i].sta.at(-1)[1],9]);
+                
+            }
+        }
+    }
+    jcode.t.st += "</table>";
+    jcode.t.a2 = [];
+    for (let i = 0;i < jcode.t.arr.length;i++) {
+        if (i == 0 || jcode.t.a2.at(-1)[1] != "") jcode.t.a2.push([jcode.t.arr[i][0],"",jcode.t.arr[i][2],"",jcode.t.arr[i][4]]);
+        if (jcode.t.a2.at(-1)[1] == "" && (i + 1 == jcode.t.arr.length || (i + 1 < jcode.t.arr.length && jcode.t.arr[i][1] != "" && (jcode.t.arr[i][1] != jcode.t.arr[i + 1][0] || jcode.t.arr[i][4] != jcode.t.arr[i + 1][4] )))) {
+            jcode.t.a2[jcode.t.a2.length - 1][1] = jcode.t.arr[i][1];
+            jcode.t.a2[jcode.t.a2.length - 1][3] = jcode.t.arr[i][3];
+        }
+    } for (let i = 0;i < jcode.t.a2.length;i++) {
+        jcode.t.st2 += `<tr><td>${(i > 0 && jcode.t.a2[i - 1][1] == jcode.t.a2[i][0]) ? "" : jcode.t.a2[i][0]}</td><td>${(i == 0 || i == jcode.t.a2.length - 1) ? "" : jcode.t.a2[i][4] + "ー"}</td><td>${jcode.t.a2[i][1]}</td><td>${jcode.t.a2[i][2]}・${(jcode.t.a2[i][4] == 8)? "社" : "幹"}・${jcode.t.a2[i][3]}</td></tr>`;
+    }; jcode.t.st2 += "</table>";
+    document.getElementById("jcodebox2").innerHTML = jcode.t.st2 + jcode.t.st;
+    //console.log(jcode.t.arr,jcode.t.a2)
+};jcode.f.s6 = (v) => {
+    if (typeof v == "number" && v.toString().length == 6) return true;
+    else return false;
+}

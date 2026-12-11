@@ -18,12 +18,12 @@
   　{"@context": "https://schema.org","@type": "WebApplication","name": "ふぁれす(fares/JR運賃計算WEB)","url": "https://tatebori.static.jp/f/","image": "https://tatebori.static.jp/f/img/ogp_image.jpg","description": "JR線普通乗車券の運賃計算に特化したwebアプリです。最長普通乗車券といった複雑な経路や、一部の連絡乗車券にも対応しています。経路の保存/読込機能もあります。"}
   　</script>
     <title>ふぁれす(fares/JR運賃計算WEB)</title>
-    <script src="./data.js?v=20261209"></script>
+    <script src="./data.js?v=20261210"></script>
     <script src="./tfare.js?v=20261119"></script>
     <script src="./henkan.js?v=20260831"></script>
     <script src="./bunkatsu.js?v=20260804"></script>
     <script src="./auto.js?v=20261205"></script>
-    <script src="./edit.js?v=20261210"></script>
+    <script src="./edit.js?v=20261210-2"></script>
     <script src="./iframe.js?v=20261128"></script>
     <script src="./hosei.js"></script>
     <script src="./gakunyu.js"></script>
@@ -335,7 +335,8 @@
                 </div>
                 <div><h101>現在のVersion</h101></div>
                 <div style="font-size:105%;margin-left:10px;">
-                    現在：ふぁれす v1.3.1(2026/12/10最終更新）<br>
+                    現在：ふぁれす v1.3.2(2026/12/11最終更新）<br>
+                    ・新たに愛知環状鉄道全駅と、わたらせ渓谷鐵道の社線旅客運賃設定駅全駅に対応しました。（v1.3.2:2026/12/11格子）<br>
                     ・接続駅符号推定機能で、新幹線単独駅発または着となる場合に符号に漏れがでる不具合等、若干の不具合を修正しました。（v1.3.1:2026/12/10）<br>
                     ・接続駅符号推定機能を実装しました！なお、その他一部不具合も修正したほか、岳南電車を追加しました。（v1.3.0:2026/12/09）<br>
                     ・近鉄、東武など一部の社線において、ある程度の路線等で分類した名称を表示可能なようにしたほか、近鉄線のほぼすべての接続駅と社線旅客運賃設定駅に対応しました。また、赤羽・日暮里間で、自動的に尾久経由で計算される場合の一部で営業キロが0.4kmずれる不具合を修正しました。（v1.2.1:2026/12/05）<br>
@@ -1936,10 +1937,12 @@
                              }
                         }
                         else if (data2[i].line == "5510" && data2[i].sta.length == 2) i7 = "r2"; //アルピコ交通の連絡運輸のうち、波田発着となる場合は別の範囲データを参照して判定 
+                        else if (data2[i].line == "5559" && data2.length > 1 && (i == 0 || data2.length - 1 == i) && data2[i].sta.length != sta.skana["5559"].sta.length) i7 = "r2"; //愛環線
                         else if (0 < i && i < data2.length - 1 && "tr" in sta.skana[data2[i].line] && sta.skana[data2[i].line].tr != void 0) {
                             i7 = "tr";
                             i72 = "trc";
-                        } if (data2.length == 1);
+                        }
+                        if (data2.length == 1);
                         else if (i7 == "r99");
                         else if (i7 == "r98") {
                             temp.rok = false;

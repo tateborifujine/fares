@@ -746,7 +746,7 @@ auto.f.sta = (v2,m) => {
         for (let i = 0;i < sta.allkana.length;i++) {
             atem.i94 = (sta.allkana[i].typec() == 2) ? "skana" : "kana";
             for (let i2 = 0;i2 < sta[atem.i94][sta.allkana[i]].sta.length;i2++) {
-                if (typeof sta[atem.i94][sta.allkana[i]].sta[i2][atem.i93] != "string") console.log(i,i2,sta.allkana[i],sta[atem.i94][sta.allkana[i]].sta[i2][1]);
+                if (typeof sta[atem.i94][sta.allkana[i]].sta[i2][atem.i93] != "string");//console.log(i,i2,sta.allkana[i],sta[atem.i94][sta.allkana[i]].sta[i2][1]);
                 else if (sta[atem.i94][sta.allkana[i]].sta[i2][atem.i93].indexOf(v[i3]) > -1) {
                     if (sta[atem.i94][sta.allkana[i]].sta[i2][0] in atem.i91[i3]) {
                         if (Array.isArray(atem.i91[i3][sta[atem.i94][sta.allkana[i]].sta[i2][0]].d[3]) == false) atem.i91[i3][sta[atem.i94][sta.allkana[i]].sta[i2][0]].d[3] = [sta.allkana[i]];
