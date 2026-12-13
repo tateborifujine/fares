@@ -3982,7 +3982,7 @@ temp.i22 = Math.ceil(customround(Math.abs(data2[1].sta[0][4] - data2[1].sta[data
                     temp.srw = [20,10];
                     info.add(0,"北千住接続・乗継割引／大人20円引");
                 }
-            } else if (data2.length > 1 && ((gdata2[1].line == "4637" && data2[1].sta.length > 1 && /^6411101$|^6411119$/.test(data2[1].sta[0][0])) || (data2[0].line == "4637" && data2[0].sta.length > 1 && /^6411101$|^6411119$/.test(data2[0].sta.at(-1)[0])))) { //小田急新宿または登戸接続の乗継割引
+            } else if (data2.length > 1 && ((data2[1].line == "4637" && data2[1].sta.length > 1 && /^6411101$|^6411119$/.test(data2[1].sta[0][0])) || (data2[0].line == "4637" && data2[0].sta.length > 1 && /^6411101$|^6411119$/.test(data2[0].sta.at(-1)[0])))) { //小田急新宿または登戸接続の乗継割引
                 if (data2[1].line == "4637") temp.i22 = Math.ceil(customround(Math.abs(data2[1].sta[0][4] - data2[1].sta[data2[1].sta.length - 1][4])));
                 else temp.i22 = Math.ceil(customround(Math.abs(data2[0].sta[data2[0].sta.length - 1][4] - data2[0].sta[0][4])));
                 if (customround(temp.c.kiro[0][0]) <= 3 && temp.i22 <= 4)  {
