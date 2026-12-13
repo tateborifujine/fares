@@ -153,13 +153,13 @@ j.f.cre = () => {
         if (data2[i].line == "オオサ2") {
             if (data2[i]?.hkana != void 0){
                 if (i > 0 && data2[i - 1].line == "カンサ") {
-                    if (/^620506$|^620831$/.test(data2[i].sta[0][0]) && /^620506$|^620831$/.test(j.l.at(-1)[0])) {
+                    if (/^620506$|^620832$/.test(data2[i].sta[0][0]) && /^620506$|^620832$/.test(j.l.at(-1)[0])) {
                         j.l.pop();
-                        if (/^610130$|^61050[1-7]$/.test(data2[i].sta.at(-1)[0])) j.l.push([620831]);
+                        //if (/^610130$|^61050[1-7]$/.test(data2[i].sta.at(-1)[0])) j.l.push([620831]);
                     }
                 } if (i + 1 < data2.length && data2[i + 1].line == "カンサ") {
-                    if (/^620506$|^620831$/.test(data2[i].sta.at(-1)[0])) {
-                        if (/^610130$|^61050[1-7]$/.test(data2[i].sta[0][0])) j.l.push([620831]);
+                    if (/^620506$|^620832$/.test(data2[i].sta.at(-1)[0])) {
+                        //if (/^610130$|^61050[1-7]$/.test(data2[i].sta[0][0])) j.l.push([620831]);
                         continue;
                     }
                 } 
@@ -168,7 +168,7 @@ j.f.cre = () => {
                     if (/^620832$|^620506$|^620831$/.test(data2[i].sta.at(-1)[0])) {
                         j.t.osai = data3.findIndex(e => e[0] == 620831);
                         if (j.t.osai > 2 && data3[j.t.osai - 2][0] == 620832) {
-                            if (data3[j.t.osai][0] == 610506 || j.t.osai == data3.length - 1) { //610506は寺田町
+                            if (j.t.osai == data3.length - 1 || data3[j.t.osai + 1][0] == 610506) { //610506は寺田町
                                j.l.push([610501]); //(環)福島 
                             } else j.l.push([620832]); //今宮
                             j.t.osai2 = data2.findIndex(e => e.sta.some(e => e[0] == 620831));
@@ -182,13 +182,14 @@ j.f.cre = () => {
                         j.t.osai = data3.findIndex(e => e[0] == 620831);
                         if (j.t.osai + 2 < data3.length && data3[j.t.osai + 2][0] == 620832) {
                             j.t.osai2 = data2.findIndex(e => e.sta.some(e => e[0] == 620831));
-                            if (j.l.at(-1)[0] == 620506) j.l.pop();
-                            if (j.l.at(-1)[0] == 620831 && data2[j.t.osai2].line == "カンサ") j.l.pop();
-                            if (j.l.at(-1)[0] != 620832) j.l.push([620832]);
-                            if (data3[j.t.osai][0] == 610506 || j.t.osai == data3.length - 1) { //610506は寺田町
+                            if (j.l.length > 0 && j.l.at(-1)[0] == 620506) j.l.pop();
+                            if (j.l.length > 0 && j.l.at(-1)[0] == 620831 && data2[j.t.osai2].line == "カンサ") j.l.pop();
+                            if (j.l.length > 0 && j.l.at(-1)[0] != 620832) j.l.push([620832]);
+                            if (j.t.osai == data3.length - 1 || data3[j.t.osai - 1][0] == 610506) { //610506は寺田町
+                               if (j.l.length > 0 && j.l.at(-1)[0] == 620832) j.l.pop();
                                j.l.push([610501]); //(環)福島 
                             } else j.l.push([620832]); //今宮
-                            j.l.push([610130]);
+                            if (i < data2.length - 1) j.l.push([610130]);
                             continue;
                         }
                     }
