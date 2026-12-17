@@ -562,6 +562,12 @@ th {
         left:230px;
         width:210px;
     }
+
+    #info {
+        overflow-x:scroll;
+        height:calc(100vh - 630px);
+        display:block;
+    }
 }
 
 @media screen and (min-width:640px) {
@@ -708,6 +714,12 @@ th {
         left:2px;
         width:200px;
     }  
+
+    #info {
+        overflow-x:scroll;
+        height:calc(100vh - 570px);
+        display:block;
+    }
 } 
 
 .selectline2 select {
@@ -952,9 +964,9 @@ th {
     padding-left:2px;
     transition: background 0.2s;
     width:100%;
-    background-color:#FABD03;
+    background-color:light-dark(#FABD03,#d3ac36);
     font-size:110%;
 }
 optgroup {
-    background-color:#fce08d;
+    background-color:light-dark(#fce08d,#d3ac36);
 }

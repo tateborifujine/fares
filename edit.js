@@ -135,7 +135,14 @@ edit.f.box2.open = () => {
     if (document.getElementById("edit2box").style.display == "inline") document.getElementById("edit2box").style.display = "none";
     else document.getElementById("edit2box").style.display = "inline";
 }
-let j = {f:{},t:{},l:[]};
+let j = {f:{},t:{},l:[],c:{}};
+j.c.t = [
+    [910106,910127],
+    [800613,800666],
+    [610116,610147],
+    [910127,910106],
+    [440101,441003]
+]
 j.f.cre = () => {
     if (data2.length == 0) {
         console.log("経路を入力してください。");
@@ -150,6 +157,7 @@ j.f.cre = () => {
     else if (temp.c.k70[0][3] != void 0) j.t.k70i = 0;
     else if (temp.c.k70.length > 1 && temp.c.k70[1][3] != void 0) j.t.k70i = 1;
     jfor: for (let i = 0;i < data2.length;i++) {
+        console.log(JSON.parse(JSON.stringify(j.l)));
         if (data2[i].line == "オオサ2") {
             if (data2[i]?.hkana != void 0){
                 if (i > 0 && data2[i - 1].line == "カンサ") {
@@ -213,12 +221,27 @@ j.f.cre = () => {
         }
         else if (data2[i]?.hkana != void 0) {
             if (i > 0 && data2[i].hkana == data2[i - 1].line) j.l.pop();
-            if (i + 1 < data2.length && data2[i].hkana == data2[i + 1].line) continue;
+            if (i + 1 < data2.length && data2[i].hkana == data2[i + 1].line) {
+                //console.log(data2[i].sta.at(-1)[0],temp.c.k70?.[j.t.k70i]?.[0][0]);
+                /*if (j.t.k70i >= 0 && j.t.k70i < temp.c.k70.length && data2[i].sta.at(-1)[0] == temp.c.k70[j.t.k70i][0][0]);
+                else*/ continue;
+            }
         } else if (sta.tj[data2[i].line] != void 0) {
             if (data2[i].sta.length == sta.kana[data2[i].line].sta.length) {
                 j.l.push([sta.tj[data2[i].line]]);
             }
         } else if (sta.shinka.includes(data2[i].line)) {
+            for (let i3 = 0;i3 < temp.c.t2.length;i3++) {
+                if (temp.c.t2[i3]) {
+                    if (i3 == 4 && temp.c.flag[7] && j.t.k70i >= 0 && j.t.k70i < temp.c.k70.length) continue;
+                    else if (j.c.t[i3][0] == data2[i].sta[0][0] && j.c.t[i3][1] == data2[i].sta[1][0]) {
+                        if (j.l.length > 0 && j.l.at(-1)[0] == j.c.t[i3][0]) j.l[j.l.length - 1] = [j.c.t[i3][1]];
+                        else j.l.push([j.c.t[i3][1]]);
+                        if (i3 == 4) j.l.splice(j.l.length - 1,0,[440501]);
+                        break;
+                    }
+                }
+            }
             if (data2[i].line == "シンカ") {
                 j.t.shk = [/^4401(01|06|45|26|31)$/.test(data2[i].sta[0][0]),/^4401(01|06|45|26|31)$/.test(data2[i].sta.at(-1)[0])];
                 if (i == 0 && j.t.shk[0] && !(data2[i].sta[0][0] == 440131 && !j.t.shk[1])) j.l.push(data2[i].sta[0]);
@@ -231,12 +254,12 @@ j.f.cre = () => {
             for (let i3 = 1;i3 < temp.c.t.length;i3++) {
                 if (temp.c.tt[i3]) {
                     if (temp.c.t[i3][9][0] == data2[i].sta[0][0] && temp.c.t[i3][9][1] == data2[i].sta[1][0]) {
-                        if (j.l.length > 0 && j.l.at(-1)[0] == temp.c.t[i3][9][0]) j.l[j.l.length - 1] = [temp.c.t[i3][9][1]]
+                        if (j.l.length > 0 && j.l.at(-1)[0] == temp.c.t[i3][9][0]) j.l[j.l.length - 1] = [temp.c.t[i3][9][1]];
                         else j.l.push([temp.c.t[i3][9][1]]);
                         break;
                     }
                 }
-            }
+            } 
             j.t.i5 = sta.bk.find(e => e[3].includes(data2[i].sta[0][0]));
             if (!Array.isArray(j.t.i5));
             else if (j.t.i5[3].length == 1 || (j.t.i5[3].length > 0 && ((j.t.i5[3][0] == data2[i].sta[0][0] && data2[i].sta[1][0] == j.t.i5[0]) || (j.t.i5[3][1] == data2[i].sta[0][0] && data2[i].sta[1][0] == j.t.i5[1])))) j.l.push(data2[i].sta[1]);
@@ -272,7 +295,17 @@ j.f.cre = () => {
                         continue jfor;
                     }
                 }
-            } if (data2[i].line == "シンカ") {
+            } for (let i3 = 0;i3 < temp.c.t2.length;i3++) {
+                if (temp.c.t2[i3]) {
+                    if (i3 == 4 && temp.c.flag[7] && j.t.k70i >= 0 && j.t.k70i < temp.c.k70.length) continue;
+                    else if (j.c.t[i3][0] == data2[i].sta.at(-1)[0] && j.c.t[i3][1] == data2[i].sta.at(-2)[0]) {
+                        j.l.push([j.c.t[i3][1]]);
+                        if (i3 == 4) j.l.push([440501]);
+                        continue jfor;
+                    }
+                }
+            }
+            if (data2[i].line == "シンカ") {
                 if (!j.t.shk[0] && j.t.shk[1] && data2[i].sta.at(-1)[0] != 440131) {
                     j.l.push([440131]);
                     j.shsc.push([440131,data2[i].sta.at(-1)[0]]);
@@ -406,9 +439,17 @@ j.f.cre = () => {
             if (j.t.re) j.t.i7 = j.t.i7.reverse();
             if (j.t.i7.length > 0) j.l.push(...[...new Array(j.t.i7.length)].map((_,ir) => [j.t.i7[ir]]));
             
-            if (j.t.re && ((data2[j.t.k70i2].line == j.t.i6[3][0] && data2[j.t.k70i2].sta.at(-1)[0] != temp.c.k70[j.t.k70i][1][0]) || (j.t.re == false && data2[j.t.k70i2].line == j.t.i6[3].at(-1) && data2[j.t.k70i2].sta.at(-1)[0] != temp.c.k70[j.t.k70i][1][0])));
+            if ((j.t.re && data2[j.t.k70i2].line == j.t.i6[3][0] && data2[j.t.k70i2].sta.at(-1)[0] != temp.c.k70[j.t.k70i][1][0]) || (j.t.re == false && data2[j.t.k70i2].line == j.t.i6[3].at(-1) && data2[j.t.k70i2].sta.at(-1)[0] != temp.c.k70[j.t.k70i][1][0])) console.log(444);
             else j.l.push([temp.c.k70[j.t.k70i][1][0]]);
+            console.log(j.t.k70i2,j.l.at(-1))
+            if (data2?.[j.t.k70i2]?.hkana != void 0) {
+                if (j.t.k70i2 > 0 && data2[j.t.k70i2].hkana == (j.t.re ? j.t.i6[3][0] : j.t.i6[3].at(-1))) j.l.pop();
+                if (j.t.k70i2 + 1 < data2.length && data2[j.t.k70i2].hkana == data2[j.t.k70i2 + 1].line);
+                else j.l.push(data2[j.t.k70i2].sta.at(-1));
+                j.t.k70i2++;
+            }
             j.t.k70i++;
+            i = j.t.k70i2 - 1;
             continue;
             //if (j.l.at(-1)[])
         }
@@ -420,6 +461,8 @@ j.f.cre = () => {
     j.t.fc = [(temp.sf[0][2] > 11) ? [] : j.t.d32.slice(0,j.t.d32.findIndex(e => e == ((temp.sf[0][2] == 3) ? temp.c.city[2][2] : temp.c.city[0][2])) + 1),(temp.sf[1][2] > 11) ? [] : j.t.d32.slice(j.t.d32.findIndex(e => e == ((temp.sf[1][2] == 3) ? temp.c.city[3][2] : temp.c.city[1][2])),j.t.d32.length)];
     j.t.fc2 = [...j.t.fc[0],...j.t.fc[1]];
     j.l2 = [];
+    if (j.l.length > 0 && j.l[0][0] == data2[0].sta[0][0]) j.l.shift();
+    if (j.l.length > 0 && j.l.at(-1)[0] == data2.at(-1).sta.at(-1)[0]) j.l.pop();
     for (let i = 0;i < j.l.length;i++) {
         if (j.t.fc2.includes(j.l[i][0])) continue;
         else if (j.l2.length > 0 && j.l2.at(-1)[0] == j.l[i][0]) continue;
@@ -481,6 +524,7 @@ j.f.cre2 = () => {
     j.t.tx = [...new Array(j.l3.length)].map((_,ir) => (ir + 1).toString() + "." + [...new Array(j.l3[ir].length)].map((_2,ir2) => (j.l3[ir][ir2][0] == 5491121) ? "BRT駅" : j.l3[ir][ir2][1]).join("＋"));
     return "接続駅符号数：" + j.l3.length + "<br>" + j.t.tx.join("<br>");
     } catch (e) {
+        console.error(e);
         return "生成に失敗しました。";
     }
 }

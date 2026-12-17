@@ -304,7 +304,9 @@ henkan.yure = [//表記ゆれ、愛称
     ["-$1ヤマテ2-チユト-ヤマテ1-$2-",["-(アカハ-(?:池袋-|442203-|トキイケ-)?|(?:トウホ|シヨハニ?)-(?:日暮里-|441005-|トキニツ-)?|トウホ2-(?:田端-|441006-|トキハタ-)?)ヤマテ(?:2|1)?-(品川|トミシナ|440106|シンカ|ヒンカシ|ヒンカツ|ヒンカ|トウカ)-"]],
 
     ["-ホクリ-オサマイB-シンカ-",["-ホクリ-(オサキトB?|京都|610116)-シンカ-"]],
-    ["-シンカ-オサマイB-ホクリ-",["-シンカ-(オサキトB?|京都|610116)-ホクリ-"]]
+    ["-シンカ-オサマイB-ホクリ-",["-シンカ-(オサキトB?|京都|610116)-ホクリ-"]],
+    ["-$1-カコシ2-カコセイB-キユシ-",["-(イフス|ニツホ)-(鹿児島?中央?-|940125-|カコカオB?-)?カコシ2?-(カコセイB?|940114|((\\(|（)鹿(\\)|）))?川内)-(キユシ|シンカ|新幹線)-"]],
+    ["-キユシ-カコセイB-カコシ2-$1-",["-(?:キユシ|シンカ|新幹線)-(?:カコセイB?|940114|(?:(?:\\(|（)鹿(?:\\)|）))?川内)-カコシ2?-(?:鹿児島?中央?-|940125-|カコカオB?-)?(イフス|ニツホ)-"]]
 ];henkan.k70 = [
     ["チユト-ヤマテ1-ヒンカ",["チユト-ヒンカ"]],
     ["ヒンカ-ヤマテ1-チユト",["ヒンカ-チユト"]],
@@ -418,21 +420,22 @@ for (let i = 0;i < sta.alltkana.length;i++) {
             else if (temp.i62[1].length == 0) henkan.v[i] = temp.i62[0][0];
         }
     } temp.i71 =  [[],[]];
-    temp.i74 = ["ヤマテ2","チクヒ2"];
+    temp.i74 = ["ヤマテ2","チクヒ2","カコシ2"];
     for (let i = 0;i < sta.allkana2.length;i++) {
         temp.i70 = [sta.kana[sta.allkana2[i]].sta.find((e) => e[0] == fst || e[1] == fst || e[2] == fst),sta.kana[sta.allkana2[i]].sta.find((e) => e[0] == fin || e[1] == fin || e[2] == fin)]
         if (temp.i70[0] != void 0) temp.i71[0].push(sta.allkana2[i]);
         if (temp.i70[1] != void 0) temp.i71[1].push(sta.allkana2[i]);
-    } temp.i72 = ["ナリタ2","カシイ2","ハコタ2","オオサ2","チクヒ2","ネムロ2","ヤマテ2"];//重複する印字がある路線たち
+    } temp.i72 = ["ナリタ2","カシイ2","ハコタ2","オオサ2","チクヒ2","ネムロ2","ヤマテ2","カコシ2"];//重複する印字がある路線たち
     //console.log(JSON.parse(JSON.stringify(temp.i71)));
     if (temp.i71[0].length == 0);
     else {
         temp.i73 = false;
         for (let i = 0;i < temp.i72.length;i++) {
-            if (temp.i71[0].includes(temp.i72[i]) && henkan.v[0] != temp.i72[i] && ((henkan.v.length == 1  && henkan.v[0].substring(0,3) == temp.i72[i].substring(0,3))|| henkan.v[1] == temp.i72[i].substring(0,3))) {
+            if (temp.i71[0].includes(temp.i72[i]) && henkan.v[0] != temp.i72[i] && ((henkan.v.length == 1  && henkan.v[0].substring(0,3) == temp.i72[i].substring(0,3))|| henkan.v[0] == temp.i72[i].substring(0,3))) {
                 if (temp.i72[i] == "ハコタ2" && (henkan.v[0] == "ハコタオ" || henkan.v[0] == "ハコタモ"));
                 else henkan.v[0] = temp.i72[i];
-                temp.i73 = true;  
+                temp.i73 = true; 
+                //console.log(temp.i72[i])
                 break;    
             }
         } if (temp.i73);
@@ -442,16 +445,22 @@ for (let i = 0;i < sta.alltkana.length;i++) {
             else if (/^日暮里$|^上野$|^秋葉原$|^神田$|^東京$|^シヨハ.?$|^ソウフ.?$|^チユト$|^トウカ$|^シンカ$|^トホシ$|^ホクシ$|^シヨシ$/.test(henkan.v[1]) || (henkan.v.length === 1 && sta.kana["トウホ"].sta.findIndex((e) => fin == e[0] || fin == e[1] || fin == e[2]) < 6)) henkan.v.splice(0,1,"トウホ2","ヤマテ2","トウホ");
             else henkan.v.splice(0,1,"トウホ2","トウホ");
         } else if (((sta.kana[temp.i71[0][0]].name3 == "" && /^ナカサウ$|^ナカサキ$/.test(henkan.v[0]) == false) || temp.i74.includes(temp.i71[0][0])) && henkan.v[0] != temp.i71[0][0]) {
-            if (henkan.v[0].substring(0,3) == temp.i71[0][0].substring(0,3)) henkan.v[0] = temp.i71[0][0];
-            else if (temp.i71[0].length == 1 && ((temp.i71[0][0] == "チクヒ2" && /^9508$|^9509$/.test(henkan.v[0])) == false)) henkan.v.unshift(temp.i71[0][0]);
+            if (henkan.v[0].substring(0,3) == temp.i71[0][0].substring(0,3)) {
+                if (/*/^スイク2$/.test(temp.i71[0][0]) &&*/ (temp.i71[1].length == 0 || !temp.i71[1].includes(temp.i71[0][0])) && henkan.v[0] == temp.i71[0][0].substring(0,3)) {
+                    henkan.v.unshift(temp.i71[0][0]);
+                } else henkan.v[0] = temp.i71[0][0];
+            } else if (temp.i71[0].length == 1 && ((temp.i71[0][0] == "チクヒ2" && /^9508$|^9509$/.test(henkan.v[0])) == false)) henkan.v.unshift(temp.i71[0][0]);
+            
         }
     } if (temp.i71[1].length == 0);
     else {
         temp.i73 = false;
         for (let i = 0;i < temp.i72.length;i++) {
-            if (temp.i71[1].includes(temp.i72[i]) && henkan.v[henkan.v.length - 1] != temp.i72[i] && ((henkan.v.length == 1 && temp.i72[i].substring(0,3) == henkan.v[0]) || temp.i72[i].substring(0,3) == henkan.v[henkan.v.length - 2])) {
+            //console.log(temp.i72[i],...henkan.v)
+            if (temp.i71[1].includes(temp.i72[i]) && henkan.v[henkan.v.length - 1] != temp.i72[i] && ((henkan.v.length == 1 && temp.i72[i].substring(0,3) == henkan.v[0]) || temp.i72[i].substring(0,3) == henkan.v[henkan.v.length - 1])) {
                 if (temp.i72[i] == "ハコタ2" && (henkan.v.at(-1) == "ハコタオ" || henkan.v.at(-1) == "ハコタモ"));
                 else henkan.v[henkan.v.length - 1] = temp.i72[i];
+                //console.log(temp.i72[i])
                 temp.i73 = true;
                 break;    
             }
@@ -464,22 +473,24 @@ for (let i = 0;i < sta.alltkana.length;i++) {
             else if (/^日暮里$|^上野$|^秋葉原$|^神田$|^東京$|^シヨハ.?$|^ソウフ.?$|^チユト$|^トウカ$|^シンカ$|^トホシ$|^ホクシ$|^シヨシ$/.test(henkan.v[henkan.v.length - 2]) || (henkan.v.length === 1 && sta.kana["トウホ"].sta.findIndex((e) => fst == e[0] || fst == e[1] || fst == e[2]) < 6)) henkan.v.splice(henkan.v.length - 1,1,"トウホ","ヤマテ2","トウホ2");
             else henkan.v.splice(henkan.v.length - 1,1,"トウホ","トウホ2");
         } else if (((sta.kana[temp.i71[1][0]].name3 == "" && /^ナカサウ$|^ナカサキ$/.test(henkan.v.at(-1)) == false) || temp.i74.includes(temp.i71[1][0])) && henkan.v[henkan.v.length - 1] != temp.i71[1][0]) {
-            if (henkan.v[henkan.v.length - 1].substring(0,3) == temp.i71[1][0].substring(0,3)) henkan.v[henkan.v.length - 1] = temp.i71[1][0];
-            else if (temp.i71[1].length == 1 && ((temp.i71[1][0] == "チクヒ2" && /^9508$|^9509$/.test(henkan.v.at(-1))) == false)) henkan.v.push(temp.i71[1][0]);
+            if (henkan.v[henkan.v.length - 1].substring(0,3) == temp.i71[1][0].substring(0,3)) {
+                if (/*/^スイク2$/.test(temp.i71[1][0]) && */(temp.i71[0].length == 0 || !temp.i71[0].includes(temp.i71[1][0])) && henkan.v.at(-1) == temp.i71[1][0].substring(0,3)) {
+                    henkan.v.push(temp.i71[1][0]);
+                } else henkan.v[henkan.v.length - 1] = temp.i71[1][0];
+            } else if (temp.i71[1].length == 1 && ((temp.i71[1][0] == "チクヒ2" && /^9508$|^9509$/.test(henkan.v.at(-1))) == false)) henkan.v.push(temp.i71[1][0]);
         }
     } //console.log(JSON.parse(JSON.stringify(henkan.v))); 
     if (henkan.v.length == 1 && henkan.v[0] != "トホシ" && henkan.v[0] != "トウホ4") {
         temp.i72 = ["ネムロ2","ハコタ2","カシイ2","ナリタ2","トウホ2","チクヒ2","オサヒ2","オオサ2","カコシ2","シンエ3"];
         temp.i722 = ["","ハコタ","カシイ","ナリタ","トウホ","","","オオサ1","",""]; 
         for (let i = 0;i < temp.i72.length;i++) {
-            if (temp.i71[0].includes(temp.i72[i]) && temp.i71[1].includes(temp.i72[i])) {
+            if (temp.i71[0].includes(temp.i722[i]) && temp.i71[1].includes(temp.i722[i])) {
+                henkan.v[0] = temp.i722[i];
+                break;
+            } else if (temp.i71[0].includes(temp.i72[i]) && temp.i71[1].includes(temp.i72[i])) {
                 henkan.v[0] = temp.i72[i];
                 break;
             } else if (temp.i722[i] == "") continue; 
-            else if (temp.i71[0].includes(temp.i722[i]) && temp.i71[1].includes(temp.i722[i])) {
-                henkan.v[0] = temp.i722[i];
-                break;
-            }
         } /*if (temp.i71[0][0] == "ハコタ" && temp.i71[0][1] == "ハコタ2" && temp.i71[1][0] == "ハコタ" && temp.i71[1][1] == "ハコタ2") henkan.v[0] = "ハコタ";
         else */if (temp.i71[0][0] == "ナカサ" && temp.i71[0][1] == "ナカサ2" && temp.i71[1][0] == "ナカサ" && temp.i71[1][1] == "ナカサ2") henkan.v[0] = "ナカサ";
     } return henkan.v.join('-');

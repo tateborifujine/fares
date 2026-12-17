@@ -57,7 +57,7 @@ for (const lineCode in sta.kana) {
     const s = [...sta2[i]];
     const id = s[0]; // ★ 事務管理コード
 
-    if (!nodes[id]) nodes[id] = { edges: [] };
+    if (!nodes[id]) nodes[id] = { edges: [] ,name:s[1]};
 
     const fareCode = s[6];
 
@@ -84,7 +84,7 @@ for (const lineCode in sta.kana) {
         });
         //t[6] = s[6];
         // i+1 → i（逆方向も許容）
-        if (!nodes[tid]) nodes[tid] = { edges: [] };
+        if (!nodes[tid]) nodes[tid] = { edges: [] ,name:t[1]};
         nodes[tid].edges.push({
           to: id,
           dist,
