@@ -149,6 +149,7 @@ body {
     overflow-y: scroll;
     overflow-x: hidden;
     scrollbar-width: thin;
+    width:var(--sl2-width,230px)
 }
 
 .setting {
@@ -531,7 +532,7 @@ th {
     }
 
     .selectline2 {
-        width: 230px;
+        --sl2-width: 230px;
     }
 
     body {
@@ -614,7 +615,7 @@ th {
     }
 
     .selectline2 {
-        width: 230px;
+        --sl2-width: 230px;
     }
 
     body {
@@ -695,7 +696,7 @@ th {
     }
 
     .selectline2 {
-        width: 210px;
+        --sl2-width: 210px;
     }
 
     body {

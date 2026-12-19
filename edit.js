@@ -157,7 +157,7 @@ j.f.cre = () => {
     else if (temp.c.k70[0][3] != void 0) j.t.k70i = 0;
     else if (temp.c.k70.length > 1 && temp.c.k70[1][3] != void 0) j.t.k70i = 1;
     jfor: for (let i = 0;i < data2.length;i++) {
-        console.log(JSON.parse(JSON.stringify(j.l)));
+        //console.log(JSON.parse(JSON.stringify(j.l)));
         if (data2[i].line == "オオサ2") {
             if (data2[i]?.hkana != void 0){
                 if (i > 0 && data2[i - 1].line == "カンサ") {

@@ -6,7 +6,7 @@ hosei.f.dom.cre = () => {
     for (let i = 0; i < data2.length; i++) {
         hosei.t.i2 = document.createElement("div");
         hosei.t.i2.className = "hosei_checkdiv";
-        hosei.t.i2.style.top = parseFloat(hosei.t.i1[i].style.top) - 5 + "px";
+        hosei.t.i2.style.top = parseFloat(hosei.t.i1[i].style.top) + "px";
         document.getElementsByClassName("hosei_box")[0].appendChild(hosei.t.i2);
         hosei.t.i2 = document.createElement("input");
         hosei.t.i2.type = "checkbox";
@@ -19,11 +19,14 @@ hosei.f.dom.cre = () => {
         document.getElementsByClassName("hosei_box")[0].getElementsByClassName("hosei_checkdiv")[document.getElementsByClassName("hosei_box")[0].getElementsByClassName("hosei_checkdiv").length - 1].appendChild(hosei.t.i2);
     } document.getElementsByClassName("hosei_box")[0].style.display = "inline";
     document.getElementById("sonota_hosei_checkbox").checked = true;
+    document.getElementsByClassName("selectline2")[0].style.left = "-8px";
+    document.getElementsByClassName("selectline2")[0].style.width = "calc(var(--sl2-width,230px) + 8px)"; 
 }; hosei.f.dom.delete = () => {
     hosei.tf = false;
     document.getElementsByClassName("hosei_box")[0].style.display = "none";
     document.getElementsByClassName("hosei_box")[0].innerHTML = "";
     document.getElementById("sonota_hosei_checkbox").checked = false;
+    document.getElementsByClassName("selectline2")[0].style.left = document.getElementsByClassName("selectline2")[0].style.width = ""; 
 }; hosei.f.dom.change = (v) => {
     console.log(v);
     if (v === true) hosei.tf = false;
@@ -44,7 +47,7 @@ hosei.f.dom.cre = () => {
         for (let i = 0;i < hosei.d.length;i++) {
             if (hosei.d[i] == true) {
                 document.getElementsByClassName("hosei_box")[0].getElementsByClassName("hosei_input")[i].checked = true;
-                document.getElementsByClassName("selectline")[0].getElementsByClassName("line2")[i].style.backgroundColor = "pink";
+                document.getElementsByClassName("selectline")[0].getElementsByClassName("line2")[i].style.backgroundColor = "light-dark(pink,#845B73)";
                 data2[i].hosei = true;
             }
         }
@@ -54,7 +57,7 @@ hosei.f.dom.cre = () => {
 }; hosei.f.ref = (v) => {
     if (document.getElementsByClassName("hosei_input")[v].checked) {
         data2[v].hosei = true;
-        document.getElementsByClassName("selectline")[0].getElementsByClassName("line2")[v].style.backgroundColor = "pink";
+        document.getElementsByClassName("selectline")[0].getElementsByClassName("line2")[v].style.backgroundColor = "light-dark(pink,#845B73)";
     } else {
         delete data2[v].hosei;
         document.getElementsByClassName("selectline")[0].getElementsByClassName("line2")[v].style.backgroundColor = "initial";
@@ -72,5 +75,6 @@ hosei.f.dom.cre = () => {
 window.addEventListener('load', function () {
     hosei.t.i2 = document.createElement("div");
     hosei.t.i2.className = "hosei_box";
-    document.body.appendChild(hosei.t.i2);
+    //document.body.appendChild(hosei.t.i2);
+    document.getElementsByClassName("selectline2")[0].appendChild(hosei.t.i2);
 })

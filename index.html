@@ -18,18 +18,18 @@
   　{"@context": "https://schema.org","@type": "WebApplication","name": "ふぁれす(fares/JR運賃計算WEB)","url": "https://tatebori.static.jp/f/","image": "https://tatebori.static.jp/f/img/ogp_image.jpg","description": "JR線普通乗車券の運賃計算に特化したwebアプリです。最長普通乗車券といった複雑な経路や、一部の連絡乗車券にも対応しています。経路の保存/読込機能もあります。"}
   　</script>
     <title>ふぁれす(fares/JR運賃計算WEB)</title>
-    <script src="./data.js?v=20261215"></script>
+    <script src="./data.js?v=20261217"></script>
     <script src="./tfare.js?v=20261119"></script>
     <script src="./henkan.js?v=20261215"></script>
     <script src="./bunkatsu.js?v=20260804"></script>
-    <script src="./auto.js?v=20261211"></script>
-    <script src="./edit.js?v=20261213"></script>
+    <script src="./auto.js?v=20261218"></script>
+    <script src="./edit.js?v=20261217"></script>
     <script src="./iframe.js?v=20261211"></script>
     <script src="./hosei.js"></script>
     <script src="./gakunyu.js"></script>
     <script src="./rff.js"></script>
-    <script src="./d2.js?v=20261205"></script>
-    <link rel="stylesheet" href="./style.css?v=20261215">
+    <script src="./d2.js?v=20261217"></script>
+    <link rel="stylesheet" href="./style.css?v=20261217">
     <link rel="icon" href="./favicon.ico">
     <link rel="stylesheet" href="./hamburger.css?v=20261119">
     <link rel="canonical" href="https://tatebori.static.jp/f/">
@@ -344,8 +344,9 @@
                 </div>
                 <div><h101>現在のVersion</h101></div>
                 <div style="font-size:105%;margin-left:10px;">
-                    現在：ふぁれす v1.3.3(2026/12/16最終更新）<br>
-                    ・経由印字出力で、補正後のもの（ただし、70条区間を通過ではなく発または着となる場合を除きます。）を回答可能なようになりました。また、経路未入力時に発着反転ボタンを押すと、疑似カナコード入力の内容が反転するようにしたほか、ダークモードでの色を一部修正しました。接続駅符号推定機能で70条区間を通過する一部の場合に推定不能になる不具合と、その他軽微な不具合をを修正しました。（v1.3.3:2026/12/16更新）<br>
+                    現在：ふぁれす v1.3.4(2026/12/18最終更新）<br>
+                    ・経路印刷機能で、チェックボックスを入れるとHTMLページとして別途見れるようにしました。（v1.3.4:2026/12/18更新）<br>
+                    ・経由印字出力で、補正後のもの（ただし、70条区間を通過ではなく発または着となる場合を除きます。）を回答可能なようになりました。また、経路未入力時に発着反転ボタンを押すと、疑似カナコード入力の内容が反転するようにしたほか、ダークモードでの色を一部修正しました。接続駅符号推定機能で70条区間を通過する一部の場合に推定不能になる不具合と、その他軽微な不具合をを修正しました。（v1.3.3:2026/12/17更新）<br>
                     ・新たに愛知環状鉄道全駅と、わたらせ渓谷鐵道の社線旅客運賃設定駅全駅に対応しました。（v1.3.2:2026/12/11更新）<br>
                     ・接続駅符号推定機能で、新幹線単独駅発または着となる場合に符号に漏れがでる不具合等、若干の不具合を修正しました。（v1.3.1:2026/12/10）<br>
                     ・接続駅符号推定機能を実装しました！なお、その他一部不具合も修正したほか、岳南電車を追加しました。（v1.3.0:2026/12/09）<br>
@@ -679,6 +680,7 @@
                 <option value="2">経路のみ印刷</option>
             </select></label><br>
             <label>フォントサイズ：<input id="pp_fs" type="number" value="100">%</label><br>
+            <label>HTMLページとして一旦見る（ﾃﾞﾌｫﾙﾄでｵﾌ）：<input id="pp_t" type="checkbox"></label><br>
             <br><br>
             <input type="button" onclick="pp.f.cre2()" value="出力（一時的に新規タブが開かれます。）">
         </div>
@@ -1956,6 +1958,7 @@
                         else if (i7 == "r99");
                         else if (i7 == "r98") {
                             temp.rok = false;
+                            temp.dup = true;
                             info.add(0,"連絡運輸区域外");
                         } else if (i7 in sta.skana[data2[i].line]) { //data2.length == 1で社線単独券の場合を除外
                             let i9dal; //連絡運輸範囲判定用に書いた
@@ -4572,7 +4575,8 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
                         else temp.co2.splice(i,0,"610917");//放出接続
                         i += 2;
                     } else if (i < temp.co2.length - 1 && temp.co2[i + 1] == "カタマ") {
-                        if ((i > 0 && /新大阪|610155|オサシオ|トウカ|シンカ/.test(temp.co2[i - 1])) || (i == 0 && -1 < sta.kana["オサヒ"].sta.findIndex((e) => e[0] == 610918) <sta.kana["オサヒ"].sta.findIndex((e) => e[0] == fst || e[1] == fst || e[2] == fst))) temp.co2.splice(i + 1,0,"610918");//鴫野接続
+                        let i610918 = sta.kana["オサヒ"].sta.findIndex((e) => e[0] == 610918);
+                        if ((i > 0 && /新大阪|610155|オサシオ|トウカ|シンカ/.test(temp.co2[i - 1])) || (i == 0 && -1 < i610918 && i610918 < sta.kana["オサヒ"].sta.findIndex((e) => e[0] == fst || e[1] == fst || e[2] == fst))) temp.co2.splice(i + 1,0,"610918");//鴫野接続
                         else temp.co2.splice(i + 1,0,"610917");//放出接続
                         i++;
                     }
@@ -5174,7 +5178,7 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
                         if (temp.cd.at(-1) != "カコシ") temp.cd.push("カコシ");
                         if (temp.cd2[i + 1] != 910107) temp.cd.push("ニツホ");
                     } else if (temp.cd2[i] == "カコシ" && temp.cd.at(-1) == temp.cd2[i]);
-                    else if (temp.cd2[i] == "ヒサセソ") {
+                    else if (ha != 1 && temp.cd2[i] == "ヒサセソ") {
                        if (/^7014(0[1-9]|10)$/.test(temp.cd2[i - 1]) && /^7014(0[1-9]|10)$/.test(temp.cd2[i + 1])) temp.cd.push("ヨサン");
                         else if (/^70140[1-9]$/.test(temp.cd2[i - 1])) temp.cd.push("ヨサン","ヒサセソ");
                         else if (/^70140[1-9]$/.test(temp.cd2[i + 1])) temp.cd.push("ヒサセソ","ヨサン");
@@ -5221,11 +5225,12 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
                         if (sosho[si].length < 4) sosho[si].push([...new Array((sosho[si][1].length + 1) / 2)].map((_,ir) => sta.kana[temp.cd2[i]].sta.findIndex(e => e[0] == sosho[si][1][ir * 2])));
                         if (data2[ih].sta.at(-1)[4] - data2[ih].sta[0][4] > 0) {
                              for (let i2 = 1;i2 < sosho[si][3].length;i2++) {
-                                 if ((si2[0] <= sosho[si][3][i2 - 1] && sosho[si][3][i2] <= si2[1]) || (si2[0] = sosho[si][3][i2] && sosho[si][3][i2] <= si2[1]) || (si2[0] <= sosho[si][3][i2 - 1] && sosho[si][3][i2 - 1] < si2[1]) || (si2[0] >= sosho[si][3][i2 - 1] && sosho[si][3][i2] >= si2[1])) temp.cd.push(sosho[si][1][(i2 - 1) * 2 + 1]);
+                                 if (/^ハコタ$|^ネムロ$|^ソウヤ$|^ウノ$/.test(sosho[si][1][(i2 - 1) * 2 + 1])) continue;
+                                 if ((si2[0] <= sosho[si][3][i2 - 1] && sosho[si][3][i2] <= si2[1]) || (si2[0] < sosho[si][3][i2] && sosho[si][3][i2] <= si2[1]) || (si2[0] <= sosho[si][3][i2 - 1] && sosho[si][3][i2 - 1] < si2[1]) || (si2[0] >= sosho[si][3][i2 - 1] && sosho[si][3][i2] >= si2[1])) temp.cd.push(sosho[si][1][(i2 - 1) * 2 + 1]);
                              } console.log(...temp.cd);
                         } else {
                              for (let i2 = sosho[si][3].length - 1;i2 > 0;i2--) {
-                                 console.log(...si2,sosho[si][3][i2],sosho[si][3][i2 - 1]);
+                                 if (/^ハコタ$|^ネムロ$|^ソウヤ$|^ウノ$/.test(sosho[si][1][(i2 - 1) * 2 + 1])) continue;
                                  if ((si2[0] >= sosho[si][3][i2] && sosho[si][3][i2 - 1] >= si2[1]) || (si2[0] > sosho[si][3][i2 - 1] && sosho[si][3][i2 - 1] >= si2[1]) || (si2[0] >= sosho[si][3][i2] && sosho[si][3][i2] > si2[1]) || (si2[0] <= sosho[si][3][i2] && sosho[si][3][i2 - 1] <= si2[1])) temp.cd.push(sosho[si][1][(i2 - 1) * 2 + 1]);
                                  
                              };

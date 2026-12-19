@@ -23,8 +23,8 @@ auto.f.com = (v) => {
     atem.data2 = JSON.parse(JSON.stringify(data2));
     try {
         if (Array.isArray(ksta) == false) {
-            if (ksta == "") ksta == [];
-            else ksta == [ksta];
+            if (ksta == "") ksta = [];
+            else ksta = [ksta];
         } if (ksta.length == 0) auto.f.ex2(fst, fin);
         else {
             auto.cr10 = [];
@@ -1239,11 +1239,11 @@ function minindex(arr) {
   return arr.length ? arr.indexOf(Math.min(...arr)) : 0; //おかしいなら0を回答
 }
 let pp = {f:{dom:{}},t:{i1:[]}};
-pp.f.cre = (m,d,pn,da,m2,fs) => {
+pp.f.cre = (m,d,pn,da,m2,fs,ppt) => {
     if (data2.length == 0) {
         alert("経路が未入力です。");
         return false;
-    }
+    } ppt = ppt ?? true;
     calc4();
     pp.t.valid = [...temp.i56];
     if (temp.dup && !confirm("連絡運輸範囲を逸脱しているか、重複駅が存在していると判定されましたが、それでもよろしいですか？")) return false;
@@ -1342,13 +1342,13 @@ pp.f.cre = (m,d,pn,da,m2,fs) => {
     </div>` : ""}
     ${(m2 != 2) ? `経路：<br>` : ""}
       ${pp.t.i2.join("")}
-      <script>
+      ${(ppt) ? `<script>
         window.onload = function() {
           history.replaceState(null, '', location.href);
           window.print();
           window.close();
         };
-      <\/script>
+      <\/script>` : ""}
     </body>
     </html>`;
     const w = window.open('', '_blank');
@@ -1357,7 +1357,7 @@ pp.f.cre = (m,d,pn,da,m2,fs) => {
     w.document.close();
 }
 pp.f.cre2 = () => {
-    pp.f.cre(pp.f.em(document.getElementById("pp_m").value),pp.f.em(document.getElementById("pp_d").value),pp.f.em(document.getElementById("pp_num").value),document.getElementById("pp_da").value,document.getElementById("pp_m2").value,document.getElementById("pp_fs").value);
+    pp.f.cre(pp.f.em(document.getElementById("pp_m").value),pp.f.em(document.getElementById("pp_d").value),pp.f.em(document.getElementById("pp_num").value),document.getElementById("pp_da").value,document.getElementById("pp_m2").value,document.getElementById("pp_fs").value,!document.getElementById("pp_t").checked);
 };pp.f.em = (v) => {
     if (v == "") return void 0;
     else if (v < 10 && v >= 0) return tofull(v);
