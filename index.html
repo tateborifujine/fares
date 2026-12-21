@@ -18,18 +18,18 @@
   　{"@context": "https://schema.org","@type": "WebApplication","name": "ふぁれす(fares/JR運賃計算WEB)","url": "https://tatebori.static.jp/f/","image": "https://tatebori.static.jp/f/img/ogp_image.jpg","description": "JR線普通乗車券の運賃計算に特化したwebアプリです。最長普通乗車券といった複雑な経路や、一部の連絡乗車券にも対応しています。経路の保存/読込機能もあります。"}
   　</script>
     <title>ふぁれす(fares/JR運賃計算WEB)</title>
-    <script src="./data.js?v=20261217"></script>
+    <script src="./data.js?v=20261221"></script>
     <script src="./tfare.js?v=20261119"></script>
     <script src="./henkan.js?v=20261215"></script>
     <script src="./bunkatsu.js?v=20260804"></script>
-    <script src="./auto.js?v=20261218"></script>
-    <script src="./edit.js?v=20261217"></script>
+    <script src="./auto.js?v=20261221"></script>
+    <script src="./edit.js?v=20261221"></script>
     <script src="./iframe.js?v=20261211"></script>
-    <script src="./hosei.js"></script>
+    <script src="./hosei.js?v=20261221"></script>
     <script src="./gakunyu.js"></script>
     <script src="./rff.js"></script>
     <script src="./d2.js?v=20261217"></script>
-    <link rel="stylesheet" href="./style.css?v=20261217">
+    <link rel="stylesheet" href="./style.css?v=20261221">
     <link rel="icon" href="./favicon.ico">
     <link rel="stylesheet" href="./hamburger.css?v=20261119">
     <link rel="canonical" href="https://tatebori.static.jp/f/">
@@ -70,7 +70,7 @@
 </style>
 <body>
     <div id="popup1" class="fadeout" style="position:absolute;top:70px;left:0px;">
-        <img src="./img/fares_cara.png" width="80px" style="position:absolute;left:-10px"/>
+        <img src="./img/fares_cara_xmas.png" width="80px" style="position:absolute;left:-10px"/>
         <svg style="position:absolute;left:50px;" version="1.1" id="svg_svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160px" height="160px">
             <style type="text/css">.st-line2{stroke:light-dark(#000000,#ffffff);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;}
             text{fill:light-dark(black,white)}</style>
@@ -108,7 +108,7 @@
                 </g>
             </g>
         </svg>
-        <img src="./img/fares_cara.png" width="80px" style="position:absolute;left:125px"/>
+        <img src="./img/fares_cara_xmas.png" width="80px" style="position:absolute;left:125px"/>
     </div>
     <div class="selectline2">
         <div class="selectline">
@@ -344,7 +344,8 @@
                 </div>
                 <div><h101>現在のVersion</h101></div>
                 <div style="font-size:105%;margin-left:10px;">
-                    現在：ふぁれす v1.3.4(2026/12/18最終更新）<br>
+                    現在：ふぁれす v1.3.5(2026/12/21最終更新）<br>
+                    ・接続駅符号推定機能で、新大阪・新神戸・西明石間を発着または通過する経路と、山手線2で田端駅を通過する経路で正常に推定できない不具合のほか、MR式経路入力の仕様を若干変更しました。また、補正禁止操作で意味不明なUIとなる不具合を修正した...はずです。（v1.3.5:2026/12/21更新）<br>
                     ・経路印刷機能で、チェックボックスを入れるとHTMLページとして別途見れるようにしました。（v1.3.4:2026/12/18更新）<br>
                     ・経由印字出力で、補正後のもの（ただし、70条区間を通過ではなく発または着となる場合を除きます。）を回答可能なようになりました。また、経路未入力時に発着反転ボタンを押すと、疑似カナコード入力の内容が反転するようにしたほか、ダークモードでの色を一部修正しました。接続駅符号推定機能で70条区間を通過する一部の場合に推定不能になる不具合と、その他軽微な不具合をを修正しました。（v1.3.3:2026/12/17更新）<br>
                     ・新たに愛知環状鉄道全駅と、わたらせ渓谷鐵道の社線旅客運賃設定駅全駅に対応しました。（v1.3.2:2026/12/11更新）<br>
@@ -2162,7 +2163,19 @@
                         if (temp.i9 < 12) temp.i3 = data.s["5566"].find(e => e[0] <= temp.i9 && temp.i9 <= e[1])[2];
                         else temp.i3 = Math.ceil(customround(((Math.ceil(customround(Math.ceil(customround(20.05 * temp.i9) / 10) * 10)) * 1.1) / 10))) * 10;
                         temp.c.skiro.push([temp.i91,temp.i3,data2[i].line]);
-                    } else if (data2[i].line == "6540") { //近鉄天王寺接続、柏原接続
+                    } /*else if (data2[i].line == "4637") {
+                        temp.c.odq = {
+                            ta:[/^641120[1-6]$/.test(data2[i].sta[0][0])],/^641120[1-6]$/.test(data2[i].sta.at(-1)[0])],
+                            en:[/^64115(6[1-9]|7[0-9])$/.test(data2[i].sta[0][0])],/^64115(6[1-9]|7[0-9])$/.test(data2[i].sta.at(-1)[0])],
+                        };
+                        if ((temp.c.odq.ta[0] && temp.c.odq.ta[1]) || (temp.c.odq.en[0] && temp.c.odq.en[1])) temp.i9 = Math.abs(data2[i].sta[data2[i].sta.length - 1][4] - data2[i].sta[0][4]);
+                        else if ((temp.c.odq.ta[0] && temp.c.odq.en[1]) || (temp.c.odq.ta[1] && temp.c.odq.en[0])) temp.i9 = Math.abs(data2[i].sta[data2[i].sta.length - 1][4] + data2[i].sta[0][4] + );
+                        else if (temp.c.odq.ta[0] || temp.c.odq.en[0]) temp.i9 = Math.abs(data2[i].sta.at(-1)[4] - (temp.c.odq.ta[0]) ? : ) + data2[i].sta[0][4];
+                        else if (temp.c.odq.ta[1] || temp.c.odq.en[1]) temp.i9 = Math.abs(data2[i].sta[0][4] - (temp.c.odq.ta[1]) ? : ) + data2[i].sta.at(-1)[4];
+                        else temp.i9 = Math.abs(data2[i].sta[data2[i].sta.length - 1][4] - data2[i].sta[0][4]);
+                        temp.i91 = Math.ceil(customround(temp.i9));
+                        temp.c.skiro.push([temp.i9,data.s["4637"].find(e => e[0] <= temp.i91 && temp.i91 <= e[1])[2],data2[i].line]);
+                    } */else if (data2[i].line == "6540") { //近鉄天王寺接続、柏原接続
                         temp.c.kin = {
                             k:[/^76133(18|19)$/.test(data2[i].sta[0][0]),/^76133(18|19)$/.test(data2[i].sta.at(-1)[0])],
                             te:[/^76131(0[1-9]|1[0-5])$/.test(data2[i].sta[0][0]),/^76131(0[1-9]|1[0-5])$/.test(data2[i].sta.at(-1)[0])],

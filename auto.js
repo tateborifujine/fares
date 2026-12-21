@@ -1004,6 +1004,7 @@ window.addEventListener('load',function() {
     let mr_sta2 = document.getElementById("mr_sta2");
     mr_sta1.addEventListener('focusin', (e) => {
         const row = e.target.closest('.mr_row');
+        //e.stopPropagation();
         if (row) {
             const rows = Array.from(mr_sta1.querySelectorAll('.mr_row')); //何番目の.mr_rowか探す
             let rowId2 = rows.indexOf(row);
@@ -1013,6 +1014,7 @@ window.addEventListener('load',function() {
             mr.te.i11 = row2;
             mr.te.i10 = "";
             mr.te.i12 = "";
+            mr.te.i1w = document.querySelector("#mr_sta2").querySelector(".mr_row[data-code='" + (mr.te[rowls][rowId].value) + "']")?.offsetTop ?? 0;
             if (mr.gd.tf && row.dataset.ls == "s" && rowId2 > 0) {
                 mr.te.gd1 = sta[(mr.te["i1"][rowId - 1].value.typec() == 2) ? "skana" : "kana"][mr.te["i1"][rowId - 1].value];
                 mr.te.gd2 = mr.te.gd1.sta.filter(e => Array.isArray(e[3]));
@@ -1047,7 +1049,7 @@ window.addEventListener('load',function() {
                         <div class="mr_row" tabindex="0" data-ls="${row.dataset.ls}" data-code="${mr.te[rowls][rowId].options[i2].value}" ${mr.te[rowls][rowId].options[i2].selected ? `style="background-color:light-dark(rgba(41, 237, 136,0.9),rgba(33,178,103,0.9))"` : ""}>
                             <div class="sest_stcode">${mr.te[rowls][rowId].options[i2].innerHTML}</div>
                         </div>`;
-                }
+                } mr.te.i12 = (mr.te[rowls].length - 1 == rowId && mr.te[rowls][rowId].selectedIndex == 0) ? rowId : "";
             }
             try {
                 if (mr.te.ns2 === "");
@@ -1059,8 +1061,25 @@ window.addEventListener('load',function() {
             mr.te.ns = rowId;
             mr.te.ns2 = rowId2;
             document.getElementById("mr_sta2").innerHTML = mr.te.i10;
-            if (mr.te.i12 == "");
-            else if (document.getElementById("mr_sta2").clientHeight < document.querySelector("#mr_sta2").getElementsByClassName("mr_row")[mr.te.i12].offsetTop) document.getElementById("mr_sta2").scrollTop = document.querySelector("#mr_sta2").getElementsByClassName("mr_row")[mr.te.i12].offsetTop - document.getElementById("mr_sta2").clientHeight / 2;
+            console.log(mr.te.ns,mr.te.i12)
+            if (mr.te.i12 == "") {
+                try {
+                　　document.getElementById("mr_sta2").scrollTop = document.querySelector("#mr_sta2").querySelector(".mr_row[data-code='" + (document.getElementsByClassName("selectline")[0].getElementsByClassName("sta2")[mr.te.ns].value) + "']").offsetTop - document.getElementById("mr_sta2").clientHeight / 2;
+                    //document.querySelector("#mr_sta2").querySelector(".mr_row[data-code='" + document.getElementsByClassName("selectline")[0].getElementsByClassName("sta2")[mr.te.ns].value + "']").focus();
+                } catch (e) {
+                    console.log(e);
+                }
+            }
+            else /*if (document.getElementById("mr_sta2").clientHeight < document.querySelector("#mr_sta2").getElementsByClassName("mr_row")[mr.te.i12]?.offsetTop ?? 9999)*/ {
+                
+                try {
+                　　document.getElementById("mr_sta2").scrollTop = document.querySelector("#mr_sta2").querySelector(".mr_row[data-code='" + (document.getElementsByClassName("selectline")[0].getElementsByClassName("sta2")[mr.te.i12 - 1].value) + "']").offsetTop - /*document.getElementById("mr_sta2").clientHeight / 2*/ mr.te.i1w;
+                    document.querySelector("#mr_sta2").querySelector(".mr_row[data-code='" + document.getElementsByClassName("selectline")[0].getElementsByClassName("sta2")[mr.te.i12 - 1].value + "']").focus();
+                } catch (e) {
+                    console.log(e);
+                    //document.getElementById("mr_sta2").scrollTop = document.querySelector("#mr_sta2").getElementsByClassName("mr_row")[mr.te.i12].offsetTop - document.getElementById("mr_sta2").clientHeight / 2;
+                }
+            }
             //auto.f.line(rowId);
             //atem.selectstcode[1] = Number(row.dataset.code);
         }

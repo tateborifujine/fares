@@ -271,23 +271,30 @@ j.f.cre = () => {
                 else if ((data2[i].sta[i2 - 1][0] == 800656 && data2[i].sta[i2][0] == 910106) || (data2[i].sta[i2 - 1][0] == 910106 && data2[i].sta[i2][0] == 800656)) j.l.push([910103]);
                 if (i2 < 2) continue;
                 j.t.isj = sta.shjk.find(e => ((e[0] == data2[i].sta[i2 - 2][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 2][0] && e[0] == data2[i].sta[i2][0])));
-                if (Array.isArray(j.t.isj)) j.l.push([j.t.isj[2]]);
-                j.t.i1 = ""; 
-                if (i2 - 2 == 0) j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 2][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 2][0] && e[0] == data2[i].sta[i2][0])));
-                else if (i2 - 3 == 0) j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 3][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 3][0] && e[0] == data2[i].sta[i2][0])));
-                else if (i2 == data2[i].sta.length - 1) j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 2][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 2][0] && e[0] == data2[i].sta[i2][0]) || (i2 > 2 && e[0] == data2[i].sta[i2 - 3][0] && e[1] == data2[i].sta[i2][0]) || (i2 > 2 && e[1] == data2[i].sta[i2 - 3][0] && e[0] == data2[i].sta[i2][0])));
+                //if (Array.isArray(j.t.isj)) j.l.push([j.t.isj[2]]);
+                j.t.i1 = "";
+                j.t.isj2 = true;
+                if (i2 - 2 == 0) j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 2][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 2][0] && e[0] == data2[i].sta[i2][0]))) ?? "";
+                if (i2 - 3 == 0 && j.t.i1 == "") j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 3][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 3][0] && e[0] == data2[i].sta[i2][0]))) ?? "";
+                if (i2 == data2[i].sta.length - 1 && j.t.i1 == "") j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 2][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 2][0] && e[0] == data2[i].sta[i2][0]) || (i2 > 2 && e[0] == data2[i].sta[i2 - 3][0] && e[1] == data2[i].sta[i2][0]) || (i2 > 2 && e[1] == data2[i].sta[i2 - 3][0] && e[0] == data2[i].sta[i2][0]))) ?? "";
                 if (Array.isArray(j.t.i1)) {
                     j.t.i2 = [sta.kana[j.t.i1[2]].sta.findIndex(e => e[0] == j.t.i1[0]),sta.kana[j.t.i1[2]].sta.findIndex(e => e[0] == j.t.i1[1])];
                     j.t.i3 = JSON.parse(JSON.stringify(sta.kana[j.t.i1[2]].sta)).slice(j.t.i2[0] + 1,j.t.i2[1]);
                     j.t.i4 = [...new Array(j.t.i3.length)].map((_,ir) => j.t.i3[ir][0]);
-                    if (getIsDuplicate(j.t.d32,j.t.i4).length > 0) {
+                    if (j.t.i1[0] == 610155) j.t.i4.push(610130,610608);
+                    j.t.d33 = [];
+                    if (i > 0 && (data2[i].sta[0][0] == j.t.i1[0] || data2[i].sta[0][0] == j.t.i1[1])) j.t.d33.push(...[...new Array(data2[i - 1].sta.length)].map((_,ir) => data2[i - 1].sta[ir][0]));
+                    if (i < data2.length - 1 && (data2[i].sta.at(-1)[0] == j.t.i1[0] || data2[i].sta.at(-1)[0] == j.t.i1[1])) j.t.d33.push(...[...new Array(data2[i + 1].sta.length)].map((_,ir) => data2[i + 1].sta[ir][0]));
+                    if (getIsDuplicate(j.t.d33,j.t.i4).length > 0) {
                         if (data2[i].sta[0][0] == j.t.i1[0] || data2[i].sta[0][0] == j.t.i1[1]);
                         else j.l.push([(j.t.m) ? j.t.i1[0] : j.t.i1[1]]);
                         j.l.push(data2[i].sta[i2 - 1]);
                         if (i2 == data2[i].sta.length - 1);
                         else j.l.push(data2[i].sta[i2]);
+                        j.t.isj2 = false;
                     }
                 }
+                if (j.t.isj2 && Array.isArray(j.t.isj)) j.l.push([j.t.isj[2]]);
             } for (let i3 = 1;i3 < temp.c.t.length;i3++) {
                 if (temp.c.tt[i3]) {
                     if (temp.c.t[i3][9][0] == data2[i].sta.at(-1)[0] && temp.c.t[i3][9][1] == data2[i].sta.at(-2)[0]) {
@@ -549,6 +556,7 @@ sta.ke2 = {
     "シンエ":[301129],
     "ソウフ":[431203],
     //"ナリタ":[430302],
+    "ヤマテ2":[441006],
     "サンヨ":[800658],
     "キセイ":[622091],
     "オサヒ":[610917,610918],
@@ -587,7 +595,7 @@ sta.tj = {
     "サクラ":621701,
     "アコウ":611103,
     "クレ":801515,
-    "ウへ":802015,
+    "ウヘ":802015,
     "チクホ":913214,
     "ナカサ2":912028,
 };
