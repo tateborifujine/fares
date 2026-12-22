@@ -18,18 +18,18 @@
   　{"@context": "https://schema.org","@type": "WebApplication","name": "ふぁれす(fares/JR運賃計算WEB)","url": "https://tatebori.static.jp/f/","image": "https://tatebori.static.jp/f/img/ogp_image.jpg","description": "JR線普通乗車券の運賃計算に特化したwebアプリです。最長普通乗車券といった複雑な経路や、一部の連絡乗車券にも対応しています。経路の保存/読込機能もあります。"}
   　</script>
     <title>ふぁれす(fares/JR運賃計算WEB)</title>
-    <script src="./data.js?v=20261221"></script>
+    <script src="./data.js?v=20261222"></script>
     <script src="./tfare.js?v=20261119"></script>
     <script src="./henkan.js?v=20261215"></script>
     <script src="./bunkatsu.js?v=20260804"></script>
     <script src="./auto.js?v=20261221"></script>
-    <script src="./edit.js?v=20261221"></script>
+    <script src="./edit.js?v=20261222"></script>
     <script src="./iframe.js?v=20261211"></script>
     <script src="./hosei.js?v=20261221"></script>
     <script src="./gakunyu.js"></script>
     <script src="./rff.js"></script>
     <script src="./d2.js?v=20261217"></script>
-    <link rel="stylesheet" href="./style.css?v=20261221">
+    <link rel="stylesheet" href="./style.css?v=20261222">
     <link rel="icon" href="./favicon.ico">
     <link rel="stylesheet" href="./hamburger.css?v=20261119">
     <link rel="canonical" href="https://tatebori.static.jp/f/">
@@ -344,7 +344,8 @@
                 </div>
                 <div><h101>現在のVersion</h101></div>
                 <div style="font-size:105%;margin-left:10px;">
-                    現在：ふぁれす v1.3.5(2026/12/21最終更新）<br>
+                    現在：ふぁれす v1.3.6(2026/12/22最終更新）<br>
+                    ・小田急多摩線、江ノ島線全駅を収容し、松田/厚木接続の社線旅客運賃設定駅全駅に対応しました。ほか、接続駅符号推定機能で根岸線を通過する場合に、本郷台駅を正常に推定しない不具合を修正しました。（v1.3.6:2026/12/22更新）
                     ・接続駅符号推定機能で、新大阪・新神戸・西明石間を発着または通過する経路と、山手線2で田端駅を通過する経路で正常に推定できない不具合のほか、MR式経路入力の仕様を若干変更しました。また、補正禁止操作で意味不明なUIとなる不具合を修正した...はずです。（v1.3.5:2026/12/21更新）<br>
                     ・経路印刷機能で、チェックボックスを入れるとHTMLページとして別途見れるようにしました。（v1.3.4:2026/12/18更新）<br>
                     ・経由印字出力で、補正後のもの（ただし、70条区間を通過ではなく発または着となる場合を除きます。）を回答可能なようになりました。また、経路未入力時に発着反転ボタンを押すと、疑似カナコード入力の内容が反転するようにしたほか、ダークモードでの色を一部修正しました。接続駅符号推定機能で70条区間を通過する一部の場合に推定不能になる不具合と、その他軽微な不具合をを修正しました。（v1.3.3:2026/12/17更新）<br>
@@ -565,8 +566,11 @@
                 ※編集中の経路中の駅を発駅または着駅としない経路を挿入した場合、何も変化しません。<br>
                 ※経路の「途中」を編集する場合にご利用ください。分岐させたい場合はメイン画面やMR式入力画面から編集し、発駅〜途中駅を変更したい場合は発着反転を行ったうえでメイン画面やMR式入力画面から編集を行ってください。<br>
                 ※挿入後に破綻した経路となるような場合は、正常に動作しません。<br>
+                ・動作例<br>
+                呉→下関　経由：矢野・山陽）の経路に、新山口→小野田　経由：上嘉川・小野田線）を挿入する場合<br>
+                呉→下関　経由：矢野・山陽・上嘉川・小野田線・山陽）の経路が構成されます。<br>
                 ・特殊な動作例<br>
-                東京→倉敷　経由：東海・山陽・山陰・伯備の経路で、京都→倉敷　経由：山陰・伯備経由を挿入する場合<br>
+                東京→倉敷　経由：東海・山陽・山陰・伯備）の経路に、京都→倉敷　経由：山陰・伯備）を挿入する場合<br>
                 エラーとなり正常に挿入できません。<br>
             </div>
         </div>
@@ -2163,19 +2167,34 @@
                         if (temp.i9 < 12) temp.i3 = data.s["5566"].find(e => e[0] <= temp.i9 && temp.i9 <= e[1])[2];
                         else temp.i3 = Math.ceil(customround(((Math.ceil(customround(Math.ceil(customround(20.05 * temp.i9) / 10) * 10)) * 1.1) / 10))) * 10;
                         temp.c.skiro.push([temp.i91,temp.i3,data2[i].line]);
-                    } /*else if (data2[i].line == "4637") {
+                    } else if (data2[i].line == "4637") {
                         temp.c.odq = {
-                            ta:[/^641120[1-6]$/.test(data2[i].sta[0][0])],/^641120[1-6]$/.test(data2[i].sta.at(-1)[0])],
-                            en:[/^64115(6[1-9]|7[0-9])$/.test(data2[i].sta[0][0])],/^64115(6[1-9]|7[0-9])$/.test(data2[i].sta.at(-1)[0])],
+                            ta:[/^641120[1-6]$/.test(data2[i].sta[0][0]),/^641120[1-6]$/.test(data2[i].sta.at(-1)[0])],
+                            en:[/^64115(6[1-9]|7[0-9])$/.test(data2[i].sta[0][0]),/^64115(6[1-9]|7[0-9])$/.test(data2[i].sta.at(-1)[0])],
                         };
-                        if ((temp.c.odq.ta[0] && temp.c.odq.ta[1]) || (temp.c.odq.en[0] && temp.c.odq.en[1])) temp.i9 = Math.abs(data2[i].sta[data2[i].sta.length - 1][4] - data2[i].sta[0][4]);
-                        else if ((temp.c.odq.ta[0] && temp.c.odq.en[1]) || (temp.c.odq.ta[1] && temp.c.odq.en[0])) temp.i9 = Math.abs(data2[i].sta[data2[i].sta.length - 1][4] + data2[i].sta[0][4] + );
-                        else if (temp.c.odq.ta[0] || temp.c.odq.en[0]) temp.i9 = Math.abs(data2[i].sta.at(-1)[4] - (temp.c.odq.ta[0]) ? : ) + data2[i].sta[0][4];
-                        else if (temp.c.odq.ta[1] || temp.c.odq.en[1]) temp.i9 = Math.abs(data2[i].sta[0][4] - (temp.c.odq.ta[1]) ? : ) + data2[i].sta.at(-1)[4];
-                        else temp.i9 = Math.abs(data2[i].sta[data2[i].sta.length - 1][4] - data2[i].sta[0][4]);
-                        temp.i91 = Math.ceil(customround(temp.i9));
-                        temp.c.skiro.push([temp.i9,data.s["4637"].find(e => e[0] <= temp.i91 && temp.i91 <= e[1])[2],data2[i].line]);
-                    } */else if (data2[i].line == "6540") { //近鉄天王寺接続、柏原接続
+                        if ((temp.c.odq.ta[0] && temp.c.odq.ta[1]) || (temp.c.odq.en[0] && temp.c.odq.en[1])) temp.i91 = Math.abs(data2[i].sta[data2[i].sta.length - 1][4] - data2[i].sta[0][4]);
+                        else if ((temp.c.odq.ta[0] && temp.c.odq.en[1]) || (temp.c.odq.ta[1] && temp.c.odq.en[0])) temp.i91 = Math.abs(data2[i].sta[data2[i].sta.length - 1][4] + data2[i].sta[0][4] + 11);
+                        else if (temp.c.odq.ta[0] || temp.c.odq.en[0]) temp.i91 = Math.abs(data2[i].sta.at(-1)[4] - ((temp.c.odq.ta[0]) ? 21.5 : 32.5)) + data2[i].sta[0][4];
+                        else if (temp.c.odq.ta[1] || temp.c.odq.en[1]) temp.i91 = Math.abs(data2[i].sta[0][4] - ((temp.c.odq.ta[1]) ? 21.5 : 32.5)) + data2[i].sta.at(-1)[4];
+                        else temp.i91 = Math.abs(data2[i].sta[data2[i].sta.length - 1][4] - data2[i].sta[0][4]);
+                        temp.i9 = Math.ceil(customround(temp.i91));
+                        temp.c.skiro.push([temp.i91,data.s["4637"].find(e => e[0] <= temp.i9 && temp.i9 <= e[1])[2],data2[i].line]);
+
+                        if (i == 0) {
+                                if ((/^6411101$|^6411119$/.test(data2[i].sta.at(-1)[0]) && customround(Math.abs(data2[i].sta[0][4] - data2[i].sta[data2[i].sta.length - 1][4])) > 4) || (/^6411138$/.test(data2[i].sta.at(-1)[0]) && temp.c.odq.ta[0])) {
+                                    info.add(0,"社線方連絡運輸範囲外");
+                                    temp.dup = true;
+                                }
+                        } else if (i == data2.length - 1) {
+                                if (/^6411101$|^6411119$/.test(data2[i].sta[0][0]) && customround(Math.abs(data2[i].sta[0][4] - data2[i].sta[data2[i].sta.length - 1][4])) > 4 || (/^6411138$/.test(data2[i].sta[0][0]) && temp.c.odq.ta[1])) {
+                                    info.add(0,"社線方連絡運輸範囲外");
+                                    temp.dup = true;
+                                }
+                        } else {
+                            temp.dup = true;
+                            info.add(0,"小田急線に通過連絡運輸の設定はありません。");
+                        }
+                    } else if (data2[i].line == "6540") { //近鉄天王寺接続、柏原接続
                         temp.c.kin = {
                             k:[/^76133(18|19)$/.test(data2[i].sta[0][0]),/^76133(18|19)$/.test(data2[i].sta.at(-1)[0])],
                             te:[/^76131(0[1-9]|1[0-5])$/.test(data2[i].sta[0][0]),/^76131(0[1-9]|1[0-5])$/.test(data2[i].sta.at(-1)[0])],
@@ -2289,7 +2308,7 @@
                             //ハピラインふくい　敦賀・越前花堂/福井間の通過連絡運輸禁止
                             info.add(0,`${sta.skana[data2[i].line].name} ${data2[i].sta[0][1]}-${data2[i].sta.at(-1)[1]}間に通過連絡運輸は設定されていません。`);
                             temp.dup = true;
-                        } else if (/^6067$|^2590$|^4637$/.test(data2[i].line.toString()) && i > 0 && i < data2.length - 1) { //若江線＆山形鉄道フラワー長井線通過連絡運輸禁止
+                        } else if (/^6067$|^2590$/.test(data2[i].line.toString()) && i > 0 && i < data2.length - 1) { //若江線＆山形鉄道フラワー長井線通過連絡運輸禁止
                             info.add(0,`${sta.skana[data2[i].line].name}に通過連絡運輸は設定されていないため発売不可`);
                             temp.dup = true;
                         } else if (data2[i].line == "5572") { 
@@ -2461,18 +2480,6 @@
                                     temp.dup = true;
                                 }
                              }
-                        } else if (data2[i].line == "4637" && data2.length > 1) {
-                            if (i == 0) {
-                                if (/^6411101$|^6411119$/.test(data2[i].sta.at(-1)[0]) && customround(Math.abs(data2[i].sta[0][4] - data2[i].sta[data2[i].sta.length - 1][4])) > 4) {
-        info.add(0,"社線方連絡運輸範囲外");
-                      temp.dup = true;
-                                    }
-                            } else if (i == data2.length - 1) {
-                                if (/^6411101$|^6411119$/.test(data2[i].sta[0][0]) && customround(Math.abs(data2[i].sta[0][4] - data2[i].sta[data2[i].sta.length - 1][4])) > 4) {
-        info.add(0,"社線方連絡運輸範囲外");
-        temp.dup = true;
-                                    }
-                            }
                         }
                         if ("fare" in data2[i] && data2[i].fare != void 0) {
                             temp.i9 = customround(Math.abs(data2[i].sta[0][4] - data2[i].sta[data2[i].sta.length - 1][4]));
@@ -4424,7 +4431,7 @@ temp.i22 = Math.ceil(customround(Math.abs(data2[1].sta[0][4] - data2[1].sta[data
                 };
             }
         });let analy = {};
-        temp.haifun = ["サッポロビール庭園","ガーラ湯沢","万座・鹿沢口","上越国際スキー場前","岩原スキー場前","高輪ゲートウェイ","広川ビーチ","ユニバーサルシティ","ラベンダー畑","バルーンさが","南三陸町役場・病院前","呉ポートピア","鈴鹿サーキット稲生","鹿島サッカースタジアム","東京テレポート","品川シーサイド","東武ワールドスクウェア","モノレール浜松町","流通センター","羽田空港第１ターミナル","羽田空港第２ターミナル","羽田空港第３ターミナル","とうきょうスカイツリー"];//ハイフンあるいは中黒入りの駅名対策
+        temp.haifun = ["サッポロビール庭園","ガーラ湯沢","万座・鹿沢口","上越国際スキー場前","岩原スキー場前","高輪ゲートウェイ","広川ビーチ","ユニバーサルシティ","ラベンダー畑","バルーンさが","南三陸町役場・病院前","呉ポートピア","鈴鹿サーキット稲生","鹿島サッカースタジアム","東京テレポート","品川シーサイド","東武ワールドスクウェア","モノレール浜松町","流通センター","羽田空港第１ターミナル","羽田空港第２ターミナル","羽田空港第３ターミナル","とうきょうスカイツリー","小田急多摩センター"];//ハイフンあるいは中黒入りの駅名対策
         analy.f = (fst,fin,v,m,h,yosan_tf) => { //mが0ならselect操作あり、1ならselect操作なし
             if (yosan_tf == void 0) yosan_tf = true;
             if (m == 0) {
