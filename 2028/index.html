@@ -24,8 +24,8 @@
         else if (/^202[67]$/.test(urlparams.get('v'))) md = 2027;
     </script>
     <title>ふぁれす(fares/JR運賃計算WEB)</title>
-    <script src="./data.js?v=20261222"></script>
-    <script src="./tfare.js?v=20261224"></script>
+    <script src="./data.js?v=20261225"></script>
+    <script src="./tfare.js?v=20261225"></script>
     <script src="./henkan.js?v=20261215"></script>
     <script src="./bunkatsu.js?v=20260804"></script>
     <script src="./auto.js?v=20261223"></script>
@@ -351,7 +351,8 @@
                 </div>
                 <div><h101>現在のVersion</h101></div>
                 <div style="font-size:105%;margin-left:10px;">
-                    現在：ふぁれす（2028版） v0.0.2/v1.3.7(2026/12/24最終更新）<br>
+                    現在：ふぁれす（2028版） v0.0.3/v1.3.7(2026/12/25最終更新）<br>
+                    ・微細なバグ修正のほか、松浦鉄道で連絡運輸の終了告知が出るようにしました。（v0.0.3/v1.3.7:2026/12/25更新）<br>
                     ・一部の西の区間の特定運賃で、現行運賃を表示してしまう不具合等を修正しました。（v0.0.2/v1.3.7:2026/12/24更新）<br>
                     ・2028年3月に予定されているJR西日本の運賃改定への対応版の暫定公開を開始しました。（v0.0.1/v1.3.7:2026/12/24公開開始）<br>
                     ・MR式経路入力で、発駅のみ変更する場合の不具合を修正しました。（v1.3.7:2026/12/23更新）<br>
@@ -1097,14 +1098,14 @@
                         temp.d2 = Math.round(temp.d[2] * 15.30 / 100) * 100 + Math.ceil(temp.d[2] * 1.530 / 10) * 10;
                         temp.d2 += 10;//鉄道バリアフリー料金
                     } else if (p == 4 && md == 2028) {
-                        temp.d2 = Math.round(temp.d[2] * 17.07 / 100) * 100 + Math.round(temp.d[2] * 1.707 / 10) * 10;
+                        temp.d2 = Math.round(temp.d[2] * 17.07 / 100) * 100 + Math.round(temp.d[2] * 1.707 / 10) * 10 + 10;
                     } else if (p == 4) {
                         temp.d2 = Math.round(temp.d[2] * 15.50 / 100) * 100 + Math.round(temp.d[2] * 1.550 / 10) * 10;
                         temp.d2 += 10;//鉄道バリアフリー料金
                     }
                 } else if (d < 601) {
                     if (p == 4 && md == 2028) {
-                        temp.d2 = Math.round((temp.d[2] * 17.07 + (temp.d[1]) * 13.87) / 100) * 100 + Math.round((temp.d[2] * 1.707 + temp.d[1] * 1.387)/ 10) * 10;
+                        temp.d2 = Math.round((temp.d[2] * 17.07 + (temp.d[1]) * 13.87) / 100) * 100 + Math.round((temp.d[2] * 1.707 + temp.d[1] * 1.387)/ 10) * 10 + 10;
                     } else if (p == 4) {
                         temp.d2 = Math.round((temp.d[2] * 15.50 + (temp.d[1]) * 12.30) / 100) * 100 + Math.round((temp.d[2] * 1.550 + temp.d[1] * 1.23)/ 10) * 10;
                         temp.d2 += 10;//鉄道バリアフリー料金
@@ -2472,7 +2473,7 @@
                         } else if (data2[i].line == "9520") {
                             if (i > 0 && i < data2.length - 1) {
                                 if (data2[i].sta[0][0] == 8581138 || data2[i].sta.at(-1)[0] == 8581138) {
-                                    info.add(0,"松浦鉄道の通過連絡運輸は、有田・佐世保間のみの設定です。");
+                                    info.add(0,"松浦鉄道の通過連絡運輸は、有田・伊万里間のみの設定です。");
                                     temp.dup = true;
                                 }
                             } else if (data2.length > 1) {
@@ -2481,11 +2482,11 @@
                                        info.add(0,"松浦鉄道/有田接続の社線側連絡運輸範囲は、伊万里までの各駅です。");
                                        temp.dup = true;
                                     }
-                                } else if (data2[i].sta.some(e => e[0] == 8581119)) {
+                                } else if (data2[i].sta.some(e => e[0] == 8581119) && !(data2[i].sta[0][0] == 8581119 || data2[i].sta.at(-1)[0] == 8581119)) {
                                     info.add(0,"たびら平戸口を跨ぐ連絡乗車券は発売できません。");
                                     temp.dup = true;
                                 }
-                            }
+                            } info.add(0,"JRと松浦鉄道との連絡運輸は、2027年03月31日発売分をもって終了予定です。");
                         } else if (data2[i].line == "9200") {
                             if (i > 0 && i < data2.length - 1) {
                                 info.add(0,"日田彦山線ＢＲＴに、通過連絡運輸の設定はありません。");
@@ -3856,6 +3857,7 @@
             else if (temp.c.flag[4] && !temp.c.flag[1] && !temp.c.flag[3]) {
                 temp.res = f.fare.kansen.honshu(temp.c.kiro[4][0] + temp.c.kiro[3][0],4,3);//大阪電車特定区間
                 if (md == 2028 && temp.c.tokk < 0) temp.res -= 10;
+                else if (md == 2028) info.add(0,"西電特加算大人10円");
                 if (md == 2028) info.add(0,"西2028賃改後の運賃で計算");
             } else {
                 //temp.c.kiro[0][0]を、1~6から合算するコードはここにあったけど移設
@@ -3919,6 +3921,10 @@
                     } if (md == 2028 && /[4]/.test(temp.i5) == true) {
                         temp.res += (f.fare.kansen.honshu(temp.c.kiro[4][0] + temp.c.kiro[4][2],4,1) - f.fare.kansen.honshu(temp.c.kiro[4][0] + temp.c.kiro[4][2],3,1));
                         info.add(0,"西2028賃改定後の運賃で計算");
+                        if (md == 2028 && temp.c.tokk > -1) {
+                            temp.res += 10;
+                            info.add(0,"西電特加算大人10円");
+                        }
                     } 
                     if (/[1]/.test(temp.i5) == true) temp.res += f.fare.kasan(temp.c.kiro[1][0] + temp.c.kiro[1][2],1);
                     if (/[5]/.test(temp.i5)) {
@@ -3944,7 +3950,7 @@
                         }
                     }
                 }
-            } else if (temp.c.kiro[0][0] + temp.c.kiro[0][1] < 100) {
+            } else if (temp.c.kiro[0][0] + temp.c.kiro[0][1] < 150) {
                 for (let i = 0;i < tfare.length;i++) {
                     if ((tfare[i][0] == temp.c.sf[0][0] && tfare[i][1] == temp.c.sf[1][0]) || (tfare[i][1] == temp.c.sf[0][0] && tfare[i][0] == temp.c.sf[1][0])) {
                         if ((tfare[i][3] == 0 && customround(temp.c.kiro[0][0] + temp.c.kiro[0][1]) == tfare[i][4]) || tfare[i][3] == data2.length) {
