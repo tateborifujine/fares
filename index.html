@@ -22,7 +22,7 @@
     <script src="./tfare.js?v=20261119"></script>
     <script src="./henkan.js?v=20261215"></script>
     <script src="./bunkatsu.js?v=20260804"></script>
-    <script src="./auto.js?v=20261221"></script>
+    <script src="./auto.js?v=20261223"></script>
     <script src="./edit.js?v=20261222"></script>
     <script src="./iframe.js?v=20261211"></script>
     <script src="./hosei.js?v=20261221"></script>
@@ -344,8 +344,10 @@
                 </div>
                 <div><h101>現在のVersion</h101></div>
                 <div style="font-size:105%;margin-left:10px;">
-                    現在：ふぁれす v1.3.6(2026/12/22最終更新）<br>
-                    ・小田急多摩線、江ノ島線全駅を収容し、松田/厚木接続の社線旅客運賃設定駅全駅に対応しました。ほか、接続駅符号推定機能で根岸線を通過する場合に、本郷台駅を正常に推定しない不具合を修正しました。（v1.3.6:2026/12/22更新）
+                    現在：ふぁれす v1.3.7(2026/12/23最終更新）<br>
+                    ・MR式経路入力で、発駅のみ変更する場合の不具合を修正しました。（v1.3.7:2026/12/23更新）<br>
+                    ・小田急多摩センター発着の場合に、読込不能となる場合がある不具合を修正しました。（v1.3.6b:2026/12/22更新）<br>
+                    ・小田急多摩線、江ノ島線全駅を収容し、松田/厚木接続の社線旅客運賃設定駅全駅に対応しました。ほか、接続駅符号推定機能で根岸線を通過する場合に、本郷台駅を正常に推定しない不具合を修正しました。（v1.3.6:2026/12/22更新）<br>
                     ・接続駅符号推定機能で、新大阪・新神戸・西明石間を発着または通過する経路と、山手線2で田端駅を通過する経路で正常に推定できない不具合のほか、MR式経路入力の仕様を若干変更しました。また、補正禁止操作で意味不明なUIとなる不具合を修正した...はずです。（v1.3.5:2026/12/21更新）<br>
                     ・経路印刷機能で、チェックボックスを入れるとHTMLページとして別途見れるようにしました。（v1.3.4:2026/12/18更新）<br>
                     ・経由印字出力で、補正後のもの（ただし、70条区間を通過ではなく発または着となる場合を除きます。）を回答可能なようになりました。また、経路未入力時に発着反転ボタンを押すと、疑似カナコード入力の内容が反転するようにしたほか、ダークモードでの色を一部修正しました。接続駅符号推定機能で70条区間を通過する一部の場合に推定不能になる不具合と、その他軽微な不具合をを修正しました。（v1.3.3:2026/12/17更新）<br>
@@ -362,7 +364,7 @@
                     ・いくつかの致命的バグを修正しました。（v1.0.17:2026/11/12）<br>
                     ・営業キロ、換算キロの設定ミスを多数修正しました。（v1.0.16改:2026/11/11）<br>
                     ・身延線、只見線、日田彦山線の一部駅の営業キロ、換算キロの設定ミスを修正したほか、旅客連絡運輸規則第6条の適用有無をこの画面で設定できるように改良しました。（v1.0.16:2026/11/10）<br>
-                    ・中央東線・猿橋駅の営業キロ設定ミスと、平成筑豊鉄道で、直方・豊前大熊-田川後藤寺間相互発着の場合に正常に計算できない不具合と、JR九州の地方交通線の運賃計算に関する一部のバグを修正しました。（v1.0.15:2026/11/09）
+                    ・中央東線・猿橋駅の営業キロ設定ミスと、平成筑豊鉄道で、直方・豊前大熊-田川後藤寺間相互発着の場合に正常に計算できない不具合と、JR九州の地方交通線の運賃計算に関する一部のバグを修正しました。（v1.0.15:2026/11/09）<br>
                     ・特定の連絡乗車券で計算不能になる不具合のほか、東京地下鉄千代田線西日暮里接続に乗継割引が適用されてしまう不具合を修正しました。（v1.0.14改二:2026/11/07）<br>
                     ・青梅線の表示が、立川-奥多摩が正当なところ、立川-青梅と表示されていた設定ミスを修正しました。（v1.0.14改:2026/11/06）<br>
                     ・東武鉄道大宮/柏/船橋/亀戸接続の連絡運輸範囲閲覧をした際に社線側連絡運輸範囲も表示するよう修正したほか、マルス経由線数表示で瀬戸大橋線（ヒサセソ）に宇多津・(讃)高松間が含まれないように修正しました。また、東京地下鉄東西線の全駅を収容したほか、東北本線を補正禁止指定した場合で、日暮里・赤羽間を含んでいた場合、強制的に尾久経由で計算されるよう仕様を変更しています。（v1.0.14:2026/11/06）<br>
@@ -767,7 +769,8 @@
                 <li><a href="javascript:header.f.do('hosei')">補正禁止指定</a></li>
                 <!--<li><a href="javascript:header.f.do('gakunyu')">金額入力</a></li>-->
                 <li><a href="javascript:header.f.do('rr')">連絡範囲閲覧</a></li>
-                <li><a href="javascript:header.f.do('ver2025')">2026賃改前</a></li>
+                <li><a href="javascript:header.f.do('ver2028')">2028賃改後</a></li>
+                <!--<li><a href="javascript:header.f.do('ver2025')">2026賃改前</a></li>-->
                 <!--<li><a href="javascript:header.f.do('rff')">簡易料金計算</a></li>-->
                 <li><a href="javascript:header.f.display.none()">これを非表示</a></li>
             </ul>
@@ -835,6 +838,7 @@
             else if (v == "hosei") hosei.f.dom.change();
             else if (v == "gakunyu") gakunyu.f.dom.open();
             else if (v == "ver2025") window.open("./2025/");
+            else if (v == "ver2028") window.open("./2028/");
             else if (v == "rff") rff.dom.open();
             else if (v == "ac") document.getElementById("acbox").style.display = "inline";
             else if (v == "pp") pp.f.dom.open();
@@ -1287,7 +1291,6 @@
                         document.getElementsByClassName("sta")[0].querySelector(`option[value="${s2[1][0]}"]`).selected = true;
                     } catch (e) { //私鉄とJRで事務管理コードが異なる場合
                         toho: for (let i2 = 0;i2 < sta.allskana.length;i2++) {
-                            //console.log(262722772)
                             for (let i3 = 0;i3 < sta.skana[sta.allskana[i2]].sta.length;i3++) {
                                 if (sta.skana[sta.allskana[i2]].sta[i3][0] === s2[1][0]) {
                                     try {
@@ -1298,9 +1301,12 @@
                                 }
                             }
                         }
-                    } return false;
+                    } if (data2.length == 0) return false;
+                    else if (sort == 0) sort = void 0; //ここがバグの温床になるかも　こことこの１個前の分岐は、2026/12/23追記、return false単体だったもともと
+                    //temp.select = s2[0][0];
                 } temp.select = s2[0][0];
             } temp.skanatf = isNaN(parseFloat(temp.select));//trueならJR、falseなら私鉄
+            //console.log(1304)
             if (mode == 0  || (type == 0 && document.getElementsByClassName("sta2").length == 0)) {
                 if (type == 0) {
                     if (sort == 0) document.getElementsByClassName("line2")[value].querySelector(`option[value="${temp.select}"]`).selected = true;
@@ -1343,12 +1349,12 @@
                     } mode = 1;
                 }
             } else {
-                if (type == 1){
+                if (type == 1) {
                     if (sort != undefined) {
                         temp.select0 = s2[1][0];
                         temp.selectedIndex = [,s2[2][1]];
                         temp.select1 = s2[2][0];
-                        //console.log(s2[2][0]);
+                        //console.log(1352,s2[2][0]);
                         try {if (sort == 0) document.getElementsByClassName("sta2")[value].querySelector(`option[value="${s2[2][0]}"]`).selected = true;}
                         catch (e) { //私鉄とJRで事務管理コードが異なる場合
                             toho: for (let i2 = 0;i2 < sta.allskana.length;i2++) {
@@ -1449,6 +1455,7 @@
                                 }
                             }
                         } else {
+                            //console.log(1452)
                             for (let i = 0;i < sta.skana[temp.select].sta.length;i++) {
                                 if (sta.skana[temp.select].sta[i][0] == temp.select0 || sta.skana[temp.select].sta[i][6] == temp.select0) {
                                     temp.i1 = i;
