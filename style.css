@@ -212,7 +212,7 @@ h101 {
     left: 0px;
     width: 100%;
     height: 2px;
-    background: linear-gradient(to right, white 0%, rgb(18, 18, 18) 50%, white 100%);
+    background: light-dark(linear-gradient(to right, white 0%, rgb(18, 18, 18) 50%, white 100%),linear-gradient(to right, rgb(18,18,18) 0%, #ffffff 50%, rgb(18,18,18) 100%));
 }
 
 .guidebox {
@@ -565,8 +565,8 @@ th {
     }
 
     #info {
-        overflow-x:scroll;
-        height:calc(100vh - 630px);
+        overflow-y:scroll;
+        height:calc(100dvh - 570px);
         display:block;
     }
 }
@@ -717,8 +717,8 @@ th {
     }  
 
     #info {
-        overflow-x:scroll;
-        height:calc(100vh - 570px);
+        overflow-y:scroll;
+        height:calc(100dvh - 520px);
         display:block;
     }
 } 
@@ -970,4 +970,14 @@ th {
 }
 optgroup {
     background-color:light-dark(#fce08d,#d3ac36);
+}
+
+@supports (-webkit-touch-callout: none) {
+    @media screen and (max-width: 640px) {
+        #info {
+            height: calc(100dvh - 465px);
+            //overflow: auto;
+            //-webkit-overflow-scrolling: touch;
+        }
+    }
 }

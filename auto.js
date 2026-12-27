@@ -182,7 +182,9 @@ auto.f.ex = (fst, fin) => {
                 }
             } atem.fst = false;
         }
-    } if (auto.r.length < 4) {
+    } 
+    if (auto.r.length < 3 && auto.r[0][0] < 25);　//候補数が少なく、かつ第１候補の営業キロが25km以下なら以降の検索を省略
+    else if (auto.r.length < 4) {
         auto.t.i1 = 0;
         auto.t.fin = sta.allkana2.filter(e => sta.kana[e].sta.findIndex((e2) => e2[0] == fin || e2[1] == fin || e2[2] == fin) != -1).concat(sta.allskana.filter(e => sta.skana[e].sta.findIndex((e2) => e2[0] == fin || e2[1] == fin || e2[2] == fin) != -1));
         for (let i = 0; i < auto.t.fin.length; i++) {
@@ -1114,6 +1116,7 @@ window.addEventListener('load',function() {
             mr.te.i13 = Array.from(mr.te.i3[rowId2]);
             if (rowId2 == 0) {
                 enter(0,1,0,[[mr.te.i1[rowId2].value],[row.dataset.code]]);
+                console.log(1117,[mr.te.i1[rowId2].value],[row.dataset.code])
                 mr.f.dom.open(false);
             } else {
                 enter(rowId2,1,0,[[mr.te.i1[rowId2 - 1].value],[mr.te.i3[rowId2 - 1].value,],[row.dataset.code,mr.te.i13.findIndex(e => e.value == row.dataset.code) - 1]]);
