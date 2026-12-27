@@ -79,7 +79,16 @@ b.f.moto = () => {
     b.f.moto();
     temp3.sf = JSON.parse(JSON.stringify(temp.sf));
     temp3.b = JSON.parse(JSON.stringify(data2));
-    temp3.b2 = JSON.parse(JSON.stringify(data3));
+    temp3.b2 = [];
+    for (let i = 0;i < temp3.b.length;i++) {
+        if (Array.isArray(temp3.b[i]?.sta3)) temp3.b[i].sta = temp3.b[i].sta3;
+        if (temp3.b[i].line.typec() == 2);
+        else {
+            temp3.b2.push(...temp3.b[i].sta);
+            if (i < temp3.b.length - 1 && temp3.b[i + 1].line.typec() != 2) temp3.b2.pop();
+        }
+    }
+    //temp3.b2 = JSON.parse(JSON.stringify(data3));
     temp3.r2 = [];
     b.max = b.def.max;
     if (temp3.b2.length < 6) {

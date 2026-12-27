@@ -97,7 +97,7 @@ edit.f.kana.sp = (v) => {
     etem.k2 = etem.k1[0].slice(0,-1).concat(...etem.k1[1],...etem.k1[2].slice(1));
     etem.k3 = [etem.k2[0]];
     for (let i = 1;i < etem.k2.length - 1;i++) {
-        console.log(i,etem.k2[i]);
+        //console.log(i,etem.k2[i]);
         if (etem.k2[i] == etem.k2[i + 2]) {
             etem.k3.push(etem.k2[i]);
             if (i + 4 < etem.k2.length && etem.k2[i] == etem.k2[i + 4]) i += 4;
@@ -261,6 +261,7 @@ j.f.cre = () => {
                 }
             } 
             j.t.i5 = sta.bk.find(e => e[3].includes(data2[i].sta[0][0]));
+            console.log(j.t.i5);
             if (!Array.isArray(j.t.i5));
             else if (j.t.i5[3].length == 1 || (j.t.i5[3].length > 0 && ((j.t.i5[3][0] == data2[i].sta[0][0] && data2[i].sta[1][0] == j.t.i5[0]) || (j.t.i5[3][1] == data2[i].sta[0][0] && data2[i].sta[1][0] == j.t.i5[1])))) j.l.push(data2[i].sta[1]);
             else if (data2[i].sta.length > 1 && j.t.i5[3].length > 0 && ((j.t.i5[3][0] == data2[i].sta[0][0] && data2[i].sta[2][0] == j.t.i5[1]) || (j.t.i5[3][1] == data2[i].sta[0][0] && data2[i].sta[2][0] == j.t.i5[0]))) j.l.push(data2[i].sta[2]);
@@ -277,6 +278,7 @@ j.f.cre = () => {
                 if (i2 - 2 == 0) j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 2][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 2][0] && e[0] == data2[i].sta[i2][0]))) ?? "";
                 if (i2 - 3 == 0 && j.t.i1 == "") j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 3][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 3][0] && e[0] == data2[i].sta[i2][0]))) ?? "";
                 if (i2 == data2[i].sta.length - 1 && j.t.i1 == "") j.t.i1 = sta.bk.find(e => ((e[0] == data2[i].sta[i2 - 2][0] && e[1] == data2[i].sta[i2][0]) || (e[1] == data2[i].sta[i2 - 2][0] && e[0] == data2[i].sta[i2][0]) || (i2 > 2 && e[0] == data2[i].sta[i2 - 3][0] && e[1] == data2[i].sta[i2][0]) || (i2 > 2 && e[1] == data2[i].sta[i2 - 3][0] && e[0] == data2[i].sta[i2][0]))) ?? "";
+                //console.log(JSON.parse(JSON.stringify(j.t.i1)));
                 if (Array.isArray(j.t.i1)) {
                     j.t.i2 = [sta.kana[j.t.i1[2]].sta.findIndex(e => e[0] == j.t.i1[0]),sta.kana[j.t.i1[2]].sta.findIndex(e => e[0] == j.t.i1[1])];
                     j.t.i3 = JSON.parse(JSON.stringify(sta.kana[j.t.i1[2]].sta)).slice(j.t.i2[0] + 1,j.t.i2[1]);
@@ -292,7 +294,8 @@ j.f.cre = () => {
                         if (i2 == data2[i].sta.length - 1);
                         else j.l.push(data2[i].sta[i2]);
                         j.t.isj2 = false;
-                    }
+                    } //console.log(JSON.parse(JSON.stringify(j.t.d33)),[...j.t.i4]);
+                    //console.log(...getIsDuplicate(j.t.d33,j.t.i4))
                 }
                 if (j.t.isj2 && Array.isArray(j.t.isj)) j.l.push([j.t.isj[2]]);
             } for (let i3 = 1;i3 < temp.c.t.length;i3++) {
@@ -320,6 +323,7 @@ j.f.cre = () => {
                 if (i == data2.length - 1 && j.t.shk[1] && !(data2[i].sta.at(-1)[0] == 440131 && !j.t.shk[0])) j.l.push(data2[i].sta.at(-1));
             }
             j.t.i5 = sta.bk.find(e => e[3].includes(data2[i].sta.at(-1)[0]));
+            console.log(j.t.i5);
             if (!Array.isArray(j.t.i5));
             else if (j.t.i5[3].length == 1 || (j.t.i5[3].length > 0 && ((j.t.i5[3][0] == data2[i].sta.at(-1)[0] && data2[i].sta.at(-2)[0] == j.t.i5[0]) || (j.t.i5[3][1] == data2[i].sta.at(-1)[0] && data2[i].sta.at(-2)[0] == j.t.i5[1])))) j.l.push(data2[i].sta.at(-2));
             else if (data2[i].sta.length > 1 && j.t.i5[3].length > 0 && ((j.t.i5[3][0] == data2[i].sta.at(-1)[0] && data2[i].sta.at(-3)[0] == j.t.i5[1]) || (j.t.i5[3][1] == data2[i].sta.at(-1)[0] && data2[i].sta.at(-3)[0] == j.t.i5[0]))) j.l.push(data2[i].sta.at(-3));
@@ -590,7 +594,7 @@ sta.tj = {
     "ヒンカ":440176,
     "ウチホ":431521,
     "チユト2":510517,
-    "ネキシ":421410,
+    "ネキシ":442410,
     "コテン":521410,
     "サクラ":621701,
     "アコウ":611103,
