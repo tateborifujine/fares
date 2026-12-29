@@ -480,7 +480,7 @@ for (let i = 0;i < sta.alltkana.length;i++) {
             } else if (temp.i71[1].length == 1 && ((temp.i71[1][0] == "チクヒ2" && /^9508$|^9509$/.test(henkan.v.at(-1))) == false)) henkan.v.push(temp.i71[1][0]);
         }
     } //console.log(JSON.parse(JSON.stringify(henkan.v))); 
-    if (henkan.v.length == 1 && henkan.v[0] != "トホシ" && henkan.v[0] != "トウホ4") {
+    if (henkan.v.length == 1 && henkan.v[0] != "トホシ" && henkan.v[0] != "トウホ4" && henkan.v[0] != "ウチウソ") {
         temp.i72 = ["ネムロ2","ハコタ2","カシイ2","ナリタ2","トウホ2","チクヒ2","オサヒ2","オオサ2","カコシ2","シンエ3"];
         temp.i722 = ["","ハコタ","カシイ","ナリタ","トウホ","","","オオサ1","",""]; 
         for (let i = 0;i < temp.i72.length;i++) {

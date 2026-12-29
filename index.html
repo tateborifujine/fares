@@ -25,9 +25,9 @@
         else if (/^202[89]$/.test(urlparams.get('v'))) md = 2028;
     </script>
     <title>ふぁれす(fares/JR運賃計算WEB)</title>
-    <script src="./data.js?v=20261227"></script>
+    <script src="./data.js?v=20261229-2"></script>
     <script src="./tfare.js?v=20261227"></script>
-    <script src="./henkan.js?v=20261215"></script>
+    <script src="./henkan.js?v=20261229-2"></script>
     <script src="./bunkatsu.js?v=20261227"></script>
     <script src="./auto.js?v=20261223"></script>
     <script src="./edit.js?v=20261227"></script>
@@ -352,7 +352,8 @@
                 </div>
                 <div><h101>現在のVersion</h101></div>
                 <div style="font-size:105%;margin-left:10px;">
-                    現在：ふぁれす v1.4.0(2026/12/27最終更新）<br>
+                    現在：ふぁれす v1.4.1(2026/12/29最終更新）<br>
+                    ・三陸鉄道リアス線各駅を収容したほか、内浦湾線のみを利用する経路の特定の場合での読込不良を修正しました。（v1.4.1:2026/12/29更新）<br>
                     ・九州新幹線の並行在来線に鹿児島線2（(鹿)川内・鹿児島中央間）が含まれていなかった不具合を修正したほか、天竜浜名湖鉄道天浜線全駅を収容しました。なお、2028年3月に予定されているJR西日本の運賃改定版と、ソースコードの共通化を実施しています。（v1.4.0:2026/12/28更新）<br>
                     ・微細なバグ修正のほか、松浦鉄道で連絡運輸の終了告知が出るようにしました。（v0.0.3/v1.3.7:2026/12/25更新）<br>
                     ・一部の西の区間の特定運賃で、現行運賃を表示してしまう不具合等を修正しました。（v0.0.2/v1.3.7:2026/12/24更新）<br>
@@ -405,7 +406,8 @@
                     <div><a href='javascript:iframe.f.set("./kasan.html","./kasan.html?temp=none","JR東/2026運賃改定後加算運賃閲覧",true);'>加算運賃閲覧</a></div>
                     <div><a target="_blank" href="./api.html">ふぁれすのAPI使用方法</a></div>
                     <div><a href='javascript:rr.f.dom.open();'>簡易連絡運輸範囲情報閲覧</a></div>
-                    <div><a href="./2025/" target="_blank">2026年運賃改定以前のver.</div>
+                    <div><a href="https://tatebori.static.jp/f/2025/" target="_blank">2026年運賃改定以前のver.</div>
+                    <div><a href="https://tatebori.static.jp/f/2028/" target="_blank">2028年3月の西運賃改定以後への暫定対応ver.</div>
                     <div><a href=".../" target="_blank">本サイトトップページ</a></div>
                     <div><a target="_blank" href="https://github.com/tateborifujine/fares">ふぁれすのGitHub</a></div>
                 </div>
@@ -781,7 +783,7 @@
                 <li><a href="javascript:header.f.do('hosei')">補正禁止指定</a></li>
                 <!--<li><a href="javascript:header.f.do('gakunyu')">金額入力</a></li>-->
                 <li><a href="javascript:header.f.do('rr')">連絡範囲閲覧</a></li>
-                <li><a href="javascript:header.f.do('vernormal')">通常版</a></li>
+                <!--<li><a href="javascript:header.f.do('vernormal')">通常版</a></li>-->
                 <!--<li><a href="javascript:header.f.do('ver2025')">2026賃改前</a></li>-->
                 <!--<li><a href="javascript:header.f.do('rff')">簡易料金計算</a></li>-->
                 <li><a href="javascript:header.f.display.none()">これを非表示</a></li>
@@ -799,7 +801,7 @@
             </svg>
         </div>
         <div style="position:absolute;left:80px;top:-4px;width:140px;"><!--ログイン状態表示-->
-            <div><span id="status2" style="color:#f4bc69">未ログイン</span>/<span class="mdview">2028</span>版</div>
+            <div><span id="status2" style="color:#f4bc69">未ログイン</span>/<span class="mdview">2027</span>版</div>
         </div>
     </div>
     <script>
@@ -918,7 +920,7 @@
         url = { f: {}, d: window.location.href.slice(0, url.t3), web: location.pathname.replace("index.html", "") };
         url.dd = window.location.href.slice(0,url.t3);
         if (url.d.substring(0, 4) == "file") {
-            url.d = "https://tatebori.static.jp/f/2028";
+            url.d = "https://tatebori.static.jp/f/";
             url.web = url.d /*+ (md == 2028) ? "/f/2028/" : ""*/;
         } else url.d = url.d.replace("index.html", "");
         let guide = {m:0,di:false};
@@ -2325,7 +2327,7 @@
                             //ハピラインふくい　敦賀・越前花堂/福井間の通過連絡運輸禁止
                             info.add(0,`${sta.skana[data2[i].line].name} ${data2[i].sta[0][1]}-${data2[i].sta.at(-1)[1]}間に通過連絡運輸は設定されていません。`);
                             temp.dup = true;
-                        } else if (/^6067$|^2590$|^5911$/.test(data2[i].line.toString()) && i > 0 && i < data2.length - 1) { //若江線＆山形鉄道フラワー長井線通過連絡運輸禁止
+                        } else if (/^6067$|^2590$|^5911$|^2521$/.test(data2[i].line.toString()) && i > 0 && i < data2.length - 1) { //若江線＆山形鉄道フラワー長井線通過連絡運輸禁止
                             info.add(0,`${sta.skana[data2[i].line].name}に通過連絡運輸は設定されていないため発売不可`);
                             temp.dup = true;
                         } else if (data2[i].line == "5572") { 
@@ -2502,12 +2504,16 @@
                             temp.i9 = customround(Math.abs(data2[i].sta[0][4] - data2[i].sta[data2[i].sta.length - 1][4]));
                             if (data2[i].line != "4777") temp.i9 = Math.ceil(temp.i9);
                             temp.i3 = 0;
+                            if (Array.isArray(sta.skana?.[data2[i].line]?.fare2)) {
+                                let i79 = sta.skana[data2[i].line].fare2.findIndex(e => ((e[0] == data2[i].sta[0][0] && e[1] == data2[i].sta.at(-1)[0]) || (e[1] == data2[i].sta[0][0] && e[0] == data2[i].sta.at(-1)[0])));
+                                if (i79 != -1) temp.i3 = sta.skana[data2[i].line].fare2[i79][2];
+                            } if (temp.i3 == 0) {
                             for (let i2 = 0;i2 < data.s[data2[i].fare].length;i2++) {
                                 if (data.s[data2[i].fare][i2][0] <= temp.i9 && data.s[data2[i].fare][i2][1] >= temp.i9) {
                                     temp.i3 = data.s[data2[i].fare][i2][2];
                                     break;
                                 }
-                            } if (temp.i3 == 0) info.add(0,`当該区間のキロ数の運賃が登録されていないため、<br>${sta.skana[data2[i].line].name}の運賃を0円として計算しています。`); 
+                            } } if (temp.i3 == 0) info.add(0,`当該区間のキロ数の運賃が登録されていないため、<br>${sta.skana[data2[i].line].name}の運賃を0円として計算しています。`); 
                             temp.c.skiro.push([customround(Math.abs(data2[i].sta[0][4] - data2[i].sta[data2[i].sta.length - 1][4])),temp.i3,data2[i].line]);
                         } else {
                             if (data2[i].sta[0][5] < 0 || data2[i].sta[data2[i].sta.length - 1][5] < 0 || (data2[i].sta[0][5] != 0 && data2[i].sta[data2[i].sta.length - 1][5] != 0)) {
@@ -4190,7 +4196,7 @@ temp.i22 = Math.ceil(customround(Math.abs(data2[1].sta[0][4] - data2[1].sta[data
                 } else if (ptype == 2 && temp.c.skiro[i][2] == "2200" && customround(temp.c.skiro[i][0] + temp.c.kiro[0][0] + temp.c.kiro[0][1]) > 100) {
                     temp.sres[1] += Math.floor(temp.c.skiro[i][1] * 0.8 / 10) * 10;
                     temp.i16 = true;
-                } else if (ptype == 2 && customround(temp.c.skiro[i][0]) > 100 && temp.c.skiro[i][2] != "9620") temp.sres[1] += Math.ceil(temp.c.skiro[i][1] * 0.8 / 10) * 10;
+                } else if (ptype == 2 && customround(temp.c.skiro[i][0]) > 100 && !/^9620$|^2521$/.test(temp.c.skiro[i][2])) temp.sres[1] += Math.ceil(temp.c.skiro[i][1] * 0.8 / 10) * 10;
                 else if (ptype == 3 && temp.c.skiro[i][2] == "2200") {
                     temp.sres[1] += Math.floor(temp.c.skiro[i][1] * 0.6 / 10) * 10;
                     temp.i12 = temp.c.skiro[i][1] - Math.floor(temp.c.skiro[i][1] * 0.6 / 10) * 10;
@@ -4506,7 +4512,7 @@ temp.i22 = Math.ceil(customround(Math.abs(data2[1].sta[0][4] - data2[1].sta[data
                 };
             }
         });let analy = {};
-        temp.haifun = ["サッポロビール庭園","ガーラ湯沢","万座・鹿沢口","上越国際スキー場前","岩原スキー場前","高輪ゲートウェイ","広川ビーチ","ユニバーサルシティ","ラベンダー畑","バルーンさが","南三陸町役場・病院前","呉ポートピア","鈴鹿サーキット稲生","鹿島サッカースタジアム","東京テレポート","品川シーサイド","東武ワールドスクウェア","モノレール浜松町","流通センター","羽田空港第１ターミナル","羽田空港第２ターミナル","羽田空港第３ターミナル","とうきょうスカイツリー","小田急多摩センター"];//ハイフンあるいは中黒入りの駅名対策
+        temp.haifun = ["サッポロビール庭園","ガーラ湯沢","万座・鹿沢口","上越国際スキー場前","岩原スキー場前","高輪ゲートウェイ","広川ビーチ","ユニバーサルシティ","ラベンダー畑","バルーンさが","南三陸町役場・病院前","呉ポートピア","鈴鹿サーキット稲生","鹿島サッカースタジアム","東京テレポート","品川シーサイド","東武ワールドスクウェア","モノレール浜松町","流通センター","羽田空港第１ターミナル","羽田空港第２ターミナル","羽田空港第３ターミナル","とうきょうスカイツリー","小田急多摩センター","八木沢・宮古短大"];//ハイフンあるいは中黒入りの駅名対策
         analy.f = (fst,fin,v,m,h,yosan_tf) => { //mが0ならselect操作あり、1ならselect操作なし
             if (yosan_tf == void 0) yosan_tf = true;
             if (m == 0) {
