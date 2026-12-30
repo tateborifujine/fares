@@ -25,18 +25,18 @@
         else if (/^202[89]$/.test(urlparams.get('v'))) md = 2028;
     </script>
     <title>ふぁれす(fares/JR運賃計算WEB)</title>
-    <script src="./data.js?v=20261229-2"></script>
+    <script src="./data.js?v=20261230"></script>
     <script src="./tfare.js?v=20261227"></script>
-    <script src="./henkan.js?v=20261229-2"></script>
+    <script src="./henkan.js?v=20261230"></script>
     <script src="./bunkatsu.js?v=20261227"></script>
     <script src="./auto.js?v=20261223"></script>
     <script src="./edit.js?v=20261227"></script>
-    <script src="./iframe.js?v=20261227"></script>
+    <script src="./iframe.js?v=20261230"></script>
     <script src="./hosei.js?v=20261221"></script>
     <script src="./gakunyu.js"></script>
     <script src="./rff.js"></script>
     <script src="./d2.js?v=20261217"></script>
-    <link rel="stylesheet" href="./style.css?v=20261222">
+    <link rel="stylesheet" href="./style.css?v=20261230">
     <link rel="icon" href="./favicon.ico">
     <link rel="stylesheet" href="./hamburger.css?v=20261119">
     <link rel="canonical" href="https://tatebori.static.jp/f/">
@@ -301,6 +301,7 @@
                     <div><label><input id="checkbox_smode_kana" type="checkbox" onchange="smode.f.do('kana',!this.checked ? 'open' : 'close')">疑似カナ入力を非表示</label></div>
                     <div><label><input id="checkbox_smode_kana2" type="checkbox" onchange="setsf.wr('smode_kana2',this.checked)">疑似カナコード入力拡大（文字部分をタップしてください。）</label></div>
                     <div><label><input id="sets_optg" type="checkbox" onchange="setsf.wr('optg',this.checked)" checked>一部の社線で、路線名等を別個オレンジ背景で表示</label></div>
+                    <div><label><input id="sets_lastkeiro" type="checkbox" onchange="setsf.wr('lastkeiro',this.checked)" checked>開いた際に、直前に開いていた経路を自動で復元</label></div>
                     <div>
                         <label>ライト/ダークモード設定：
                         <select id="sets_dark" onchange="setsf.wr('dark',this.value)">
@@ -354,7 +355,7 @@
                 <div><h101>現在のVersion</h101></div>
                 <div style="font-size:105%;margin-left:10px;">
                     現在：ふぁれす v1.4.1(2026/12/30最終更新）<br>
-                    ・三陸鉄道リアス線各駅と、福岡市高速鉄道全駅を収容したほか、内浦湾線のみを利用する経路の特定の場合での読込不良を修正しました。また、各駅相互間の運賃計算が可能な社線において、分割機能が利用可能なようにしています。（v1.4.1:2026/12/30更新）<br>
+                    ・リロードや再読み込み時に、データをブラウザ側で保持し、再読込時に自動で復元するように変更しました（なお、本機能は「その他」画面、「表示設定等」よりオフにできます）。三陸鉄道リアス線各駅と、福岡市高速鉄道全駅を収容したほか、内浦湾線のみを利用する経路の特定の場合での読込不良を修正しました。また、各駅相互間の運賃計算が可能な社線において、分割機能が利用可能なようにしています。（v1.4.1:2026/12/30更新）<br>
                     ・九州新幹線の並行在来線に鹿児島線2（(鹿)川内・鹿児島中央間）が含まれていなかった不具合を修正したほか、天竜浜名湖鉄道天浜線全駅を収容しました。なお、2028年3月に予定されているJR西日本の運賃改定版と、ソースコードの共通化を実施しています。（v1.4.0:2026/12/28更新）<br>
                     <details class="toggle-list">
                         <summary>v1.3.7(2026/12/25更新)以前の情報</summary>
@@ -401,20 +402,22 @@
                     ・会津鉄道＆野岩鉄道を追加（v1.0.1:2026/09/02）<br>
                     ・バージョン管理（？）を開始（v1.0.0:2026/08/31？）<br>
                     ・初公開（v0.0.0:2025/07/29）<br>
-                    </div></details>
+                    </div>
+                 </details>
                     ※中の人がここの部分の更新をサボっている場合があります。
                 </div>
                 <div><h101>リンク類</h101></div>
                 <div style="font-size:105%;margin-left:10px;">
                     <div><a href="javascript:explain.f.dom.open()">操作説明</a></div>
                     <div><a href='javascript:iframe.f.set("./data.html","./data.html?temp=none","内部データ閲覧",true)'>内部データ閲覧</a></div>
-                    <div><a href='javascript:iframe.f.set("./kasan.html","./kasan.html?temp=none","JR東/2026運賃改定後加算運賃閲覧",true);'>加算運賃閲覧</a></div>
-                    <div><a target="_blank" href="./api.html">ふぁれすのAPI使用方法</a></div>
+                    <div><a href='javascript:iframe.f.set("https://tatebori.static.jp/f/kasan.html","https://tatebori.static.jp/f/kasan.html?temp=none","JR東/2026運賃改定後加算運賃閲覧",true);'>加算運賃閲覧</a></div>
+                    <div><a target="_blank" href="https://tatebori.static.jp/f/api.html">ふぁれすのAPI使用方法</a></div>
                     <div><a href='javascript:rr.f.dom.open();'>簡易連絡運輸範囲情報閲覧</a></div>
                     <div><a href="https://tatebori.static.jp/f/2025/" target="_blank">2026年運賃改定以前のver.</div>
                     <div><a href="https://tatebori.static.jp/f/2028/" target="_blank">2028年3月の西運賃改定以後への暫定対応ver.</div>
                     <div><a href=".../" target="_blank">本サイトトップページ</a></div>
                     <div><a target="_blank" href="https://github.com/tateborifujine/fares">ふぁれすのGitHub</a></div>
+                    <div><a target="_blank" href="https://github.com/tateborifujine/fares_api">ふぁれすのAPIのGitHub</a></div>
                 </div>
             </div>
             <div style="position:absolute;text-align: center;vertical-align: middle;font-size:60px;width:100%;height:70px;bottom:0px;border-top:1px solid light-dark(black,white);cursor: grab;" onclick="setting.f.close()">
@@ -909,7 +912,7 @@
         }; explain.f.href = (v) => {
             window.open(v, "_target");
         };
-        let sets = {r:true};
+        let sets = {r:true,lastkeiro:true};
         let f = {fare:{kansen:{}},dom:{}};
         let temp = {d2:'',option:'',select:"",sf:[[0,""],[0,""]],i33:[0,0],hatsueki:false,k89k:0};
         temp.sf2 = [[139901,"札幌市内"],[239901,"仙台市内"],[449901,"東京都区内"],[449902,"東京山手線内"],[449903,"横浜市内"],[539901,"名古屋市内"],[619902,"京都市内"],[619901,"大阪市内"],[619903,"神戸市内"],[809901,"広島市内"],[919901,"北九州市内"],[919902,"福岡市内"],[619910,"大阪・新大阪"]];
@@ -4079,7 +4082,7 @@ temp.i22 = Math.ceil(customround(Math.abs(data2[1].sta[0][4] - data2[1].sta[data
             } else if (data2.length == 2 && ((data2[0].sta[0][0] == 6271213 && data2.at(-1).sta.at(-1)[0] == 430404) || (data2[0].sta[0][0] == 430404 && data2.at(-1).sta.at(-1)[0] == 6271213))) {
                 temp.i23[3] = 50;
                 info.add(0,"鹿島スタ接続荒野台・鹿島神宮間大人50円引");
-            } else if (data2.length == 2 && ((data2[0].line == "チクヒ2" && data2[1].line == "9508" && data2[1].sta.length > 1) || (data2[0].line == "9508" && data2[1].line == "チクヒ2" && data2[0].sta.length > 1))) { //姪浜接続の乗継割引
+            } else if (data2.length == 2 && ((data2[0].line == "チクヒ2" && data2[1].line == "9508" && data2[1].sta.length > 1 && /^85511(0[1-9]|10)$/.test(data2[1].sta.at(-1)[0])) || (data2[0].line == "9508" && data2[1].line == "チクヒ2" && data2[0].sta.length > 1 && /^85511(0[1-9]|10)$/.test(data2[0].sta[0][0])))) { //姪浜接続の乗継割引
                 if (data2[1].line == "9508") temp.i22 = Math.ceil(customround(Math.abs(data2[1].sta[0][4] - data2[1].sta[data2[1].sta.length - 1][4])));
                 else temp.i22 = Math.ceil(customround(Math.abs(data2[0].sta[data2[0].sta.length - 1][4] - data2[0].sta[0][4])));
                 if (customround(temp.c.kiro[0][0]) <= 10 && temp.i22 <= 7)  {
@@ -6227,7 +6230,7 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
             }
             localStorage.setItem("shkey", shkey.tf);
             sets = localStorage.getItem("sets") ?? "und";
-            if (sets === "und") sets = {r:true,mr_seni:true,dst:false,tkp:false,smode_kana:"open",smode_valid:"close",smode_kana2:false,k160:false,k70_2:false,k16032:true,rk6:false,dark:"light",optg:1,sb:false};
+            if (sets === "und") sets = {r:true,mr_seni:true,dst:false,tkp:false,smode_kana:"open",smode_valid:"close",smode_kana2:false,k160:false,k70_2:false,k16032:true,rk6:false,dark:"light",optg:1,sb:false,lastkeiro:true};
             else {
                 try {
                     sets = JSON.parse(sets);
@@ -6241,6 +6244,7 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
             if (!"smode_kana" in sets || sets.smode_kana == void 0) sets.smode_kana = "open";
             if (!"smode_valid" in sets || sets.smode_valid == void 0) sets.smode_valid = "close";
             if ("smode_kana2" in sets && sets.smode_kana2 == true) sets.smode_kana2 = true;
+            if (!"lastkeiro" in sets || sets.lastkeiro == void 0) sets.lastkeiro = true;
             if (!"k160" in sets || sets.k160 == void 0) sets.k160 = false;
             if (!"k70_2" in sets || sets.k70_2 == void 0) sets.k70_2 = false; 
             if (!"k16032" in sets || sets.k16032 == void 0) sets.k16032 = true;
@@ -6251,6 +6255,7 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
             localStorage.setItem("sets",JSON.stringify(sets));
             if (!sets.r) document.getElementById("sets_r").checked = false;
             if (!sets.mr_seni) document.getElementById("mr_seni").checked = false;
+            if (!sets.lastkeiro) document.getElementById("sets_lastkeiro").checked = false;
             if (sets.dst == true) document.getElementById("sets_dst").checked = true;
             if (sets.tkp == true) document.getElementById("sets_tkp").checked = true;
             if (sets.k160 == true) document.getElementById("sets_k160").checked = true;
@@ -6271,6 +6276,20 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
         document.getElementById("checkbox_smode_valid").checked = true;
                 smode.f.do("valid","open")
         } if (sets.smode_kana2 == true) document.getElementById("checkbox_smode_kana2").checked = true;
+        if (sets.lastkeiro && data2.length == 0) { //data2の中身が空＝URL共有機能で共有されたURLを読み込んだわけではない
+                let lastkeiro = localStorage.getItem("lastkeiro") ?? void 0; //以下、前回読み込み時の経路復元機能
+                try {
+                if (lastkeiro != void 0) {
+                    lastkeiro = JSON.parse(lastkeiro);
+                    settype(lastkeiro.type);
+                    analy.f(lastkeiro.code.shift(),lastkeiro.code.pop(),lastkeiro.code.join("-"),0);
+                } else localStorage.removeItem('lastkeiro');
+                } catch (e) {
+                    console.error(e);
+                    localStorage.removeItem('lastkeiro');
+                    info.add(0,"前回の最後に入力された経路の復元に失敗しました。");
+                }
+            } 
         }; setsf = {};
         setsf.wr = (v,v2) => {
             if (v == "optg") {
@@ -6281,6 +6300,8 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
                 if (v2 == "dark") document.documentElement.dataset.theme = "dark";
                 else if (v2 == "light") document.documentElement.dataset.theme = "light";
                 else delete document.documentElement.dataset.theme
+            } else if (v == "lastkeiro" && v2 == false) {
+                localStorage.removeItem('lastkeiro'); //直前経路復元機能を切断する場合、保存されてたデータも消しとく
             }
         }
         function tofullscreen () {
@@ -6349,9 +6370,16 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
         smode.f.do = (v2,v) => {
             if (v2 == "kana") {
                 Array.from(document.querySelectorAll(".smode")).forEach((e,ir) => {
-                    if (v == "open" && Array.from(e.classList).includes("nokana")) e.classList.remove("nokana");
-                    else if (v == "close" && Array.from(e.classList).includes("nokana") == false) e.classList.add("nokana");
-                })
+                    if (v == "open" && Array.from(e.classList).includes("nokana")) {
+                        e.classList.remove("nokana");
+                    } else if (v == "close" && Array.from(e.classList).includes("nokana") == false) {
+                        e.classList.add("nokana");
+                    }
+                }); if (v == "open" && Array.from(document.getElementById("info").classList).includes("info_nokana")) {
+                    document.getElementById("info").classList.remove("info_nokana");
+                } else if (v == "close" && Array.from(document.getElementById("info").classList).includes("info_nokana") == false) {
+                    document.getElementById("info").classList.add("info_nokana");
+                }
                 setsf.wr("smode_kana",v);
             } else if (v2 == "valid") {
                 Array.from(document.querySelectorAll(".smode2")).forEach((e,ir) => {
@@ -6384,7 +6412,15 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
             }
         } catch (e) {
             console.log(e);
-        }
+        };document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') { // 画面が隠れた際や、リロード時に入力中のデータを裏で保存する用の処理
+                 if (!sets.lastkeiro || data2.length == 0);
+                 else {
+                     let lastkeiro = {code:edit.f.kana.cre(),type:cretype(),time:new Date().toLocaleString({ timeZone: 'Asia/Tokyo' })};
+                     localStorage.setItem("lastkeiro",JSON.stringify(lastkeiro));
+                 }
+            }
+        });
     </script>
     <script type="module" src="databox.js?v=20261120"></script>
 </body>

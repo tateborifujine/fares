@@ -386,7 +386,7 @@ jcode.f.cre = () => {
             jcode.t.a2[jcode.t.a2.length - 1][3] = jcode.t.arr[i][3];
         }
     } for (let i = 0;i < jcode.t.a2.length;i++) {
-        jcode.t.st2 += `<tr><td>${(i > 0 && jcode.t.a2[i - 1][1] == jcode.t.a2[i][0]) ? "" : jcode.t.a2[i][0]}</td><td>${(i == 0 || i == jcode.t.a2.length - 1) ? "" : jcode.t.a2[i][4] + "ー"}</td><td>${jcode.t.a2[i][1]}</td><td>${jcode.t.a2[i][2]}・${(jcode.t.a2[i][4] == 8)? "社" : "幹"}・${jcode.t.a2[i][3]}</td></tr>`;
+        jcode.t.st2 += `<tr><td>${(i > 0 && jcode.t.a2[i - 1][1] == jcode.t.a2[i][0]) ? "" : jcode.t.a2[i][0]}</td><td>${((i == 0 || i == jcode.t.a2.length - 1) && jcode.t.a2[i][4] == 8) ? "" : (jcode.t.a2[i][4] + "ー")}</td><td>${jcode.t.a2[i][1]}</td><td>${jcode.t.a2[i][2]}・${(jcode.t.a2[i][4] == 8)? "社" : "幹"}・${jcode.t.a2[i][3]}</td></tr>`;
     }; jcode.t.st2 += "</table>";
     document.getElementById("jcodebox2").innerHTML = jcode.t.st2 + jcode.t.st;
     //console.log(jcode.t.arr,jcode.t.a2)
