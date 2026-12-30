@@ -69,24 +69,42 @@ b.f.moto = () => {
         console.log(`分割前運賃:${temp.res}円`);
     } //console.log(`分割後運賃:${b.f.sum(temp3.r)}円`);
     return temp3.r;
-};b.f.all.calc = () => {
+};
+b.d3 = [];
+b.f.d3cre = (v) => {
+    if (v == void 0) v = true;
+    temp3.bi2 = [];
+    temp3.bi = JSON.parse(JSON.stringify(data2));
+    for (let i = 0;i < temp3.bi.length;i++) {
+if (Array.isArray(temp3.bi[i]?.sta3)) temp3.bi[i].sta = temp3.bi[i].sta3;
+if (temp3.bi[i].line.typec() == 2 && (!v || sta.skana[temp3.bi[i].line]?.fare == void 0));
+else {
+temp3.bi2.push(...temp3.bi[i].sta);
+if (i < temp3.bi.length - 1 && (temp3.bi[i + 1].line.typec() != 2 || (v && sta.skana[temp3.bi[i + 1].line]?.fare != void 0))) temp3.bi2.pop();
+}
+} return temp3.bi2;
+};
+b.f.all.calc = () => {
     b.f.cache.delete();
     calc2();
-    if (data3.length < 3) {
+    /*if (data3.length < 3) {
         alert("通過駅数が少なすぎるため、分割できません.");
         return false;
-    } console.log(`分割前運賃:${temp.res}円`);
+    }*/ console.log(`分割前運賃:${temp.res}円`);
     b.f.moto();
     temp3.sf = JSON.parse(JSON.stringify(temp.sf));
-    temp3.b = JSON.parse(JSON.stringify(data2));
-    temp3.b2 = [];
-    for (let i = 0;i < temp3.b.length;i++) {
+    temp3.b2 = b.f.d3cre(sets.sb);//JSON.parse(JSON.stringify(b.f.d3cre())));//b.f.d3cre();
+    temp3.b = temp3.bi;
+    /*for (let i = 0;i < temp3.b.length;i++) {
         if (Array.isArray(temp3.b[i]?.sta3)) temp3.b[i].sta = temp3.b[i].sta3;
-        if (temp3.b[i].line.typec() == 2);
+        if (temp3.b[i].line.typec() == 2 && sta.skana[temp3.b[i].line]?.fare == void 0);
         else {
             temp3.b2.push(...temp3.b[i].sta);
-            if (i < temp3.b.length - 1 && temp3.b[i + 1].line.typec() != 2) temp3.b2.pop();
+            if (i < temp3.b.length - 1 && (temp3.b[i + 1].line.typec() != 2 || sta.skana[temp3.b[i + 1].line]?.fare != void 0)) temp3.b2.pop();
         }
+    }*/ if (temp3.b2.length < 3) {
+        alert("通過駅数が少なすぎるため、分割できません.");
+        return false;
     }
     //temp3.b2 = JSON.parse(JSON.stringify(data3));
     temp3.r2 = [];
@@ -105,6 +123,8 @@ b.f.moto = () => {
         document.getElementsByClassName("b_re")[1].innerHTML = "通過駅数が多すぎるため、計算を省略します.";
     } for (let i = 1;i < b.max;i++) {
         temp3.set = [...Array(i)].map((_, ir) => ir + 1);
+        /*if (temp3.b2.length - 1 > i * 2 + 1) temp3.set = [...Array(i)].map((_, ir) => ir * 2 + 1);
+        else temp3.set = [...Array(i)].map((_, ir) => ir + 1);*/
         temp3.r2.push([]);
         toho:for (let i2 = 1;i2 < 999999;i2++) {
             while (temp3.set.at(-1) >= temp3.b2.length - i) {
@@ -112,6 +132,7 @@ b.f.moto = () => {
                 if (temp3.set.length == 0) break toho;
                 temp3.set[temp3.set.length - 1]++;
             } while (temp3.set.length < i) temp3.set.push(temp3.set.at(-1) + 1);
+            //while (temp3.set.length < i) temp3.set.push(temp3.set.at(-1) + 2);
             data2 = JSON.parse(JSON.stringify(temp3.b));
             b.t = [...Array(i)].map((_,ir) => temp3.b2[temp3.set[ir]][0]);
             //console.log(JSON.parse(JSON.stringify(temp3.set)),i);
@@ -209,7 +230,8 @@ b.f.moto = () => {
     if (v !== false && !confirm("読み込んでよろしいですか？")) return false;
     analy.f(temp3.sf12[v * 2][0],temp3.sf12[v * 2 + 1][0],temp3.kana2[v].join("-"),0);
 };b.f.n.select.cre = () => {
-    if (data3.length == 0) {
+    b.f.d3cre();
+    /*if (data3.length == 0) {
         calc2();
         if (data3.length == 0) return false;
         b.f.moto();
@@ -219,6 +241,18 @@ b.f.moto = () => {
         b.e.i1.value = data3[i][0];
         b.e.i1.innerHTML = data3[i][1];
         b.e.i1.setAttribute('value2', data3[i][1]);
+        document.getElementById("b_sta").appendChild(b.e.i1);
+    };*/
+    if (temp3.bi2.length == 0) {
+        calc2();
+        if (temp3.bi2.length == 0) return false;
+        b.f.moto();
+    } document.getElementById("b_sta").innerHTML = "";
+    for (let i = 0;i < temp3.bi2.length;i++) {
+        b.e.i1 = document.createElement("option");
+        b.e.i1.value = temp3.bi2[i][0];
+        b.e.i1.innerHTML = temp3.bi2[i][1];
+        b.e.i1.setAttribute('value2', temp3.bi2[i][1]);
         document.getElementById("b_sta").appendChild(b.e.i1);
     };b.f.n.select.set();
 };b.f.n.select.r = () => {

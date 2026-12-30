@@ -981,3 +981,42 @@ optgroup {
         }
     }
 }
+.toggle-list {
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  margin-right: 5px;
+  overflow: hidden;
+  margin-top: 3px;
+}
+
+.toggle-list summary {
+  padding: 4px 5px;
+  cursor: pointer;
+  list-style: none;
+  background: light-dark(#f8f9fa,#3a3a3a);
+  position: relative;
+  padding-right: 40px;
+}
+
+/* 標準の三角形を非表示 */
+.toggle-list summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 開閉アイコン */
+.toggle-list summary::after {
+  content: "∨";
+  position: absolute;
+  right: 14px;
+  font-size: 18px;
+}
+
+.toggle-list[open] summary::after {
+  content: "∧";
+}
+
+.toggle-content {
+  padding: 5px;
+  border-top: 1px solid #dee2e6;
+}
