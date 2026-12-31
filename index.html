@@ -1899,13 +1899,14 @@
                                     else if (data2[i].sta[0][0] == 5461246) i7 = "r3";
                                     else i7 = "r98";
                                 } else if (data2[i].sta[0][0] == 5461246) i7 = "r4";
+                                else if (i == 0 && i  + 2 < data2.length) i7 = "r97"; //青い森ーIGRーJRの連絡運輸は設定なし
                                 else i7 = "r5";
                             } else {
                                 if (i == 0) {
                                     if (data2.length == 2 && /^5461225$|^5461246$/.test(data2[0].sta.at(-1)[0])) {
                                        if (data2[0].sta.some(e => e[0] == 5461207)) i7 = "r98";
                                     }
-                                } else if (data2[i].sta[0][0] == 5461225) i7 = "r99";
+                                } else if (data2[i].sta[0][0] == 5461225 || data2[i].sta.at(-1)[0] == 5461225) i7 = "r99";
                                 else if ((data2[i].sta[0][0] == 5461208 && data2[i].sta.at(-1)[0] == 5461246) || (data2[i].sta[0][0] == 5461246 && data2[i].sta.at(-1)[0] == 5461208)) i7 = "r6";
                                 else i7 = "r98";
                             } temp.c.i7 = i7;
@@ -1938,7 +1939,7 @@
                                 if (data2.length == 2) i7 = "r99";
                                 else if (i == 0) i7 = "r";
                                 else {
-                                    if (i + 1 == data2.length - 1) i7 = "r99"; //七尾線各駅発あいの風とやま鉄道各駅着は許可
+                                    if (i + 1 == data2.length - 1) i7 = (data2[i].sta[0][0] == 7821504) ? "r99" : "r97"; //七尾線各駅発あいの風とやま鉄道各駅着は許可、それ以外（すなわち、金沢接続）は不許可
                                     else if (data2[i].sta[0][0] == 7821504) i7 = "r4";
                                     else i7 = "r98";
                                 }
@@ -1998,8 +1999,9 @@
                         else if (i7 == "r98") {
                             temp.rok = false;
                             temp.dup = true;
-                            info.add(0,"連絡運輸区域外");
-                        } else if (i7 in sta.skana[data2[i].line]) { //data2.length == 1で社線単独券の場合を除外
+                            info.add(0,"連絡運輸区域外です。");
+                        } else if (i7 == "r97") temp.c.i7 = "r98"; //r97は、もう一回for文を周った際に、次に連絡運輸範囲外エラーを出す用のコード
+                        else if (i7 in sta.skana[data2[i].line]) { //data2.length == 1で社線単独券の場合を除外
                             let i9dal; //連絡運輸範囲判定用に書いた
                             let i93 = 2;
                             if (i == data2.length - 1 || i == 0) i93 = 1;
@@ -2373,27 +2375,30 @@
                                 else if (i >= 3 && data2[i - 1].line == "シンエ" && data2[i - 2].line == "3711") {
                                     if (i == 3 && data2[i - 3].line == "シヨエ" && data2[i - 3].sta.findIndex(e => e[0] == 301208) == -1 && data2[i - 3].sta.findIndex(e => e[0] == 301214) == -1);
                                     else {
-                                        info.add(0,"連絡運輸区域外");
+                                        info.add(0,"連絡運輸区域外です。");
                                         temp.dup = true;
                                     }
                                 } else if (i + 3 <= data2.length - 1 && data2[i + 1].line == "シンエ" && data2[i + 2].line == "3711") {
                                     if (i == 0 && data2[i + 3].line == "シヨエ" && data2[i + 3].sta.findIndex(e => e[0] == 301208) == -1 && data2[i + 3].sta.findIndex(e => e[0] == 301214) == -1);
                                     else {
-                                        info.add(0,"連絡運輸区域外");
+                                        info.add(0,"連絡運輸区域外です。");
                                         temp.dup = true;
                                     }
                                 } else if (i > 0 && i + 2 <= data2.length - 1 && data2[i + 1].line == "5570") {
                                     temp.c.flag[5] = false; //JRーえちトキー北しなのーJRの３線連絡では大都市近郊区間を外す
                                     if (i + 1 == data2.length - 1 || sta.kana["シンエ"].sta.findIndex(e => e[0] == data2[0].sta[0][0]) == -1) {
-                                        info.add(0,"連絡運輸区域外");
+                                        info.add(0,"連絡運輸区域外です。");
                                         temp.dup = true;
                                     }
                                 } else if (i > 0 && i + 1 <= data2.length - 1 && data2[i - 1].line == "5570") {
                                     temp.c.flag[5] = false;
                                     if (i == 1 || sta.kana["シンエ"].sta.findIndex(e => e[0] == data2.at(-1).sta.at(-1)[0]) == -1) {
-                                        info.add(0,"連絡運輸区域外");
+                                        info.add(0,"連絡運輸区域外です。");
                                         temp.dup = true;
                                     }
+                                } else if (i == data2.length - 2 && i > 0 && data2[i + 1].line == 5570) {
+                                    temp.dup = true;
+                                    info.add(0,"しな鉄とえちトキの連絡運輸は、長野・直江津間を通過する場合に限ります。");
                                 }
                             } else {
                                 if ((i == 0 && data2[i].sta.at(-1)[0] == 5852211) || (i == data2.length - 1 && data2[i].sta[0][0] == 5852211)) {
@@ -2401,10 +2406,16 @@
                                         info.add(0,"えちトキ方連絡範囲外");
                                         temp.dup = true;
                                     }
-                                }
+                                } 
                             }
                         } else if (data2[i].line == "4617") {
-                            if (i < data2.length - 1 && data2.length > 1) {
+                            if (0 < i && i < data2.length - 1) {
+                                if ((data2[i].sta[0][0] == 6321711 && data2[i].sta.at(-1)[0] == 6321504) || (data2[i].sta.at(-1)[0] == 6321711 && data2[i].sta[0][0] == 6321504));
+                                else {
+                                     temp.dup = true;
+                                     info.add(0,"千代田線通過連絡運輸は、西日暮里・北千住間のみの設定です。");
+                                }
+                            } else if (i < data2.length - 1 && data2.length > 1) {
                                 if (data2[i].sta.at(-1)[0] == 6321073) {
                                     if (data2[i].sta[0][0] != 6321072) {
                                         info.add(0,"綾瀬接続は北綾瀬発着のみ発売可");
@@ -4298,11 +4309,13 @@ temp.i22 = Math.ceil(customround(Math.abs(data2[1].sta[0][4] - data2[1].sta[data
             if (temp.srw[0] > 0) temp.sres[1] -= (/^1$|^8$|^10$|^11$|^12$|^13$/.test(ptype)) ? temp.srw[1] : temp.srw[0];
             if (temp.sres5 > 0) temp.sres[1] -= temp.sres5;
             if (ptype == 2 && (customround(temp.c.kiro[0][0] + temp.c.kiro[0][1]) > 100 || temp.i16)) {
+                if (temp.c.skiro.length == 1 && temp.c.skiro[0][2] == "2200" && temp.srw?.[0] > 0) temp.sres[1] += 20;
                 temp.res = Math.floor(temp.res * 0.8 / 10) * 10 + temp.sres[1];
                 temp.c.rptype = 2;
             } else if (ptype == 1) temp.res = Math.floor((temp.res + temp.sres4) / 20) * 10 + temp.sres[1];
             else if (ptype == 3 || ptype == 10) {
                 if (/[13456]/.test(temp.i5) == false && (temp.c.skiro.length == 0 || (temp.c.skiro.length == 1 && temp.c.skiro[0][2] == 2200) || (temp.c.skiro.every(e => ekabusha.includes(e[2])) &&  !(!isNaN(Number(data2[0].line) && !isNaN(Number(data2.at(-1).line))))))/* && (isNaN(Number(data2[0].line)) || data2[0].line == "2200") && (isNaN(Number(data2[data2.length - 1].line)) || data2[data2.length - 1].line == "2200")*/) {
+                    if (temp.c.skiro.length == 1 && temp.c.skiro[0][2] == "2200" && temp.srw?.[0] > 0) temp.sres[1] += ((ptype == 10) ? 20 : 40);
                     if (ptype == 10) temp.res = Math.floor((Math.floor(temp.res / 20) * 10) * 0.6 / 10) * 10 + temp.sres[1];
                     else temp.res = Math.floor(temp.res * 0.6 / 10) * 10 + temp.sres[1];
                     info.add(0,"JR東日本株優4割引適用");
@@ -4350,11 +4363,13 @@ temp.i22 = Math.ceil(customround(Math.abs(data2[1].sta[0][4] - data2[1].sta[data
                 }
             } else if (ptype == 7 && temp.sres3 > 100) {
                 info.add(0,"障害者割引適用");
+                if (temp.c.skiro.length == 1 && temp.c.skiro[0][2] == "2200" && temp.srw?.[0] > 0) temp.sres[1] += 50;
                 temp.res = Math.floor((temp.res + temp.sres4) * 0.5 / 10) * 10 + temp.sres[1];
                 temp.c.rptype = 7;
             } else if (ptype == 8) {
                 if (temp.sres3 > 100) {
                     info.add(0,"障害者割引/小児で計算");
+                    if (temp.c.skiro.length == 1 && temp.c.skiro[0][2] == "2200" && temp.srw?.[0] > 0) temp.sres[1] += 30;
                     temp.res = Math.floor(Math.floor((temp.res + temp.sres4) * 0.5 / 10) * 10 * 0.5 / 10) * 10 + temp.sres[1];
                     temp.c.rptype = 8;
                 } else temp.res = Math.floor(temp.res / 20) * 10 + temp.sres[1];
