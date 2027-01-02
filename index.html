@@ -25,10 +25,10 @@
         else if (/^202[89]$/.test(urlparams.get('v'))) md = 2028;
     </script>
     <title>ふぁれす(fares/JR運賃計算WEB)</title>
-    <script src="./data.js?v=20261230"></script>
+    <script src="./data.js?v=20270102"></script>
     <script src="./tfare.js?v=20261227"></script>
     <script src="./henkan.js?v=20261230"></script>
-    <script src="./bunkatsu.js?v=20261227"></script>
+    <script src="./bunkatsu.js?v=20270102"></script>
     <script src="./auto.js?v=20261223"></script>
     <script src="./edit.js?v=20261227"></script>
     <script src="./iframe.js?v=20261230"></script>
@@ -36,7 +36,9 @@
     <script src="./gakunyu.js"></script>
     <script src="./rff.js"></script>
     <script src="./d2.js?v=20261217"></script>
-    <link rel="stylesheet" href="./style.css?v=20261230">
+    <!--<script src="./mapcode.js"></script>-->
+    <script src="./map.js"></script>
+    <link rel="stylesheet" href="./style.css?v=20270102">
     <link rel="icon" href="./favicon.ico">
     <link rel="stylesheet" href="./hamburger.css?v=20261119">
     <link rel="canonical" href="https://tatebori.static.jp/f/">
@@ -354,7 +356,8 @@
                 </div>
                 <div><h101>現在のVersion</h101></div>
                 <div style="font-size:105%;margin-left:10px;">
-                    現在：ふぁれす v1.4.2(2026/12/31最終更新）<br>
+                    現在：ふぁれす v1.4.3(2027/01/02最終更新）<br>
+                    ・ちょっとだけ更新。（v1.4.3:2027/01/02更新）<br>
                     ・一部の連絡運輸範囲設定ミスを修正しました。（v1.4.2:2026/12/31更新）<br>
                     ・リロードや再読み込み時に、データをブラウザ側で保持し、再読込時に自動で復元するように変更しました（なお、本機能は「その他」画面、「表示設定等」よりオフにできます）。三陸鉄道リアス線各駅と、福岡市高速鉄道全駅を収容したほか、内浦湾線のみを利用する経路の特定の場合での読込不良を修正しました。また、各駅相互間の運賃計算が可能な社線において、分割機能が利用可能なようにしています。（v1.4.1:2026/12/30更新）<br>
                     ・九州新幹線の並行在来線に鹿児島線2（(鹿)川内・鹿児島中央間）が含まれていなかった不具合を修正したほか、天竜浜名湖鉄道天浜線全駅を収容しました。なお、2028年3月に予定されているJR西日本の運賃改定版と、ソースコードの共通化を実施しています。（v1.4.0:2026/12/28更新）<br>
@@ -604,7 +607,8 @@
     </div>
     <div class="keirobox" id="explain_box">
         <div class="info_dis" onclick="explain.f.dom.close()" style="top:-0.5px;right:-1px;">
-            <div style="position:absolute;font-size:40px;left:3px;top:-12px;">✕</div>
+            <div class="batsumark naname1"></div>
+            <div class="batsumark naname2"></div>        
         </div>
         <div class="s120">説明閲覧</div>
         <div><a href="./explain.html" target="_blank">新規タブを開いて閲覧</a></div>
@@ -647,7 +651,8 @@
     </div>
     <div class="keirobox" id="rrbox"><!--簡易連絡運輸範囲情報閲覧画面-->
         <div class="info_dis" onclick="rr.f.dom.close()" style="top:-0.5px;right:-1px;">
-            <div style="position:absolute;font-size:40px;left:3px;top:-12px;">✕</div>
+            <div class="batsumark naname1"></div>
+            <div class="batsumark naname2"></div>
         </div>
         <div class="s120">簡易連絡運輸範囲情報閲覧</div>
         <div style="font-size:95%;">（注意書きをよくお読みください。）</div>
@@ -773,6 +778,41 @@
             </div>
         </div>
     </div>
+    <div class="keirobox" id="mapbox"><!--地図式表示画面-->
+        <div class="info_dis" onclick="ms.f.dom.close()" style="top:-0.5px;right:-1px;">
+            <div class="batsumark naname1"></div>
+            <div class="batsumark naname2"></div>
+        </div>
+        <div class="s120">地図式経路表示出力</div>
+        <div><span style="font-size:95%">（社線未対応注意！）</span><button id="save-btn">PNG画像として保存</button></div>
+        <div id="svg-container" class="keiroinfo2" style="height:calc(96dvh - 60px);overflow-y: scroll; cursor: grab; user-select: none;touch-action:none;display:flex;flex-wrap: wrap;">
+            <svg style="zoom: clamp(0.2, calc(100vw / 1000px), 0.5);border:1px solid black;border-radius:12px;margin-top:10px;margin-left:10px;flex:1 1 1000px;flex-shrink: 0;" id ="mcsvg" width="1000" height="1000" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+  <!-- ここに図形などの要素を記述します -->
+                <rect id="mcsvgbg" width="2000" height="2000" fill="#ffffff" transform="translate(-500,-500)"/>
+                <g id="mcsvgbase" fill="none" stroke="black"></g>
+                <g id="mcsvgmain" fill="none" stroke="red"></g>
+            </svg>
+            <div id="mcsvgbox">
+                <div>
+                    入力された経路<br>
+                    <label>色選択：<input type="color" value="#ff0000" onchange="document.getElementById('mcsvgmain').style.stroke = this.value"></label><br>
+                    <label>太さ：<input style="width:50px" type="number" value="10" onchange="document.getElementById('mcsvgmain').style.strokeWidth = (this.value / 10)"></label><br>
+                    <label>表示：<input type="checkbox" onchange="document.getElementById('mcsvgmain').style.display = (this.checked) ? 'inline' : 'none'" checked></label>
+                </div>
+                <div>
+                    JR路線図<br>
+                    <label>色選択：<input type="color" value="#000000" onchange="document.getElementById('mcsvgbase').style.stroke = this.value"></label><br>
+                    <label>太さ：<input style="width:50px" type="number" value="10" onchange="document.getElementById('mcsvgbase').style.strokeWidth = (this.value / 10)"></label><br>
+                    <label>表示：<input type="checkbox" onchange="document.getElementById('mcsvgbase').style.display = (this.checked) ? 'inline' : 'none'" checked></label>
+                </div>
+                <div>
+                    背景色<br>
+                    <label>色選択：<input type="color" value="#ffffff" onchange="document.getElementById('mcsvgbg').style.fill = this.value"></label><br>
+                    <label>表示：<input type="checkbox" onchange="document.getElementById('mcsvgbg').style.display = (this.checked) ? 'inline' : 'none'" checked><br><span class="s90">これをオフにすると透明になります.</span></label>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="header-div1">
         <nav>
             <ul id="header-menu">
@@ -794,6 +834,7 @@
                 <li><a href="javascript:header.f.do('hosei')">補正禁止指定</a></li>
                 <!--<li><a href="javascript:header.f.do('gakunyu')">金額入力</a></li>-->
                 <li><a href="javascript:header.f.do('rr')">連絡範囲閲覧</a></li>
+                <li><a href="javascript:header.f.do('mcsvg')">経路地図出力</a></li>
                 <!--<li><a href="javascript:header.f.do('vernormal')">通常版</a></li>-->
                 <!--<li><a href="javascript:header.f.do('ver2025')">2026賃改前</a></li>-->
                 <!--<li><a href="javascript:header.f.do('rff')">簡易料金計算</a></li>-->
@@ -867,6 +908,7 @@
             else if (v == "rff") rff.dom.open();
             else if (v == "ac") document.getElementById("acbox").style.display = "inline";
             else if (v == "pp") pp.f.dom.open();
+            else if (v == "mcsvg") ms.f.dom.open();
             else if (v == "hj") {
               document.getElementById("hjbox").style.display = "inline";
               guide.s_el = 1;
@@ -2397,7 +2439,7 @@
                                         info.add(0,"連絡運輸区域外です。");
                                         temp.dup = true;
                                     }
-                                } else if (i == data2.length - 2 && i > 0 && data2[i + 1].line == 5570) {
+                                } else if (i == data2.length - 2 && i > 0 && data2[i + 1].line == "5570") {
                                     temp.dup = true;
                                     info.add(0,"しな鉄とえちトキの連絡運輸は、長野・直江津間を通過する場合に限ります。");
                                 }
@@ -5042,6 +5084,7 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
                     } //console.log(v[i - 1])
                     /*if (data23.length > 0 && data23.at(-1).length > 5)*/ data23[data23.length - 1][6] = void 0;
                     data24 = {sta:data23,line:v[i],skanatf:true}; //0024:err:seh:dispatch_user_callback ignoring
+                    //console.log(...data23[0]);
                     if (/[567]/.test(data23[0]?.[6].numtoarr()[0]) || v[i] == "シンカ") {
                       data24.sta2 = [];
                       if (data.heiko[v[i]] == void 0) temp.i26 = false;
@@ -6446,6 +6489,6 @@ if (i < temp.co2.length - 1 && temp.co2[i + 1] == "ヨサン") temp.co2.splice(i
             }
         });
     </script>
-    <script type="module" src="databox.js?v=20261120"></script>
+    <script type="module" src="databox.js?v=20261231"></script>
 </body>
 </html>

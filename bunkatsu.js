@@ -23,14 +23,20 @@ b.f.moto = () => {
         for (let i2 = 0;i2 < b.d2[i].sta3.length;i2++) {
             if (b.d2[i].sta3[i2][0] == b.t[temp3.i2[1]] || b.d2[i].sta3[i2][1] == b.t[temp3.i2[1]] || b.d2[i].sta3[i2][2] == b.t[temp3.i2[1]]) {
                 b.k[temp3.i2[0]].fin = b.d2[i].sta3[i2][0];
+                if (b.k[temp3.i2[0]].r.length > 3 && b.k[temp3.i2[0]].r.at(-2) == b.k[temp3.i2[0]].fin) b.k[temp3.i2[0]].r.splice(b.k[temp3.i2[0]].r.length - 2,b.k[temp3.i2[0]].r.length - 1);
                 if (i2 == b.d2[i].sta3.length - 1) temp3.i = true;
                 else {
                     b.k.push({fst:b.d2[i].sta3[i2][0],r:[b.d2[i].line]});
                     temp3.i2[0]++;
                 } temp3.i2[1]++;
             }
-        } if (!temp3.i && i != b.d2.length - 1) b.k[temp3.i2[0]].r.push(b.d2[i].sta3[b.d2[i].sta3.length - 1][0]);
+        } if (!temp3.i && i != b.d2.length - 1) {
+            if (b.d2[i].sta3[b.d2[i].sta3.length - 1][0].toString().length == 7 && b.d2[i + 1].sta3[0][0].toString().length == 6) b.k[temp3.i2[0]].r.push(b.d2[i + 1].sta3[0][0]);
+            else b.k[temp3.i2[0]].r.push(b.d2[i].sta3[b.d2[i].sta3.length - 1][0]);
+        }
     } b.k[temp3.i2[0]].fin = b.d2[b.d2.length - 1].sta3[b.d2[b.d2.length - 1].sta3.length -1][0];
+    if (b.k[temp3.i2[0]].r.length > 3 && b.k[temp3.i2[0]].r.at(-2) == b.k[temp3.i2[0]].fin) b.k[temp3.i2[0]].r.splice(b.k[temp3.i2[0]].r.length - 2,b.k[temp3.i2[0]].r.length - 1);
+    
     return JSON.parse(JSON.stringify(b.k));
 };b.f.calc = (m,n) => {
     if (n > 2) {

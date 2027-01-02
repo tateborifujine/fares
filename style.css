@@ -478,10 +478,20 @@ th {
 .gakunyu input[type="text"] {
     width:80px;
 }
+#mcsvgbox {
+margin-right:5px;height:calc(100% - 30px);/*width:calc(100% - 520px);*/margin-top:5px;border-radius:6px;border:1px solid black;overflow-y:scroll;flex:1 1 200px;flex-shrink: 0;
+}
 
 @media screen and (max-width:780px) {
     .big_display {
         display: none;
+    }
+    #guide {
+        display: inline;
+        left: 230px;
+        width: 140px;
+        background-color: light-dark(#ffffff, #121212);
+        margin-top: 16px;
     }
 }
 
@@ -539,14 +549,6 @@ th {
         font-size: 100%;
     }
 
-    #guide {
-        display: inline;
-        left: 230px;
-        width: 140px;
-        background-color: light-dark(#ffffff, #121212);
-        margin-top: 16px;
-    }
-
     .datatojiru {
         display: none;
     }
@@ -564,7 +566,7 @@ th {
         width:210px;
     }
 
-    #info {
+    #info:not(.info_nokana) {
         overflow-y:scroll;
         height:calc(100dvh - 570px);
         display:block;
@@ -649,6 +651,10 @@ th {
 }
 
 @media screen and (max-width:420px) {
+    #mcsvgbox {
+        height:calc(100vh - 100vw - 160px);
+    }
+    
     .kana {
         left: 210px;
         bottom: 5px;
@@ -716,7 +722,7 @@ th {
         width:200px;
     }  
 
-    #info {
+    #info:not(.info_nokana) {
         overflow-y:scroll;
         height:calc(100dvh - 520px);
         display:block;
@@ -974,7 +980,7 @@ optgroup {
 
 @supports (-webkit-touch-callout: none) {
     @media screen and (max-width: 640px) {
-        #info {
+        #info:not(.info_nokana) {
             height: calc(100dvh - 465px);
             //overflow: auto;
             //-webkit-overflow-scrolling: touch;
